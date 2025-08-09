@@ -10026,3 +10026,84 @@ INFO:     127.0.0.1:53513 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1
 📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
 📋 Returning 20 challenges with strategies
 INFO:     127.0.0.1:53604 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53695 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53703 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53808 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53897 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53985 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:54099 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:54216 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:54230 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:54331 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
