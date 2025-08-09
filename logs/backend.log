@@ -9164,3 +9164,865 @@ INFO:     127.0.0.1:53399 - "WebSocket /ws/logs/bruno" [accepted]
 INFO:     connection open
 INFO:     connection closed
 INFO:     connection closed
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [40164]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [40592]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [41506]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [42251]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:50386 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:50488 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:50561 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:50661 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [44900]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [46364]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [46971]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51103 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [47549]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [48662]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [49580]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51487 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51506 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51562 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51627 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51640 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51645 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51714 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [49580]
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [52087]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51791 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51804 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [52087]
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [53121]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 3 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 7 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51851 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51863 - "GET /api/v1/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51864 - "GET /api/v1/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51875 - "GET /api/v1/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51876 - "GET /api/v1/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51878 - "WebSocket /ws/logs/bruno" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51880 - "WebSocket /ws/logs/bruno" [accepted]
+INFO:     connection open
+🔥 send_personal_message - user_id: bruno, message_type: system_message
+🔥 Envoi à 1 connexion(s) pour bruno
+🔥 Envoi WebSocket JSON: {"type": "system_message", "user_id": "bruno", "timestamp": "2025-08-09T09:11:31.230868", "data": {"type": "system_message", "message": "Connected to GSGUI Backend", "timestamp": "2025-08-09T09:11:31.230816", "connection_id": "4523460560"}}
+🔥 ✅ Message envoyé avec succès via WebSocket
+🔥 send_personal_message - user_id: bruno, message_type: system_message
+🔥 Envoi à 2 connexion(s) pour bruno
+🔥 Envoi WebSocket JSON: {"type": "system_message", "user_id": "bruno", "timestamp": "2025-08-09T09:11:31.285514", "data": {"type": "system_message", "message": "Connected to GSGUI Backend", "timestamp": "2025-08-09T09:11:31.285467", "connection_id": "4522719568"}}
+🔥 ✅ Message envoyé avec succès via WebSocket
+🔥 Envoi WebSocket JSON: {"type": "system_message", "user_id": "bruno", "timestamp": "2025-08-09T09:11:31.285514", "data": {"type": "system_message", "message": "Connected to GSGUI Backend", "timestamp": "2025-08-09T09:11:31.285467", "connection_id": "4522719568"}}
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+🔥 ✅ Message envoyé avec succès via WebSocket
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+INFO:     127.0.0.1:51885 - "GET /api/v1/strategies/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51886 - "GET /api/v1/strategies/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51887 - "GET /api/v1/strategies/list HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51888 - "GET /api/v1/strategies/list HTTP/1.1" 200 OK
+INFO:     connection closed
+🔌 WebSocket disconnected for profile bruno
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51884 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51881 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51892 - "WebSocket /ws/logs/bruno" [accepted]
+INFO:     connection open
+🔥 send_personal_message - user_id: bruno, message_type: system_message
+🔥 Envoi à 2 connexion(s) pour bruno
+🔥 Envoi WebSocket JSON: {"type": "system_message", "user_id": "bruno", "timestamp": "2025-08-09T09:11:34.316262", "data": {"type": "system_message", "message": "Connected to GSGUI Backend", "timestamp": "2025-08-09T09:11:34.316236", "connection_id": "4523517584"}}
+🔥 ✅ Message envoyé avec succès via WebSocket
+🔥 Envoi WebSocket JSON: {"type": "system_message", "user_id": "bruno", "timestamp": "2025-08-09T09:11:34.316262", "data": {"type": "system_message", "message": "Connected to GSGUI Backend", "timestamp": "2025-08-09T09:11:34.316236", "connection_id": "4523517584"}}
+🔥 ✅ Message envoyé avec succès via WebSocket
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51921 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51963 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:51969 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed
+🔌 WebSocket disconnected for profile bruno
+🔌 WebSocket disconnected for profile bruno
+INFO:     127.0.0.1:51993 - "GET /api/v1/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51994 - "GET /api/v1/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52162 - "WebSocket /ws/logs/bruno" [accepted]
+INFO:     connection open
+🔥 send_personal_message - user_id: bruno, message_type: system_message
+🔥 Envoi à 1 connexion(s) pour bruno
+🔥 Envoi WebSocket JSON: {"type": "system_message", "user_id": "bruno", "timestamp": "2025-08-09T09:28:41.591832", "data": {"type": "system_message", "message": "Connected to GSGUI Backend", "timestamp": "2025-08-09T09:28:41.591698", "connection_id": "4521950976"}}
+INFO:     127.0.0.1:52163 - "GET /api/v1/strategies/list HTTP/1.1" 200 OK
+🔥 ✅ Message envoyé avec succès via WebSocket
+INFO:     127.0.0.1:52164 - "GET /api/v1/strategies/list HTTP/1.1" 200 OK
+INFO:     connection closed
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+🔌 WebSocket disconnected for profile bruno
+INFO:     127.0.0.1:52167 - "GET /api/v1/strategies/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52168 - "GET /api/v1/strategies/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52170 - "WebSocket /ws/logs/bruno" [accepted]
+INFO:     connection open
+🔥 send_personal_message - user_id: bruno, message_type: system_message
+🔥 Envoi à 1 connexion(s) pour bruno
+🔥 Envoi WebSocket JSON: {"type": "system_message", "user_id": "bruno", "timestamp": "2025-08-09T09:28:41.625194", "data": {"type": "system_message", "message": "Connected to GSGUI Backend", "timestamp": "2025-08-09T09:28:41.625183", "connection_id": "4522947408"}}
+🔥 ✅ Message envoyé avec succès via WebSocket
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:52165 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:52166 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52174 - "WebSocket /ws/logs/bruno" [accepted]
+INFO:     connection open
+🔥 send_personal_message - user_id: bruno, message_type: system_message
+🔥 Envoi à 2 connexion(s) pour bruno
+🔥 Envoi WebSocket JSON: {"type": "system_message", "user_id": "bruno", "timestamp": "2025-08-09T09:28:44.593546", "data": {"type": "system_message", "message": "Connected to GSGUI Backend", "timestamp": "2025-08-09T09:28:44.593535", "connection_id": "4523318144"}}
+🔥 ✅ Message envoyé avec succès via WebSocket
+🔥 Envoi WebSocket JSON: {"type": "system_message", "user_id": "bruno", "timestamp": "2025-08-09T09:28:44.593546", "data": {"type": "system_message", "message": "Connected to GSGUI Backend", "timestamp": "2025-08-09T09:28:44.593535", "connection_id": "4523318144"}}
+🔥 ✅ Message envoyé avec succès via WebSocket
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 7 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:52182 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     connection closed
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [53121]
+/Users/bruno/gsgui/backend/gs_backend.py:2372: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [57481]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+✅ GuruShotsAPI imported successfully
+✅ StrategyScheduler imported successfully
+🚀 Démarrage du backend GSGUI avec vrais challenges...
+🚀 Backend startup - Loading strategies and turbo states...
+✅ Profil bruno chargé depuis .ini
+✅ Profil caloune chargé depuis .ini
+✅ Profil alain chargé depuis .ini
+✅ Profil maryse chargé depuis .ini
+📋 4 profil(s) chargé(s)
+🧹 Cleanup function temporarily simplified
+📋 Turbo states calculated dynamically from API data
+✅ GuruShots API service initialized with real voting capability
+🔄 Starting strategy scheduling from .ini...
+📋 Loading strategies from gsgui.ini...
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+🎯 Processing 4 strategies for profile bruno
+  - Challenge 105598: strategy 4m
+  - Challenge 105566: strategy 4m
+  - Challenge 105585: strategy 2m
+  - Challenge 105999: strategy submit-single
+🎯 Processing 4 strategies for profile caloune
+  - Challenge 105585: strategy 4m
+  - Challenge 105575: strategy 4m
+  - Challenge 105573: strategy 4m
+  - Challenge 105591: strategy 4m
+📊 Total: 8 strategies found across 2 profiles
+✅ Custom Strategy Scheduler initialized with challenge titles support
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53240 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53291 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53317 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53356 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53396 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53422 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53499 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53513 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
+🔍 Request for challenges from profile: bruno
+🔍 Using token for bruno: a1cad95a6d480c14f51d...
+🔍 Fetching real challenges avec token: a1cad95a6d480c14f51d...
+📡 GuruShots API status: 200
+📊 API data keys: ['challenges', 'exhibition', 'suggested_challenges', 'next_interval', 'success']
+✅ Successfully processed 20 real challenges (triés par temps restant)
+📋 Loaded 8 challenge strategies from gsgui.ini across 2 profiles
+📋 Returning 20 challenges with strategies
+INFO:     127.0.0.1:53604 - "GET /api/v1/challenges/?profile_name=bruno HTTP/1.1" 200 OK
