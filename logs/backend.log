@@ -7382,3 +7382,183 @@ task: <Task cancelling name='Task-16' coro=<ExtendedStrategyExecutor._execute_st
 2025-08-13 20:41:55,031 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:42:55 CEST)" (scheduled at 2025-08-13 20:41:55.030576+02:00)
 2025-08-13 20:41:55,032 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:41:55.032022
 2025-08-13 20:41:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:42:55 CEST)" executed successfully
+2025-08-13 20:42:52,536 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:42:53,780 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:42:53,783 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:42:53,783 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:42:55,032 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:43:55 CEST)" (scheduled at 2025-08-13 20:42:55.030576+02:00)
+2025-08-13 20:42:55,032 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:42:55.032494
+2025-08-13 20:42:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:43:55 CEST)" executed successfully
+2025-08-13 20:43:53,536 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:43:54,737 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:43:54,739 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:43:54,740 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:43:55,032 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:44:55 CEST)" (scheduled at 2025-08-13 20:43:55.030576+02:00)
+2025-08-13 20:43:55,032 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:43:55.032549
+2025-08-13 20:43:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:44:55 CEST)" executed successfully
+2025-08-13 20:44:54,536 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:44:55,032 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:45:55 CEST)" (scheduled at 2025-08-13 20:44:55.030576+02:00)
+2025-08-13 20:44:55,032 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:44:55.032490
+2025-08-13 20:44:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:45:55 CEST)" executed successfully
+2025-08-13 20:44:55,719 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:44:55,721 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:44:55,721 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:45:55,031 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:46:55 CEST)" (scheduled at 2025-08-13 20:45:55.030576+02:00)
+2025-08-13 20:45:55,031 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:45:55.031734
+2025-08-13 20:45:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:46:55 CEST)" executed successfully
+2025-08-13 20:45:55,538 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:45:56,659 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:45:56,661 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:45:56,661 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:46:55,032 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:47:55 CEST)" (scheduled at 2025-08-13 20:46:55.030576+02:00)
+2025-08-13 20:46:55,033 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:46:55.033734
+2025-08-13 20:46:55,033 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:47:55 CEST)" executed successfully
+2025-08-13 20:46:56,541 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:46:57,681 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:46:57,683 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:46:57,684 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:47:00,002 - apscheduler.scheduler - INFO - Removed job extended_Bruno_106484_20250813_193109_action_0_turbo
+2025-08-13 20:47:00,002 - apscheduler.executors.default - INFO - Running job "Extended turbo for Bruno_106484_20250813_193109 (trigger: date[2025-08-13 20:47:00 CEST], next run at: 2025-08-13 20:47:00 CEST)" (scheduled at 2025-08-13 20:47:00+02:00)
+2025-08-13 20:47:00,003 - app.services.extended_strategy_executor - INFO - ✅ APScheduler precision OK: 0.00s delay for turbo
+2025-08-13 20:47:00,003 - app.services.extended_strategy_executor - INFO - 🚀 Executing scheduled action turbo for Bruno_106484_20250813_193109 at 20:47:00.003183
+2025-08-13 20:47:00,003 - app.services.extended_strategy_executor - INFO - 🔧 Executing turbo with params ['0']
+2025-08-13 20:47:00,003 - app.services.extended_strategy_executor - INFO - [20:47:00] [bruno] 🔧 Executing turbo action on Challenge 106484...
+2025-08-13 20:47:00,003 - app.services.extended_strategy_executor - INFO - 🚀 Starting turbo action for challenge 106484
+2025-08-13 20:47:00,003 - app.services.extended_strategy_executor - INFO - 🎯 Resolving photo index [0] by fetching FRESH challenge data
+2025-08-13 20:47:00,003 - app.services.extended_strategy_executor - INFO - 🔍 Calling get_my_active_challenges API directly to resolve photo index 0 for challenge 106484
+2025-08-13 20:47:01,392 - app.services.extended_strategy_executor - INFO - 📊 API Response received, looking for challenge 106484
+2025-08-13 20:47:01,392 - app.services.extended_strategy_executor - INFO - ✅ Found challenge 106484: Taking a Risk
+2025-08-13 20:47:01,392 - app.services.extended_strategy_executor - INFO - ✅ Resolved index [0] -> photo 893d98bb185a839fec97db9f198faa09 with 1149 votes (DIRECT API CALL)
+2025-08-13 20:47:01,393 - app.services.extended_strategy_executor - INFO - ✅ Turbo will target photo 893d98bb185a839fec97db9f198faa09 (index [0] from fresh data)
+2025-08-13 20:47:01,393 - app.services.extended_strategy_executor - INFO - 🚀 Calling set_turbo(challenge_id=106484, photo_id=893d98bb185a839fec97db9f198faa09)
+2025-08-13 20:47:02,123 - app.services.gurushots_api - INFO - Photo set turbo  successfully in challenge 106484
+2025-08-13 20:47:02,124 - app.services.extended_strategy_executor - INFO - 🚀 Successfully unlocked turbo for challenge 106484
+2025-08-13 20:47:02,124 - app.services.extended_strategy_executor - INFO - 📡 Frontend refresh déclenché pour action future turbo sur challenge 106484
+2025-08-13 20:47:02,124 - app.services.extended_strategy_executor - INFO - ✅ Action turbo completed in 2.12s
+2025-08-13 20:47:02,125 - apscheduler.executors.default - INFO - Job "Extended turbo for Bruno_106484_20250813_193109 (trigger: date[2025-08-13 20:47:00 CEST], next run at: 2025-08-13 20:47:00 CEST)" executed successfully
+2025-08-13 20:47:02,128 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:47:03,484 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:47:03,569 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:47:03,569 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:47:55,032 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:48:55 CEST)" (scheduled at 2025-08-13 20:47:55.030576+02:00)
+2025-08-13 20:47:55,033 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:47:55.033626
+2025-08-13 20:47:55,033 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:48:55 CEST)" executed successfully
+2025-08-13 20:47:57,540 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:47:58,772 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:47:58,775 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:47:58,775 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:48:55,032 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:49:55 CEST)" (scheduled at 2025-08-13 20:48:55.030576+02:00)
+2025-08-13 20:48:55,033 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:48:55.033748
+2025-08-13 20:48:55,033 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:49:55 CEST)" executed successfully
+2025-08-13 20:48:58,541 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:48:59,758 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:48:59,761 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:48:59,761 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:49:39,775 - apscheduler.scheduler - INFO - Removed job extended_unlock-boost_106507_20250813_203939_action_0_unlocked_boost
+2025-08-13 20:49:39,775 - apscheduler.executors.default - INFO - Running job "Extended unlocked_boost for unlock-boost_106507_20250813_203939 (trigger: date[2025-08-13 20:49:39 CEST], next run at: 2025-08-13 20:49:39 CEST)" (scheduled at 2025-08-13 20:49:39.774025+02:00)
+2025-08-13 20:49:39,776 - app.services.extended_strategy_executor - INFO - ✅ APScheduler precision OK: 0.00s delay for unlocked_boost
+2025-08-13 20:49:39,776 - app.services.extended_strategy_executor - INFO - 🚀 Executing scheduled action unlocked_boost for unlock-boost_106507_20250813_203939 at 20:49:39.776014
+2025-08-13 20:49:39,776 - app.services.extended_strategy_executor - INFO - 🔧 Executing unlocked_boost with params ['0']
+2025-08-13 20:49:39,776 - app.services.extended_strategy_executor - INFO - [20:49:39] [bruno] 🔧 Executing unlocked_boost action on Challenge 106507...
+2025-08-13 20:49:39,776 - app.services.extended_strategy_executor - INFO - 🚀 Starting unlocked action for challenge 106507
+2025-08-13 20:49:39,776 - app.services.extended_strategy_executor - INFO - 🎯 Resolving photo index [0] by fetching FRESH challenge data
+2025-08-13 20:49:39,776 - app.services.extended_strategy_executor - INFO - 🔍 Calling get_my_active_challenges API directly to resolve photo index 0 for challenge 106507
+2025-08-13 20:49:41,057 - app.services.extended_strategy_executor - INFO - 📊 API Response received, looking for challenge 106507
+2025-08-13 20:49:41,057 - app.services.extended_strategy_executor - INFO - ✅ Found challenge 106507: Soaking Wet
+2025-08-13 20:49:41,057 - app.services.extended_strategy_executor - INFO - ✅ Resolved index [0] -> photo 7313f94b28365b1d44bd7939447388ac with 205 votes (DIRECT API CALL)
+2025-08-13 20:49:41,058 - app.services.extended_strategy_executor - INFO - ✅ Turbo will target photo 7313f94b28365b1d44bd7939447388ac (index [0] from fresh data)
+2025-08-13 20:49:41,058 - app.services.extended_strategy_executor - INFO - 🚀 Calling set_turbo(challenge_id=106507, photo_id=7313f94b28365b1d44bd7939447388ac)
+2025-08-13 20:49:41,058 - app.services.extended_strategy_executor - INFO - 🔍 Getting challenge end time for challenge 106507 via direct API call
+2025-08-13 20:49:42,317 - app.services.extended_strategy_executor - INFO - ✅ Boost Unlocked For challenge 106507 
+2025-08-13 20:49:42,318 - app.services.extended_strategy_executor - INFO - 🚀 Starting boost action for challenge 106507
+2025-08-13 20:49:42,318 - app.services.extended_strategy_executor - INFO - 🎯 Resolving photo index [0] by fetching FRESH challenge data for boost
+2025-08-13 20:49:42,319 - app.services.extended_strategy_executor - INFO - 🔍 Calling get_my_active_challenges API directly to resolve photo index 0 for challenge 106507
+2025-08-13 20:49:43,700 - app.services.extended_strategy_executor - INFO - 📊 API Response received, looking for challenge 106507
+2025-08-13 20:49:43,701 - app.services.extended_strategy_executor - INFO - ✅ Found challenge 106507: Soaking Wet
+2025-08-13 20:49:43,701 - app.services.extended_strategy_executor - INFO - ✅ Resolved index [0] -> photo 7313f94b28365b1d44bd7939447388ac with 205 votes (DIRECT API CALL)
+2025-08-13 20:49:43,702 - app.services.extended_strategy_executor - INFO - ✅ Boost will target photo 7313f94b28365b1d44bd7939447388ac (index [0] from fresh data)
+2025-08-13 20:49:43,702 - app.services.extended_strategy_executor - INFO - ⚡ Calling boost_photo(challenge_id=106507, photo_id=7313f94b28365b1d44bd7939447388ac)
+2025-08-13 20:49:48,220 - app.services.gurushots_api - INFO - Photo boost  successfully in challenge 106507
+2025-08-13 20:49:48,220 - app.services.extended_strategy_executor - INFO - ⚡ Successfully boosted photo 7313f94b28365b1d44bd7939447388ac in challenge 106507
+2025-08-13 20:49:48,220 - app.services.extended_strategy_executor - INFO - 🚀 Successfully unlocked turbo for challenge 106507
+2025-08-13 20:49:48,221 - app.services.gurushots_api - INFO - Récupération des données de vote pour soaking-wet1
+2025-08-13 20:49:48,891 - app.services.gurushots_api - INFO - ✅ Récupération réussie: 200 images
+2025-08-13 20:49:49,654 - app.services.extended_strategy_executor - ERROR - ❌ Exception during turbo unlock: 'VoteResult' object has no attribute 'get'
+2025-08-13 20:49:49,655 - app.services.extended_strategy_executor - INFO - ✅ Action unlocked_boost completed in 9.88s
+2025-08-13 20:49:49,655 - app.services.extended_strategy_executor - INFO - ✅ Strategy unlock-boost_106507_20250813_203939 completed - all actions executed
+2025-08-13 20:49:49,655 - app.services.extended_strategy_executor - INFO - 🧹 Cleanup de la stratégie terminée pour challenge 106507 (profil: bruno)
+2025-08-13 20:49:49,658 - app.services.extended_strategy_executor - INFO - 🧹 Stratégie extended terminée et nettoyée pour challenge 106507
+2025-08-13 20:49:49,658 - app.services.extended_strategy_executor - INFO - 📡 Frontend refresh déclenché pour challenge 106507
+2025-08-13 20:49:49,659 - apscheduler.scheduler - INFO - Added job "Cleanup unlock-boost_106507_20250813_203939" to job store "default"
+2025-08-13 20:49:49,659 - app.services.extended_strategy_executor - INFO - 📅 Scheduled cleanup for unlock-boost_106507_20250813_203939 in 5 minutes
+2025-08-13 20:49:49,659 - apscheduler.executors.default - INFO - Job "Extended unlocked_boost for unlock-boost_106507_20250813_203939 (trigger: date[2025-08-13 20:49:39 CEST], next run at: 2025-08-13 20:49:39 CEST)" executed successfully
+2025-08-13 20:49:49,665 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:49:50,950 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:49:50,953 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:49:50,953 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:49:55,032 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:50:55 CEST)" (scheduled at 2025-08-13 20:49:55.030576+02:00)
+2025-08-13 20:49:55,032 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:49:55.032497
+2025-08-13 20:49:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:50:55 CEST)" executed successfully
+2025-08-13 20:49:59,545 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:50:00,902 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:50:00,905 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:50:00,905 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:50:55,031 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:51:55 CEST)" (scheduled at 2025-08-13 20:50:55.030576+02:00)
+2025-08-13 20:50:55,032 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:50:55.031993
+2025-08-13 20:50:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:51:55 CEST)" executed successfully
+2025-08-13 20:51:00,542 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:51:01,710 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:51:01,712 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:51:01,713 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:51:55,032 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:52:55 CEST)" (scheduled at 2025-08-13 20:51:55.030576+02:00)
+2025-08-13 20:51:55,034 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:51:55.034314
+2025-08-13 20:51:55,034 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:52:55 CEST)" executed successfully
+2025-08-13 20:52:01,544 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:52:02,759 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:52:02,761 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:52:02,762 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:52:55,032 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:53:55 CEST)" (scheduled at 2025-08-13 20:52:55.030576+02:00)
+2025-08-13 20:52:55,033 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:52:55.033585
+2025-08-13 20:52:55,034 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:53:55 CEST)" executed successfully
+2025-08-13 20:53:02,546 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:53:04,098 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:53:04,100 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:53:04,101 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:53:55,031 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:54:55 CEST)" (scheduled at 2025-08-13 20:53:55.030576+02:00)
+2025-08-13 20:53:55,032 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:53:55.032043
+2025-08-13 20:53:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:54:55 CEST)" executed successfully
+2025-08-13 20:54:03,547 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:54:04,822 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:54:04,824 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:54:04,825 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:54:49,660 - apscheduler.scheduler - INFO - Removed job cleanup_unlock-boost_106507_20250813_203939
+2025-08-13 20:54:49,661 - apscheduler.executors.default - INFO - Running job "Cleanup unlock-boost_106507_20250813_203939 (trigger: date[2025-08-13 20:54:49 CEST], next run at: 2025-08-13 20:54:49 CEST)" (scheduled at 2025-08-13 20:54:49.658805+02:00)
+2025-08-13 20:54:49,661 - app.services.extended_strategy_executor - INFO - 🧹 Cleaned up execution context for unlock-boost_106507_20250813_203939
+2025-08-13 20:54:49,661 - apscheduler.executors.default - INFO - Job "Cleanup unlock-boost_106507_20250813_203939 (trigger: date[2025-08-13 20:54:49 CEST], next run at: 2025-08-13 20:54:49 CEST)" executed successfully
+2025-08-13 20:54:55,031 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:55:55 CEST)" (scheduled at 2025-08-13 20:54:55.030576+02:00)
+2025-08-13 20:54:55,032 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:54:55.032026
+2025-08-13 20:54:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:55:55 CEST)" executed successfully
+2025-08-13 20:55:04,547 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:55:05,772 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:55:05,774 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:55:05,775 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:55:55,031 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:56:55 CEST)" (scheduled at 2025-08-13 20:55:55.030576+02:00)
+2025-08-13 20:55:55,032 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:55:55.032007
+2025-08-13 20:55:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:56:55 CEST)" executed successfully
+2025-08-13 20:56:05,465 - gs_backend - INFO - [bruno] 📡 API get_my_active_challenges called
+2025-08-13 20:56:06,598 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:56:06,602 - gs_backend - INFO - [bruno] ✅ API get_my_active_challenges success | HTTP 200
+2025-08-13 20:56:06,603 - gs_backend - INFO - [bruno] ✅ Successfully processed 14 real challenges (triés par temps restant)
+2025-08-13 20:56:55,032 - apscheduler.executors.default - INFO - Running job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:57:55 CEST)" (scheduled at 2025-08-13 20:56:55.030576+02:00)
+2025-08-13 20:56:55,032 - app.services.strategy_scheduler - WARNING - ⚠️ APScheduler delay detected: 55.03s at 20:56:55.032699
+2025-08-13 20:56:55,032 - apscheduler.executors.default - INFO - Job "Precision Test Job (trigger: interval[0:01:00], next run at: 2025-08-13 20:57:55 CEST)" executed successfully
+2025-08-13 20:57:00,000 - apscheduler.scheduler - INFO - Removed job extended_Bruno_106484_20250813_193109_action_1_vote
+2025-08-13 20:57:00,000 - apscheduler.executors.default - INFO - Running job "Extended vote for Bruno_106484_20250813_193109 (trigger: date[2025-08-13 20:57:00 CEST], next run at: 2025-08-13 20:57:00 CEST)" (scheduled at 2025-08-13 20:57:00+02:00)
+2025-08-13 20:57:00,000 - app.services.extended_strategy_executor - INFO - ✅ APScheduler precision OK: 0.00s delay for vote
+2025-08-13 20:57:00,000 - app.services.extended_strategy_executor - INFO - 🚀 Executing scheduled action vote for Bruno_106484_20250813_193109 at 20:57:00.000644
+2025-08-13 20:57:00,000 - app.services.extended_strategy_executor - INFO - 🔧 Executing vote with params ['100']
+2025-08-13 20:57:00,001 - app.services.extended_strategy_executor - INFO - [20:57:00] [bruno] 🔧 Executing vote action on Challenge 106484...
+2025-08-13 20:57:00,001 - app.services.extended_strategy_executor - INFO - [20:57:00] [bruno] 🗳️ Executing vote: 100 votes on 106484
+2025-08-13 20:57:00,001 - app.services.extended_strategy_executor - INFO - 🗳️ Executing vote: 100 votes on taking-a-risk
+2025-08-13 20:57:00,001 - app.services.gurushots_api - INFO - Récupération des données de vote pour taking-a-risk
+2025-08-13 20:57:00,656 - app.services.gurushots_api - INFO - ✅ Récupération réussie: 200 images
