@@ -68,7 +68,7 @@ init_colors() {
         RED='\033[0;31m'
         GREEN='\033[0;32m'
         YELLOW='\033[1;33m'
-        BLUE='\033[0;34m'
+        BLUE=''
         NC='\033[0m'
     else
         RED=''
@@ -102,6 +102,42 @@ log_error() {
     local msg="[$(date '+%Y-%m-%d %H:%M:%S')] ❌ $1"
     echo -e "${RED}${msg}${NC}"
     echo "$msg" >> "$MANAGER_LOG" 2>/dev/null || true
+}
+
+# Vérifier et installer les dépendances frontend si nécessaire
+check_frontend_dependencies() {
+    local needs_install=false
+
+    # Vérifier si node_modules existe
+    if [[ ! -d "$FRONTEND_DIR/node_modules" ]]; then
+        log_warning "node_modules manquant, installation nécessaire..."
+        needs_install=true
+    else
+        # Vérifier si les binaires natifs fonctionnent (rollup est souvent le problème)
+        local rollup_bin="$FRONTEND_DIR/node_modules/.bin/rollup"
+        if [[ -f "$rollup_bin" ]]; then
+            # Tester si le binaire fonctionne (exit code 132 = Illegal instruction)
+            cd "$FRONTEND_DIR"
+            if ! "$rollup_bin" --version >/dev/null 2>&1; then
+                log_warning "Binaires natifs incompatibles détectés, réinstallation..."
+                needs_install=true
+            fi
+            cd - >/dev/null
+        fi
+    fi
+
+    if [[ "$needs_install" == "true" ]]; then
+        log_info "Installation des dépendances frontend..."
+        cd "$FRONTEND_DIR"
+        rm -rf node_modules package-lock.json 2>/dev/null
+        if $NPM_CMD install --silent 2>&1; then
+            log_success "Dépendances frontend installées"
+        else
+            log_error "Échec de l'installation des dépendances frontend"
+            exit 1
+        fi
+        cd - >/dev/null
+    fi
 }
 
 # Vérification des prérequis
@@ -169,7 +205,10 @@ check_requirements() {
         log_error "Fichier package.json non trouvé: $FRONTEND_DIR/package.json"
         exit 1
     fi
-    
+
+    # Vérifier si node_modules existe et si les binaires natifs fonctionnent
+    check_frontend_dependencies
+
     log_success "Tous les prérequis sont satisfaits"
     log_info "Python: $PYTHON_CMD $(if [[ -n "$VENV_PATH" ]]; then echo "(environnement virtuel)"; else echo "($(command -v "$PYTHON_CMD"))"; fi)"
     log_info "npm: $NPM_CMD ($(command -v "$npm_test_cmd"))"
@@ -242,6 +281,11 @@ start_backend() {
     fi
     
     # Démarrer en arrière-plan avec redirection des logs
+    # Force UTF-8 encoding for Python to handle emojis
+    export PYTHONIOENCODING=utf-8
+    export PYTHONUTF8=1
+    export LC_ALL=C.UTF-8
+    export LANG=C.UTF-8
     nohup bash -c "$full_cmd" >> "$BACKEND_LOG" 2>&1 &
     local backend_pid=$!
     

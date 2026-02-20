@@ -7,11 +7,19 @@ Reads from strategies.ini format like [4photos]
 import re
 import asyncio
 import logging
+import os
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Tuple, Any
 from xmlrpc.client import boolean
 
 from configobj import ConfigObj
+
+# Configuration des chemins absolus
+SERVICES_DIR = os.path.dirname(os.path.abspath(__file__))
+APP_DIR = os.path.dirname(SERVICES_DIR)
+BACKEND_DIR = os.path.dirname(APP_DIR)
+PROJECT_ROOT = os.path.dirname(BACKEND_DIR)
+STRATEGIES_INI_PATH = os.path.join(PROJECT_ROOT, 'data', 'strategies.ini')
 
 from app.services.gurushots_api import GuruShotsAPI
 from app.services.config_manager import config_manager
@@ -69,15 +77,15 @@ class ExtendedStrategyExecutor:
     """
     
     def __init__(self):
-        # Path relatif depuis le répertoire backend/
-        self.strategies_config = ConfigObj('data/strategies.ini')
+        # Chemin absolu vers strategies.ini
+        self.strategies_config = ConfigObj(STRATEGIES_INI_PATH)
         self.active_executions = {}  # strategy_id -> execution context
-    
+
     def reload_config(self):
         """Recharge la configuration des stratégies depuis le fichier strategies.ini"""
         try:
             logger.info("🔄 Rechargement de la configuration strategies.ini...")
-            self.strategies_config = ConfigObj('data/strategies.ini')
+            self.strategies_config = ConfigObj(STRATEGIES_INI_PATH)
             logger.info(f"✅ Configuration rechargée: {len(self.strategies_config)} stratégies disponibles")
             return True
         except Exception as e:

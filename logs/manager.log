@@ -1943,3 +1943,685 @@
 [2025-11-29 11:43:44] ✅ === Tous les services sont démarrés ===
 [2025-11-29 11:43:44] ℹ️  Utilisez './process-manager-portable.sh status' pour vérifier l'état
 [2025-11-29 11:43:44] ℹ️  Utilisez './process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 16:12:06] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 16:12:06] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 16:12:06] ℹ️  Vérification des services existants...
+[2026-01-20 16:12:07] ℹ️  Vérification des prérequis...
+[2026-01-20 16:12:07] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 16:12:07] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 16:12:07] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 16:12:07] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 16:12:07] ℹ️  Démarrage du backend...
+[2026-01-20 16:12:07] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 16:12:09] ✅ Backend démarré (PID: 7909)
+[2026-01-20 16:12:12] ℹ️  Démarrage du frontend...
+[2026-01-20 16:12:15] ❌ Échec du démarrage du frontend
+[2026-01-20 16:15:15] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 16:15:15] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 16:15:15] ℹ️  Vérification des services existants...
+[2026-01-20 16:15:15] ℹ️  Vérification des prérequis...
+[2026-01-20 16:15:15] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 16:15:15] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 16:15:15] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 16:15:15] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 16:15:15] ℹ️  Démarrage du backend...
+[2026-01-20 16:15:15] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 16:15:17] ✅ Backend démarré (PID: 8049)
+[2026-01-20 16:15:20] ℹ️  Démarrage du frontend...
+[2026-01-20 16:15:23] ❌ Échec du démarrage du frontend
+[2026-01-20 16:25:50] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 16:25:50] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 16:25:50] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 16:25:50] ℹ️  Arrêt des processus...
+[2026-01-20 16:25:50] ⚠️  Processus backend (PID: 8049) n'existe plus
+[2026-01-20 16:25:50] ✅ Tous les processus ont été arrêtés
+[2026-01-20 16:25:59] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 16:25:59] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 16:25:59] ℹ️  Vérification des services existants...
+[2026-01-20 16:25:59] ℹ️  Vérification des prérequis...
+[2026-01-20 16:25:59] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 16:25:59] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 16:25:59] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 16:25:59] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 16:25:59] ℹ️  Démarrage du backend...
+[2026-01-20 16:25:59] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 16:26:01] ✅ Backend démarré (PID: 8159)
+[2026-01-20 16:26:04] ℹ️  Démarrage du frontend...
+[2026-01-20 16:26:07] ❌ Échec du démarrage du frontend
+[2026-01-20 16:29:53] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 16:29:53] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 16:29:53] ℹ️  Vérification des services existants...
+[2026-01-20 16:29:53] ℹ️  Vérification des prérequis...
+[2026-01-20 16:29:53] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 16:29:53] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 16:29:53] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 16:29:53] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 16:29:53] ℹ️  Démarrage du backend...
+[2026-01-20 16:29:53] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 16:29:55] ✅ Backend démarré (PID: 8250)
+[2026-01-20 16:29:58] ℹ️  Démarrage du frontend...
+[2026-01-20 16:30:01] ❌ Échec du démarrage du frontend
+[2026-01-20 16:30:39] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 16:30:39] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 16:30:39] ℹ️  Vérification des services existants...
+[2026-01-20 16:30:39] ℹ️  Vérification des prérequis...
+[2026-01-20 16:30:39] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 16:30:39] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 16:30:39] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 16:30:39] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 16:30:39] ℹ️  Démarrage du backend...
+[2026-01-20 16:30:39] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 16:30:42] ✅ Backend démarré (PID: 8310)
+[2026-01-20 16:30:45] ℹ️  Démarrage du frontend...
+[2026-01-20 16:30:48] ❌ Échec du démarrage du frontend
+[2026-01-20 18:48:34] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 18:48:34] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 18:48:34] ℹ️  Vérification des services existants...
+[2026-01-20 18:48:34] ℹ️  Vérification des prérequis...
+[2026-01-20 18:48:34] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 18:48:34] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 18:48:34] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 18:48:34] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 18:48:34] ℹ️  Démarrage du backend...
+[2026-01-20 18:48:34] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 18:48:36] ✅ Backend démarré (PID: 9054)
+[2026-01-20 18:48:39] ℹ️  Démarrage du frontend...
+[2026-01-20 18:48:42] ✅ Frontend démarré (PID: 9075)
+[2026-01-20 18:48:42] ✅ === Tous les services sont démarrés ===
+[2026-01-20 18:48:42] ℹ️  Utilisez './process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 18:48:42] ℹ️  Utilisez './process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 18:48:51] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 18:48:51] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 18:48:51] ℹ️  === État des services GSGUI ===
+[2026-01-20 18:48:51] ⚠️  Backend arrêté (PID file existe mais processus mort)
+[2026-01-20 18:48:51] ⚠️  Frontend arrêté (PID file existe mais processus mort)
+[2026-01-20 19:15:09] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 19:15:09] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 19:15:09] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 19:15:09] ℹ️  Arrêt des processus...
+[2026-01-20 19:15:09] ✅ Tous les processus ont été arrêtés
+[2026-01-20 19:15:11] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 19:15:11] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 19:15:11] ℹ️  Vérification des services existants...
+[2026-01-20 19:15:11] ℹ️  Vérification des prérequis...
+[2026-01-20 19:15:11] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 19:15:11] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 19:15:11] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 19:15:11] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 19:15:11] ℹ️  Démarrage du backend...
+[2026-01-20 19:15:11] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 19:15:13] ✅ Backend démarré (PID: 9294)
+[2026-01-20 19:15:16] ℹ️  Démarrage du frontend...
+[2026-01-20 19:15:19] ✅ Frontend démarré (PID: 9310)
+[2026-01-20 19:15:19] ✅ === Tous les services sont démarrés ===
+[2026-01-20 19:15:20] ℹ️  Utilisez './process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 19:15:20] ℹ️  Utilisez './process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 19:15:40] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 19:15:40] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 19:15:40] ℹ️  === État des services GSGUI ===
+[2026-01-20 19:15:40] ⚠️  Backend arrêté (PID file existe mais processus mort)
+[2026-01-20 19:15:40] ⚠️  Frontend arrêté (PID file existe mais processus mort)
+[2026-01-20 19:16:38] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 19:16:38] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 19:16:38] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 19:16:38] ℹ️  Arrêt des processus...
+[2026-01-20 19:16:38] ✅ Tous les processus ont été arrêtés
+[2026-01-20 19:16:40] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 19:16:40] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 19:16:40] ℹ️  Vérification des services existants...
+[2026-01-20 19:16:41] ℹ️  Vérification des prérequis...
+[2026-01-20 19:16:41] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 19:16:41] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 19:16:41] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 19:16:41] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 19:16:41] ℹ️  Démarrage du backend...
+[2026-01-20 19:16:41] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 19:16:43] ✅ Backend démarré (PID: 9496)
+[2026-01-20 19:16:46] ℹ️  Démarrage du frontend...
+[2026-01-20 19:16:49] ✅ Frontend démarré (PID: 9516)
+[2026-01-20 19:16:49] ✅ === Tous les services sont démarrés ===
+[2026-01-20 19:16:49] ℹ️  Utilisez './process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 19:16:49] ℹ️  Utilisez './process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 19:17:04] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 19:17:05] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 19:17:05] ℹ️  === État des services GSGUI ===
+[2026-01-20 19:17:05] ✅ Backend actif (PID: 9496)
+[2026-01-20 19:17:05] ⚠️  Frontend arrêté (PID file existe mais processus mort)
+[2026-01-20 19:27:49] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 19:27:49] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 19:27:49] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 19:27:49] ℹ️  Arrêt des processus...
+[2026-01-20 19:27:49] ℹ️  Arrêt du processus backend (PID: 9496)...
+[2026-01-20 19:27:50] ✅ Processus backend arrêté proprement
+[2026-01-20 19:27:50] ✅ Tous les processus ont été arrêtés
+[2026-01-20 19:27:52] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 19:27:52] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 19:27:52] ℹ️  Vérification des services existants...
+[2026-01-20 19:27:52] ℹ️  Vérification des prérequis...
+[2026-01-20 19:27:52] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 19:27:52] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 19:27:52] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 19:27:52] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 19:27:52] ℹ️  Démarrage du backend...
+[2026-01-20 19:27:52] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 19:27:54] ✅ Backend démarré (PID: 10290)
+[2026-01-20 19:27:57] ℹ️  Démarrage du frontend...
+[2026-01-20 19:28:00] ✅ Frontend démarré (PID: 10306)
+[2026-01-20 19:28:00] ✅ === Tous les services sont démarrés ===
+[2026-01-20 19:28:00] ℹ️  Utilisez './process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 19:28:00] ℹ️  Utilisez './process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 19:28:28] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 19:28:28] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 19:28:28] ℹ️  === État des services GSGUI ===
+[2026-01-20 19:28:28] ✅ Backend actif (PID: 10290)
+[2026-01-20 19:28:28] ✅ Frontend actif (PID: 10306)
+[2026-01-20 19:28:28] ✅ Tous les services sont actifs
+[2026-01-20 21:39:56] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 21:39:56] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 21:39:56] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 21:39:56] ℹ️  Arrêt des processus...
+[2026-01-20 21:39:56] ℹ️  Arrêt du processus frontend (PID: 10306)...
+[2026-01-20 21:39:57] ✅ Processus frontend arrêté proprement
+[2026-01-20 21:39:57] ℹ️  Arrêt du processus backend (PID: 10290)...
+[2026-01-20 21:39:58] ✅ Processus backend arrêté proprement
+[2026-01-20 21:39:58] ✅ Tous les processus ont été arrêtés
+[2026-01-20 21:40:06] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 21:40:06] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 21:40:06] ℹ️  Vérification des services existants...
+[2026-01-20 21:40:06] ℹ️  Vérification des prérequis...
+[2026-01-20 21:40:06] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 21:40:06] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 21:40:06] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 21:40:06] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 21:40:06] ℹ️  Démarrage du backend...
+[2026-01-20 21:40:06] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 21:40:08] ✅ Backend démarré (PID: 12346)
+[2026-01-20 21:40:11] ℹ️  Démarrage du frontend...
+[2026-01-20 21:40:14] ✅ Frontend démarré (PID: 12362)
+[2026-01-20 21:40:14] ✅ === Tous les services sont démarrés ===
+[2026-01-20 21:40:14] ℹ️  Utilisez './process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 21:40:14] ℹ️  Utilisez './process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 21:46:53] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 21:46:53] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 21:46:53] ℹ️  === État des services GSGUI ===
+[2026-01-20 21:46:53] ✅ Backend actif (PID: 12346)
+[2026-01-20 21:46:53] ✅ Frontend actif (PID: 12362)
+[2026-01-20 21:46:53] ✅ Tous les services sont actifs
+[2026-01-20 21:48:41] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 21:48:41] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 21:48:41] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 21:48:41] ℹ️  Arrêt des processus...
+[2026-01-20 21:48:41] ℹ️  Arrêt du processus frontend (PID: 12362)...
+[2026-01-20 21:48:42] ✅ Processus frontend arrêté proprement
+[2026-01-20 21:48:42] ℹ️  Arrêt du processus backend (PID: 12346)...
+[2026-01-20 21:48:43] ✅ Processus backend arrêté proprement
+[2026-01-20 21:48:43] ✅ Tous les processus ont été arrêtés
+[2026-01-20 21:48:46] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 21:48:46] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 21:48:46] ℹ️  Vérification des services existants...
+[2026-01-20 21:48:46] ℹ️  Vérification des prérequis...
+[2026-01-20 21:48:46] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 21:48:46] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 21:48:46] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 21:48:46] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 21:48:46] ℹ️  Démarrage du backend...
+[2026-01-20 21:48:46] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 21:48:48] ✅ Backend démarré (PID: 12806)
+[2026-01-20 21:48:51] ℹ️  Démarrage du frontend...
+[2026-01-20 21:48:54] ✅ Frontend démarré (PID: 12822)
+[2026-01-20 21:48:54] ✅ === Tous les services sont démarrés ===
+[2026-01-20 21:48:54] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 21:48:54] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 21:49:23] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 21:49:23] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 21:49:23] ℹ️  === État des services GSGUI ===
+[2026-01-20 21:49:23] ✅ Backend actif (PID: 12806)
+[2026-01-20 21:49:23] ✅ Frontend actif (PID: 12822)
+[2026-01-20 21:49:23] ✅ Tous les services sont actifs
+[2026-01-20 21:50:36] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 21:50:36] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 21:50:36] ℹ️  Vérification des services existants...
+[2026-01-20 21:50:37] ℹ️  Services existants détectés, arrêt en cours...
+[2026-01-20 21:50:37] ℹ️    - Backend détecté sur port 8001 (PID: 12806)
+[2026-01-20 21:50:37] ℹ️    - Backend PID file: 12806
+[2026-01-20 21:50:37] ℹ️  Arrêt des processus...
+[2026-01-20 21:50:37] ℹ️  Arrêt du processus backend (PID: 12806)...
+[2026-01-20 21:50:38] ✅ Processus backend arrêté proprement
+[2026-01-20 21:50:38] ✅ Tous les processus ont été arrêtés
+[2026-01-20 21:50:40] ℹ️  Vérification des prérequis...
+[2026-01-20 21:50:40] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 21:50:40] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 21:50:40] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 21:50:40] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 21:50:40] ℹ️  Démarrage du backend...
+[2026-01-20 21:50:40] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 21:50:42] ✅ Backend démarré (PID: 13099)
+[2026-01-20 21:50:45] ℹ️  Démarrage du frontend...
+[2026-01-20 21:50:48] ✅ Frontend démarré (PID: 13115)
+[2026-01-20 21:50:48] ✅ === Tous les services sont démarrés ===
+[2026-01-20 21:50:48] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 21:50:48] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 21:51:33] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 21:51:33] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 21:51:33] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 21:51:33] ℹ️  Arrêt des processus...
+[2026-01-20 21:51:33] ⚠️  Processus frontend (PID: 13115) n'existe plus
+[2026-01-20 21:51:33] ℹ️  Arrêt du processus backend (PID: 13099)...
+[2026-01-20 21:51:36] ✅ Processus backend arrêté proprement
+[2026-01-20 21:51:36] ✅ Tous les processus ont été arrêtés
+[2026-01-20 21:51:38] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 21:51:38] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 21:51:38] ℹ️  Vérification des services existants...
+[2026-01-20 21:51:39] ℹ️  Vérification des prérequis...
+[2026-01-20 21:51:39] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 21:51:39] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 21:51:39] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 21:51:39] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 21:51:39] ℹ️  Démarrage du backend...
+[2026-01-20 21:51:39] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 21:51:41] ✅ Backend démarré (PID: 13299)
+[2026-01-20 21:51:44] ℹ️  Démarrage du frontend...
+[2026-01-20 21:51:47] ✅ Frontend démarré (PID: 13315)
+[2026-01-20 21:51:47] ✅ === Tous les services sont démarrés ===
+[2026-01-20 21:51:47] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 21:51:47] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 21:52:18] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 21:52:18] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 21:52:18] ℹ️  === État des services GSGUI ===
+[2026-01-20 21:52:18] ✅ Backend actif (PID: 13299)
+[2026-01-20 21:52:18] ✅ Frontend actif (PID: 13315)
+[2026-01-20 21:52:18] ✅ Tous les services sont actifs
+[2026-01-20 22:01:03] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 22:01:03] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 22:01:03] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 22:01:03] ℹ️  Arrêt des processus...
+[2026-01-20 22:01:03] ℹ️  Arrêt du processus frontend (PID: 13315)...
+[2026-01-20 22:01:04] ✅ Processus frontend arrêté proprement
+[2026-01-20 22:01:04] ℹ️  Arrêt du processus backend (PID: 13299)...
+[2026-01-20 22:01:05] ✅ Processus backend arrêté proprement
+[2026-01-20 22:01:05] ✅ Tous les processus ont été arrêtés
+[2026-01-20 22:01:07] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 22:01:07] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 22:01:07] ℹ️  Vérification des services existants...
+[2026-01-20 22:01:07] ℹ️  Vérification des prérequis...
+[2026-01-20 22:01:08] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 22:01:08] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 22:01:08] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 22:01:08] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 22:01:08] ℹ️  Démarrage du backend...
+[2026-01-20 22:01:08] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 22:01:10] ✅ Backend démarré (PID: 13790)
+[2026-01-20 22:01:13] ℹ️  Démarrage du frontend...
+[2026-01-20 22:01:16] ✅ Frontend démarré (PID: 13805)
+[2026-01-20 22:01:16] ✅ === Tous les services sont démarrés ===
+[2026-01-20 22:01:16] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 22:01:16] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 23:20:10] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 23:20:10] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 23:20:10] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 23:20:10] ℹ️  Arrêt des processus...
+[2026-01-20 23:20:10] ⚠️  Processus frontend (PID: 13805) n'existe plus
+[2026-01-20 23:20:10] ⚠️  Processus backend (PID: 13790) n'existe plus
+[2026-01-20 23:20:10] ✅ Tous les processus ont été arrêtés
+[2026-01-20 23:20:18] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 23:20:18] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 23:20:18] ℹ️  Vérification des services existants...
+[2026-01-20 23:20:18] ℹ️  Vérification des prérequis...
+[2026-01-20 23:20:19] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 23:20:19] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 23:20:19] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 23:20:19] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 23:20:19] ℹ️  Démarrage du backend...
+[2026-01-20 23:20:19] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 23:20:21] ✅ Backend démarré (PID: 2840)
+[2026-01-20 23:20:24] ℹ️  Démarrage du frontend...
+[2026-01-20 23:20:27] ✅ Frontend démarré (PID: 2861)
+[2026-01-20 23:20:27] ✅ === Tous les services sont démarrés ===
+[2026-01-20 23:20:27] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 23:20:27] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 23:23:48] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 23:23:48] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 23:23:48] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 23:23:48] ℹ️  Arrêt des processus...
+[2026-01-20 23:23:48] ℹ️  Arrêt du processus frontend (PID: 2861)...
+[2026-01-20 23:23:49] ✅ Processus frontend arrêté proprement
+[2026-01-20 23:23:49] ℹ️  Arrêt du processus backend (PID: 2840)...
+[2026-01-20 23:23:50] ✅ Processus backend arrêté proprement
+[2026-01-20 23:23:50] ✅ Tous les processus ont été arrêtés
+[2026-01-20 23:23:50] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 23:23:50] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 23:23:50] ℹ️  Vérification des services existants...
+[2026-01-20 23:23:51] ℹ️  Vérification des prérequis...
+[2026-01-20 23:23:51] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 23:23:51] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 23:23:51] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 23:23:51] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 23:23:51] ℹ️  Démarrage du backend...
+[2026-01-20 23:23:51] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 23:23:53] ✅ Backend démarré (PID: 3177)
+[2026-01-20 23:23:56] ℹ️  Démarrage du frontend...
+[2026-01-20 23:23:59] ✅ Frontend démarré (PID: 3193)
+[2026-01-20 23:23:59] ✅ === Tous les services sont démarrés ===
+[2026-01-20 23:23:59] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 23:23:59] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 23:24:54] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 23:24:54] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 23:24:54] ℹ️  === Arrêt des services GSGUI ===
+[2026-01-20 23:24:54] ℹ️  Arrêt des processus...
+[2026-01-20 23:24:54] ℹ️  Arrêt du processus frontend (PID: 3193)...
+[2026-01-20 23:24:55] ✅ Processus frontend arrêté proprement
+[2026-01-20 23:24:55] ℹ️  Arrêt du processus backend (PID: 3177)...
+[2026-01-20 23:24:56] ✅ Processus backend arrêté proprement
+[2026-01-20 23:24:56] ✅ Tous les processus ont été arrêtés
+[2026-01-20 23:24:56] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 23:24:56] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 23:24:56] ℹ️  Vérification des services existants...
+[2026-01-20 23:24:56] ℹ️  Vérification des prérequis...
+[2026-01-20 23:24:57] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 23:24:57] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 23:24:57] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 23:24:57] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 23:24:57] ℹ️  Démarrage du backend...
+[2026-01-20 23:24:57] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 23:24:59] ✅ Backend démarré (PID: 3379)
+[2026-01-20 23:25:02] ℹ️  Démarrage du frontend...
+[2026-01-20 23:25:05] ✅ Frontend démarré (PID: 3395)
+[2026-01-20 23:25:05] ✅ === Tous les services sont démarrés ===
+[2026-01-20 23:25:05] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 23:25:05] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 23:37:05] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 23:37:05] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 23:37:05] ℹ️  Vérification des services existants...
+[2026-01-20 23:37:05] ℹ️  Vérification des prérequis...
+[2026-01-20 23:37:10] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 23:37:10] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 23:37:10] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 23:37:10] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 23:37:10] ℹ️  Démarrage du backend...
+[2026-01-20 23:37:10] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 23:37:12] ✅ Backend démarré (PID: 1251)
+[2026-01-20 23:37:15] ℹ️  Démarrage du frontend...
+[2026-01-20 23:37:18] ✅ Frontend démarré (PID: 1487)
+[2026-01-20 23:37:18] ✅ === Tous les services sont démarrés ===
+[2026-01-20 23:37:18] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 23:37:18] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-20 23:42:10] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-20 23:42:10] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-20 23:42:10] ℹ️  Vérification des services existants...
+[2026-01-20 23:42:10] ℹ️  Vérification des prérequis...
+[2026-01-20 23:42:15] ✅ Tous les prérequis sont satisfaits
+[2026-01-20 23:42:15] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-20 23:42:15] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-20 23:42:15] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-20 23:42:15] ℹ️  Démarrage du backend...
+[2026-01-20 23:42:15] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-20 23:42:17] ✅ Backend démarré (PID: 1250)
+[2026-01-20 23:42:20] ℹ️  Démarrage du frontend...
+[2026-01-20 23:42:23] ✅ Frontend démarré (PID: 1416)
+[2026-01-20 23:42:23] ✅ === Tous les services sont démarrés ===
+[2026-01-20 23:42:23] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-20 23:42:23] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-21 09:41:58] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-21 09:41:58] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-21 09:41:58] ℹ️  Vérification des services existants...
+[2026-01-21 09:41:59] ℹ️  Vérification des prérequis...
+[2026-01-21 09:42:03] ✅ Tous les prérequis sont satisfaits
+[2026-01-21 09:42:03] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-21 09:42:03] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-21 09:42:03] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-21 09:42:03] ℹ️  Démarrage du backend...
+[2026-01-21 09:42:03] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-21 09:42:05] ✅ Backend démarré (PID: 1251)
+[2026-01-21 09:42:08] ℹ️  Démarrage du frontend...
+[2026-01-21 09:42:11] ✅ Frontend démarré (PID: 1472)
+[2026-01-21 09:42:11] ✅ === Tous les services sont démarrés ===
+[2026-01-21 09:42:11] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-21 09:42:11] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-21 12:32:16] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-21 12:32:16] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-21 12:32:16] ℹ️  Vérification des services existants...
+[2026-01-21 12:32:16] ℹ️  Vérification des prérequis...
+[2026-01-21 12:32:21] ✅ Tous les prérequis sont satisfaits
+[2026-01-21 12:32:21] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-21 12:32:21] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-21 12:32:21] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-21 12:32:21] ℹ️  Démarrage du backend...
+[2026-01-21 12:32:21] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-21 12:32:23] ✅ Backend démarré (PID: 1252)
+[2026-01-21 12:32:26] ℹ️  Démarrage du frontend...
+[2026-01-21 12:32:29] ✅ Frontend démarré (PID: 1468)
+[2026-01-21 12:32:29] ✅ === Tous les services sont démarrés ===
+[2026-01-21 12:32:29] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-21 12:32:29] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-21 19:30:44] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-21 19:30:44] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-21 19:30:44] ℹ️  Vérification des services existants...
+[2026-01-21 19:30:45] ℹ️  Vérification des prérequis...
+[2026-01-21 19:30:49] ✅ Tous les prérequis sont satisfaits
+[2026-01-21 19:30:49] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-21 19:30:49] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-21 19:30:49] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-21 19:30:49] ℹ️  Démarrage du backend...
+[2026-01-21 19:30:49] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-21 19:30:51] ✅ Backend démarré (PID: 1249)
+[2026-01-21 19:30:54] ℹ️  Démarrage du frontend...
+[2026-01-21 19:30:57] ✅ Frontend démarré (PID: 1430)
+[2026-01-21 19:30:57] ✅ === Tous les services sont démarrés ===
+[2026-01-21 19:30:57] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-21 19:30:57] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-22 10:28:13] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-22 10:28:13] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-22 10:28:13] ℹ️  Vérification des services existants...
+[2026-01-22 10:28:13] ℹ️  Vérification des prérequis...
+[2026-01-22 10:28:18] ✅ Tous les prérequis sont satisfaits
+[2026-01-22 10:28:18] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-22 10:28:18] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-22 10:28:18] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-22 10:28:18] ℹ️  Démarrage du backend...
+[2026-01-22 10:28:18] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-22 10:28:20] ✅ Backend démarré (PID: 1249)
+[2026-01-22 10:28:23] ℹ️  Démarrage du frontend...
+[2026-01-22 10:28:26] ✅ Frontend démarré (PID: 1476)
+[2026-01-22 10:28:26] ✅ === Tous les services sont démarrés ===
+[2026-01-22 10:28:26] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-22 10:28:26] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-22 13:49:45] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-22 13:49:45] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-22 13:49:45] ℹ️  Vérification des services existants...
+[2026-01-22 13:49:45] ℹ️  Vérification des prérequis...
+[2026-01-22 13:49:50] ✅ Tous les prérequis sont satisfaits
+[2026-01-22 13:49:50] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-22 13:49:50] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-22 13:49:50] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-22 13:49:50] ℹ️  Démarrage du backend...
+[2026-01-22 13:49:50] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-22 13:49:52] ✅ Backend démarré (PID: 1249)
+[2026-01-22 13:49:55] ℹ️  Démarrage du frontend...
+[2026-01-22 13:49:58] ✅ Frontend démarré (PID: 1477)
+[2026-01-22 13:49:58] ✅ === Tous les services sont démarrés ===
+[2026-01-22 13:49:58] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-22 13:49:58] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-22 14:50:07] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-22 14:50:07] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-22 14:50:07] ℹ️  Vérification des services existants...
+[2026-01-22 14:50:07] ℹ️  Vérification des prérequis...
+[2026-01-22 14:50:12] ✅ Tous les prérequis sont satisfaits
+[2026-01-22 14:50:12] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-22 14:50:12] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-22 14:50:12] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-22 14:50:12] ℹ️  Démarrage du backend...
+[2026-01-22 14:50:12] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-22 14:50:14] ✅ Backend démarré (PID: 1248)
+[2026-01-22 14:50:17] ℹ️  Démarrage du frontend...
+[2026-01-22 14:50:20] ✅ Frontend démarré (PID: 1469)
+[2026-01-22 14:50:20] ✅ === Tous les services sont démarrés ===
+[2026-01-22 14:50:20] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-22 14:50:20] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-23 02:08:56] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-23 02:08:56] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-23 02:08:56] ℹ️  Vérification des services existants...
+[2026-01-23 02:08:57] ℹ️  Vérification des prérequis...
+[2026-01-23 02:09:01] ✅ Tous les prérequis sont satisfaits
+[2026-01-23 02:09:01] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-23 02:09:01] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-23 02:09:01] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-23 02:09:01] ℹ️  Démarrage du backend...
+[2026-01-23 02:09:01] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-23 02:09:03] ✅ Backend démarré (PID: 1250)
+[2026-01-23 02:09:06] ℹ️  Démarrage du frontend...
+[2026-01-23 02:09:09] ✅ Frontend démarré (PID: 1485)
+[2026-01-23 02:09:09] ✅ === Tous les services sont démarrés ===
+[2026-01-23 02:09:09] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-23 02:09:09] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-01-30 18:10:16] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-01-30 18:10:16] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-01-30 18:10:16] ℹ️  Vérification des services existants...
+[2026-01-30 18:10:16] ℹ️  Vérification des prérequis...
+[2026-01-30 18:10:21] ✅ Tous les prérequis sont satisfaits
+[2026-01-30 18:10:21] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-01-30 18:10:21] ℹ️  npm: npm (/usr/bin/npm)
+[2026-01-30 18:10:21] ℹ️  === Démarrage des services GSGUI ===
+[2026-01-30 18:10:21] ℹ️  Démarrage du backend...
+[2026-01-30 18:10:21] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-01-30 18:10:23] ✅ Backend démarré (PID: 1227)
+[2026-01-30 18:10:26] ℹ️  Démarrage du frontend...
+[2026-01-30 18:10:29] ✅ Frontend démarré (PID: 1474)
+[2026-01-30 18:10:29] ✅ === Tous les services sont démarrés ===
+[2026-01-30 18:10:29] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-01-30 18:10:29] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-02-07 16:13:59] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-02-07 16:13:59] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-02-07 16:13:59] ℹ️  Vérification des services existants...
+[2026-02-07 16:13:59] ℹ️  Vérification des prérequis...
+[2026-02-07 16:14:04] ✅ Tous les prérequis sont satisfaits
+[2026-02-07 16:14:04] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-02-07 16:14:04] ℹ️  npm: npm (/usr/bin/npm)
+[2026-02-07 16:14:04] ℹ️  === Démarrage des services GSGUI ===
+[2026-02-07 16:14:04] ℹ️  Démarrage du backend...
+[2026-02-07 16:14:04] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-02-07 16:14:06] ✅ Backend démarré (PID: 1253)
+[2026-02-07 16:14:09] ℹ️  Démarrage du frontend...
+[2026-02-07 16:14:12] ✅ Frontend démarré (PID: 1488)
+[2026-02-07 16:14:12] ✅ === Tous les services sont démarrés ===
+[2026-02-07 16:14:12] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-02-07 16:14:12] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-02-09 19:55:53] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-02-09 19:55:53] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-02-09 19:55:53] ℹ️  Vérification des services existants...
+[2026-02-09 19:55:53] ℹ️  Vérification des prérequis...
+[2026-02-09 19:55:56] ✅ Tous les prérequis sont satisfaits
+[2026-02-09 19:55:56] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-02-09 19:55:56] ℹ️  npm: npm (/usr/bin/npm)
+[2026-02-09 19:55:56] ℹ️  === Démarrage des services GSGUI ===
+[2026-02-09 19:55:56] ℹ️  Démarrage du backend...
+[2026-02-09 19:55:56] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-02-09 19:55:58] ✅ Backend démarré (PID: 1029)
+[2026-02-09 19:56:01] ℹ️  Démarrage du frontend...
+[2026-02-09 19:56:04] ✅ Frontend démarré (PID: 1040)
+[2026-02-09 19:56:04] ✅ === Tous les services sont démarrés ===
+[2026-02-09 19:56:04] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-02-09 19:56:04] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-02-09 23:39:55] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-02-09 23:39:55] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-02-09 23:39:55] ℹ️  Vérification des services existants...
+[2026-02-09 23:39:55] ℹ️  Vérification des prérequis...
+[2026-02-09 23:39:58] ✅ Tous les prérequis sont satisfaits
+[2026-02-09 23:39:58] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-02-09 23:39:58] ℹ️  npm: npm (/usr/bin/npm)
+[2026-02-09 23:39:58] ℹ️  === Démarrage des services GSGUI ===
+[2026-02-09 23:39:58] ℹ️  Démarrage du backend...
+[2026-02-09 23:39:58] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-02-09 23:40:00] ✅ Backend démarré (PID: 1041)
+[2026-02-09 23:40:03] ℹ️  Démarrage du frontend...
+[2026-02-09 23:40:06] ✅ Frontend démarré (PID: 1052)
+[2026-02-09 23:40:06] ✅ === Tous les services sont démarrés ===
+[2026-02-09 23:40:06] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-02-09 23:40:06] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-02-10 09:40:19] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-02-10 09:40:19] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-02-10 09:40:19] ℹ️  Vérification des services existants...
+[2026-02-10 09:40:20] ℹ️  Vérification des prérequis...
+[2026-02-10 09:40:22] ✅ Tous les prérequis sont satisfaits
+[2026-02-10 09:40:22] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-02-10 09:40:22] ℹ️  npm: npm (/usr/bin/npm)
+[2026-02-10 09:40:22] ℹ️  === Démarrage des services GSGUI ===
+[2026-02-10 09:40:22] ℹ️  Démarrage du backend...
+[2026-02-10 09:40:22] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-02-10 09:40:25] ✅ Backend démarré (PID: 1038)
+[2026-02-10 09:40:28] ℹ️  Démarrage du frontend...
+[2026-02-10 09:40:31] ✅ Frontend démarré (PID: 1180)
+[2026-02-10 09:40:31] ✅ === Tous les services sont démarrés ===
+[2026-02-10 09:40:31] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-02-10 09:40:31] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         [2026-02-20 15:08:26] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-02-20 15:08:26] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-02-20 15:08:26] ℹ️  Vérification des services existants...
+[2026-02-20 15:08:26] ℹ️  Vérification des prérequis...
+[2026-02-20 15:08:29] ✅ Tous les prérequis sont satisfaits
+[2026-02-20 15:08:29] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-02-20 15:08:29] ℹ️  npm: npm (/usr/bin/npm)
+[2026-02-20 15:08:29] ℹ️  === Démarrage des services GSGUI ===
+[2026-02-20 15:08:29] ℹ️  Démarrage du backend...
+[2026-02-20 15:08:29] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-02-20 15:08:31] ✅ Backend démarré (PID: 1040)
+[2026-02-20 15:08:34] ℹ️  Démarrage du frontend...
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  [2026-02-20 15:08:51] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-02-20 15:08:51] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-02-20 15:08:51] ℹ️  Vérification des services existants...
+[2026-02-20 15:08:51] ℹ️  Vérification des prérequis...
+[2026-02-20 15:08:54] ✅ Tous les prérequis sont satisfaits
+[2026-02-20 15:08:54] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-02-20 15:08:54] ℹ️  npm: npm (/usr/bin/npm)
+[2026-02-20 15:08:54] ℹ️  === Démarrage des services GSGUI ===
+[2026-02-20 15:08:54] ℹ️  Démarrage du backend...
+[2026-02-20 15:08:54] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-02-20 15:08:56] ✅ Backend démarré (PID: 1044)
+[2026-02-20 15:08:59] ℹ️  Démarrage du frontend...
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  [2026-02-20 15:09:04] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-02-20 15:09:04] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-02-20 15:09:04] ℹ️  Vérification des services existants...
+[2026-02-20 15:09:04] ℹ️  Vérification des prérequis...
+[2026-02-20 15:09:07] ✅ Tous les prérequis sont satisfaits
+[2026-02-20 15:09:07] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-02-20 15:09:07] ℹ️  npm: npm (/usr/bin/npm)
+[2026-02-20 15:09:07] ℹ️  === Démarrage des services GSGUI ===
+[2026-02-20 15:09:07] ℹ️  Démarrage du backend...
+[2026-02-20 15:09:07] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-02-20 15:09:09] ✅ Backend démarré (PID: 1043)
+[2026-02-20 15:09:12] ℹ️  Démarrage du frontend...
+[2026-02-20 15:09:15] ✅ Frontend démarré (PID: 1181)
+[2026-02-20 15:09:15] ✅ === Tous les services sont démarrés ===
+[2026-02-20 15:09:15] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh status' pour vérifier l'état
+[2026-02-20 15:09:15] ℹ️  Utilisez '/home/bruno/gsgui/process-manager-portable.sh monitor' pour surveillance automatique
+[2026-02-20 15:24:33] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-02-20 15:24:33] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-02-20 15:24:33] ℹ️  Vérification des services existants...
+[2026-02-20 15:24:33] ℹ️  Services existants détectés, arrêt en cours...
+[2026-02-20 15:24:33] ℹ️    - Backend détecté sur port 8001 (PID: 1043)
+[2026-02-20 15:24:33] ℹ️    - Backend PID file: 1043
+[2026-02-20 15:24:33] ℹ️    - Frontend PID file: 1181
+[2026-02-20 15:24:33] ℹ️  Arrêt des processus...
+[2026-02-20 15:24:33] ℹ️  Arrêt du processus frontend (PID: 1181)...
+[2026-02-20 15:24:34] ✅ Processus frontend arrêté proprement
+[2026-02-20 15:24:34] ℹ️  Arrêt du processus backend (PID: 1043)...
+[2026-02-20 15:24:35] ✅ Processus backend arrêté proprement
+[2026-02-20 15:24:35] ✅ Tous les processus ont été arrêtés
+[2026-02-20 15:24:37] ℹ️  Vérification des prérequis...
+[2026-02-20 15:24:37] ✅ Tous les prérequis sont satisfaits
+[2026-02-20 15:24:37] ℹ️  Python: /home/bruno/gsgui/venv/bin/python (environnement virtuel)
+[2026-02-20 15:24:37] ℹ️  npm: npm (/usr/bin/npm)
+[2026-02-20 15:24:37] ℹ️  === Démarrage des services GSGUI ===
+[2026-02-20 15:24:37] ℹ️  Démarrage du backend...
+[2026-02-20 15:24:37] ℹ️  Utilisation de l'environnement virtuel: /home/bruno/gsgui/venv/bin/activate
+[2026-02-20 15:24:39] ✅ Backend démarré (PID: 1984)
+[2026-02-20 15:24:42] ℹ️  Démarrage du frontend...
+[2026-02-20 15:24:45] ✅ Frontend démarré (PID: 1999)
+[2026-02-20 15:24:46] ✅ === Tous les services sont démarrés ===
+[2026-02-20 15:24:46] ℹ️  Utilisez './process-manager-portable.sh status' pour vérifier l'état
+[2026-02-20 15:24:46] ℹ️  Utilisez './process-manager-portable.sh monitor' pour surveillance automatique
+[2026-02-20 15:25:31] ℹ️  Détection: OS=linux, Script dir=/home/bruno/gsgui
+[2026-02-20 15:25:31] ℹ️  Répertoires créés: /home/bruno/gsgui/pids, /home/bruno/gsgui/logs
+[2026-02-20 15:25:31] ℹ️  === État des services GSGUI ===
+[2026-02-20 15:25:31] ✅ Backend actif (PID: 1984)
+[2026-02-20 15:25:31] ✅ Frontend actif (PID: 1999)
+[2026-02-20 15:25:31] ✅ Tous les services sont actifs

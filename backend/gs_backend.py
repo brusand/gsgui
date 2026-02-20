@@ -3323,11 +3323,11 @@ def load_profiles_from_ini():
         profiles = ProfileService.get_all_profiles()
         
         for profile_name in profiles.keys():
-            print(f"✅ Profil {profile_name} chargé depuis .ini")
-        
-        print(f"📋 {len(profiles)} profil(s) chargé(s)")
+            logger.info(f"Profil {profile_name} charge depuis .ini")
+
+        logger.info(f"{len(profiles)} profil(s) charge(s)")
     except Exception as e:
-        print(f"❌ Erreur chargement profils: {e}")
+        logger.error(f"Erreur chargement profils: {e}")
 
 @app.on_event("startup")
 async def startup_event():
