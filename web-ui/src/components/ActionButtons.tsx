@@ -21,8 +21,10 @@ interface ActionButtonsProps {
   onShowStrategies: () => void;
   onDeepPurge: () => void;
   onToggleAutoRefresh: () => void;
+  onToggleDebugLogs: () => void;
   autoRefreshEnabled: boolean;
   autoRefreshInterval: number;
+  debugLogsEnabled: boolean;
 }
 
 const ActionButtons: React.FC<ActionButtonsProps> = ({
@@ -42,8 +44,10 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
   onShowStrategies,
   onDeepPurge,
   onToggleAutoRefresh,
+  onToggleDebugLogs,
   autoRefreshEnabled,
-  autoRefreshInterval
+  autoRefreshInterval,
+  debugLogsEnabled
 }) => {
   const [showVoteDialog, setShowVoteDialog] = useState<boolean>(false);
   const [showStrategyDialog, setShowStrategyDialog] = useState<boolean>(false);
@@ -195,6 +199,17 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
           title="Voir les logs du frontend dans une fenêtre dédiée"
         >
           📋 Logs
+        </button>
+
+        {/* Bouton Debug Logs */}
+        <button
+          onClick={onToggleDebugLogs}
+          disabled={isLoading}
+          className={`btn ${debugLogsEnabled ? 'btn-warning' : 'btn-secondary'}`}
+          title={debugLogsEnabled ? 'Désactiver les logs backend (votes/turbos)' : 'Activer les logs backend (votes/turbos)'}
+          style={{ opacity: debugLogsEnabled ? 1 : 0.6 }}
+        >
+          {debugLogsEnabled ? '🔔 Debug ON' : '🔕 Debug OFF'}
         </button>
 
         {/* Bouton Purge Profonde */}

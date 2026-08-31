@@ -29,6 +29,7 @@ const MainInterface: React.FC<MainInterfaceProps> = ({
   const [isStrategiesPanelOpen, setIsStrategiesPanelOpen] = useState(false);
   const [autoRefreshEnabled, setAutoRefreshEnabled] = useState(false);
   const [autoRefreshInterval, setAutoRefreshInterval] = useState(5);
+  const [debugLogsEnabled, setDebugLogsEnabled] = useState(false);
 
   // Helper functions pour récupérer les détails des stratégies depuis strategies.ini
   // Commenté temporairement - pas utilisé actuellement
@@ -533,6 +534,15 @@ const MainInterface: React.FC<MainInterfaceProps> = ({
     }
   };
 
+  const handleToggleDebugLogs = async () => {
+    try {
+      const result = await apiClient.toggleDebugLogs();
+      setDebugLogsEnabled(result.enabled);
+    } catch (error) {
+      console.error('Erreur toggle debug logs:', error);
+    }
+  };
+
   // Charger le statut de l'auto-refresh au démarrage
   useEffect(() => {
     const loadAutoRefreshStatus = async () => {
@@ -555,6 +565,18 @@ const MainInterface: React.FC<MainInterfaceProps> = ({
 
     loadAutoRefreshStatus();
   }, [profileName]);
+
+  useEffect(() => {
+    const loadDebugLogsStatus = async () => {
+      try {
+        const result = await apiClient.getDebugLogsStatus();
+        setDebugLogsEnabled(result.enabled);
+      } catch (error) {
+        console.error('Erreur chargement statut debug logs:', error);
+      }
+    };
+    loadDebugLogsStatus();
+  }, []);
 
   return (
     <div className="main-interface">
@@ -589,8 +611,10 @@ const MainInterface: React.FC<MainInterfaceProps> = ({
           onShowStrategies={() => setIsStrategiesPanelOpen(!isStrategiesPanelOpen)}
           onDeepPurge={handleDeepPurge}
           onToggleAutoRefresh={handleToggleAutoRefresh}
+          onToggleDebugLogs={handleToggleDebugLogs}
           autoRefreshEnabled={autoRefreshEnabled}
           autoRefreshInterval={autoRefreshInterval}
+          debugLogsEnabled={debugLogsEnabled}
         />
 
         <ChallengeTable
