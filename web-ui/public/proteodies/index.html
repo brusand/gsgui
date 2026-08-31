@@ -2047,14 +2047,8 @@ function buildFilters(){
   const catCounts={};
   PROTEODIES.forEach(p=>{catCounts[p.cat]=(catCounts[p.cat]||0)+1;});
   const cats=Object.keys(catCounts).sort((a,b)=>catCounts[b]-catCounts[a]);
-  const stored=localStorage.getItem('proteodies-filters');
-  if(stored){
-    try{activeFilters=new Set(JSON.parse(stored));}catch(e){}
-  }else{
-    // Par défaut : sélectionner toutes les catégories au premier chargement
-    activeFilters=new Set(cats);
-    // Ne pas sauvegarder ici - sauvegarde uniquement au Play
-  }
+  // NE PAS recharger depuis localStorage ici - on utilise activeFilters tel quel
+  // L'initialisation se fait une seule fois au chargement de la page
   const allSelected=activeFilters.size===cats.length;
   const noneSelected=activeFilters.size===0;
   const all=document.createElement('div');
@@ -2252,6 +2246,18 @@ const phLogs=JSON.parse(localStorage.getItem('protocol-h-logs')||'[]');
 const phBtn=document.getElementById('protocol-h');
 if(phBtn){
   phBtn.title='Protocole Humain (TPH1/Sérotonine) - '+phLogs.length+' sessions loguées - Console: exportProtocolHLogs()';
+}
+
+// Initialiser activeFilters depuis localStorage UNE SEULE FOIS au chargement
+const catCounts={};
+PROTEODIES.forEach(p=>{catCounts[p.cat]=(catCounts[p.cat]||0)+1;});
+const allCats=Object.keys(catCounts);
+const storedFilters=localStorage.getItem('proteodies-filters');
+if(storedFilters){
+  try{activeFilters=new Set(JSON.parse(storedFilters));}catch(e){activeFilters=new Set(allCats);}
+}else{
+  // Par défaut : sélectionner toutes les catégories au premier chargement
+  activeFilters=new Set(allCats);
 }
 
 buildFilters();
