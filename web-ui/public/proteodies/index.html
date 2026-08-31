@@ -1461,6 +1461,23 @@ function autoSelectScale(){
 }
 async function startSession(){
   if(playing)return;
+
+  // Sauvegarder les choix utilisateur au moment du Play
+  saveCheckedProteodies();
+  localStorage.setItem('proteodies-filters',JSON.stringify([...activeFilters]));
+  // Options déjà sauvegardées individuellement mais on les regroupe ici pour cohérence
+  localStorage.setItem('proteodies-bpm',document.getElementById('bpm').value);
+  localStorage.setItem('proteodies-reverb',document.getElementById('rvb').value);
+  localStorage.setItem('proteodies-scale',document.getElementById('gamme').value);
+  localStorage.setItem('proteodies-audiomode',document.getElementById('audio-mode').value);
+  localStorage.setItem('proteodies-loop',document.getElementById('loop-chk').checked);
+  localStorage.setItem('proteodies-infinite',document.getElementById('infinite-chk').checked);
+  const limitChk=document.getElementById('limit-chk');
+  if(limitChk){
+    localStorage.setItem('proteodies-limit',limitChk.checked);
+    localStorage.setItem('proteodies-limit-max',document.getElementById('limit-max').value);
+  }
+
   const queue=getQueue();
   if(!queue.length){
     if(activeFilters.size===0){
@@ -2036,7 +2053,7 @@ function buildFilters(){
   }else{
     // Par défaut : sélectionner toutes les catégories au premier chargement
     activeFilters=new Set(cats);
-    localStorage.setItem('proteodies-filters',JSON.stringify([...activeFilters]));
+    // Ne pas sauvegarder ici - sauvegarde uniquement au Play
   }
   const allSelected=activeFilters.size===cats.length;
   const noneSelected=activeFilters.size===0;
@@ -2055,7 +2072,7 @@ function buildFilters(){
       activeFilters.clear();
       cats.forEach(c=>activeFilters.add(c));
     }
-    localStorage.setItem('proteodies-filters',JSON.stringify([...activeFilters]));
+    // Ne pas sauvegarder ici - sauvegarde uniquement au Play
     buildFilters();buildPlaylist();
   };
   fw.appendChild(all);
@@ -2066,12 +2083,13 @@ function buildFilters(){
     btn.innerHTML='<span>'+cat+' '+catName+'</span><span class="filter-count">'+catCounts[cat]+'</span>';
     btn.onclick=()=>{
       // Toggle on/off de la catégorie (sans restriction)
-      if(activeFilters.has(cat)){
+      const wasActive=activeFilters.has(cat);
+      if(wasActive){
         activeFilters.delete(cat);
       }else{
         activeFilters.add(cat);
       }
-      localStorage.setItem('proteodies-filters',JSON.stringify([...activeFilters]));
+      // Ne pas sauvegarder ici - sauvegarde uniquement au Play
       // Auto-ajuste durée à 15 min si uniquement catégorie 🦟 ou 😴 sélectionnée
       if(activeFilters.size===1&&(activeFilters.has('🦟')||activeFilters.has('😴'))){
         document.getElementById('dur').value=15;
@@ -2094,11 +2112,10 @@ function buildPlaylist(){
 
   // Si aucune donnée sauvegardée, cocher toutes les protéodies filtrées par défaut
   // Sinon, utiliser exactement la valeur sauvegardée
+  // NE PAS sauvegarder ici - sauvegarde uniquement au Play
   let checkedIds;
   if(!hasStoredData){
     checkedIds=filtered.map(p=>p.id);
-    // Sauvegarder immédiatement
-    localStorage.setItem('proteodies-checked',JSON.stringify(checkedIds));
   }else{
     checkedIds=JSON.parse(storedCheckedRaw);
   }
@@ -2122,7 +2139,7 @@ function buildPlaylist(){
     const lengthBadge=limitEnabled&&originalLength>maxNotes
       ?`<span class="pl-badge" style="background:${col}22;color:${col};border:0.5px solid ${col}">${seq.length}/${originalLength}aa ✂️</span>`
       :`<span class="pl-badge" style="background:${col}22;color:${col};border:0.5px solid ${col}">${originalLength}aa</span>`;
-    div.innerHTML='<input type="checkbox" id="chk-'+p.id+'"'+(isChecked?' checked':'')+' onchange="saveCheckedProteodies();autoSelectAudioMode();autoSelectScale()">'
+    div.innerHTML='<input type="checkbox" id="chk-'+p.id+'"'+(isChecked?' checked':'')+' onchange="autoSelectAudioMode();autoSelectScale()">'
       +'<div class="pl-label"><div class="pl-name"><span style="margin-right:4px">'+p.cat+'</span>'+p.name
       +lengthBadge+'</div>'
       +'<div class="pl-meta">'+p.desc+' · '+durStr+'/'+I18N[currentLang].loop+'</div></div>'
