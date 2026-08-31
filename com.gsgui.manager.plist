@@ -7,19 +7,16 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/Users/bruno/gsgui/process-manager-portable.sh</string>
-        <string>monitor</string>
+        <string>/Users/bruno/gsgui/launchd-wrapper-wait-mount.sh</string>
     </array>
     <key>WorkingDirectory</key>
     <string>/Users/bruno/gsgui</string>
     <key>RunAtLoad</key>
     <true/>
-    <key>KeepAlive</key>
-    <true/>
     <key>StandardOutPath</key>
-    <string>/Users/bruno/gsgui/logs/launchd.out.log</string>
+    <string>/Users/bruno/Library/Logs/gsgui/launchd.out.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/bruno/gsgui/logs/launchd.err.log</string>
+    <string>/Users/bruno/Library/Logs/gsgui/launchd.err.log</string>
     <key>EnvironmentVariables</key>
     <dict>
         <key>PATH</key>
@@ -27,7 +24,5 @@
         <key>HOME</key>
         <string>/Users/bruno</string>
     </dict>
-    <key>ThrottleInterval</key>
-    <integer>30</integer>
 </dict>
 </plist>

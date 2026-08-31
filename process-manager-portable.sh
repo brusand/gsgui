@@ -783,10 +783,14 @@ main() {
         "monitor")
             check_requirements
             log_info "=== Démarrage avec surveillance automatique ==="
-            
+
             # Démarrer les services si nécessaire
+            set +e  # Désactiver temporairement l'exit sur erreur
             check_processes
-            if [[ $? -ne 0 ]]; then
+            local check_status=$?
+            set -e  # Réactiver l'exit sur erreur
+
+            if [[ $check_status -ne 0 ]]; then
                 start_backend
                 sleep 3
                 start_frontend
