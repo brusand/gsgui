@@ -2102,16 +2102,23 @@ function buildPlaylist(){
 
   // Vérifier si localStorage existe pour proteodies-checked
   const storedCheckedRaw=localStorage.getItem('proteodies-checked');
-  const hasStoredData=storedCheckedRaw!==null;
+  let storedChecked=null;
+  if(storedCheckedRaw){
+    try{
+      storedChecked=JSON.parse(storedCheckedRaw);
+      // Si tableau vide, le traiter comme absence de données
+      if(Array.isArray(storedChecked)&&storedChecked.length===0){
+        storedChecked=null;
+      }
+    }catch(e){storedChecked=null;}
+  }
 
-  // Si aucune donnée sauvegardée, cocher toutes les protéodies filtrées par défaut
-  // Sinon, utiliser exactement la valeur sauvegardée
-  // NE PAS sauvegarder ici - sauvegarde uniquement au Play
+  // Si aucune donnée sauvegardée OU tableau vide, cocher TOUTES les protéodies filtrées par défaut
   let checkedIds;
-  if(!hasStoredData){
-    checkedIds=filtered.map(p=>p.id);
+  if(storedChecked===null){
+    checkedIds=filtered.map(p=>p.id);  // ← TOUTES COCHÉES PAR DÉFAUT
   }else{
-    checkedIds=JSON.parse(storedCheckedRaw);
+    checkedIds=storedChecked;
   }
 
   const limitEnabled=document.getElementById('limit-chk').checked;
