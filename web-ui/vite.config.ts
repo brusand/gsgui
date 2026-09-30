@@ -18,6 +18,13 @@ export default defineConfig({
             res.end(fs.readFileSync(filePath))
             return
           }
+          // Route test auditif
+          if (req.url === '/proteodies/test-auditif' || req.url === '/proteodies/test-auditif.html') {
+            const filePath = path.resolve(__dirname, 'public/proteodies/test-auditif.html')
+            res.setHeader('Content-Type', 'text/html')
+            res.end(fs.readFileSync(filePath))
+            return
+          }
           // Route proteodies V2
           if (req.url === '/proteodies_audio' || req.url === '/proteodies_audio/') {
             const filePath = path.resolve(__dirname, 'public/proteodies_audio/index.html')
