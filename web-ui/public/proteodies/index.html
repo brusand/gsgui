@@ -188,6 +188,8 @@ canvas.wave{width:100%;height:40px;border-radius:6px;background:var(--bg3);margi
       <option value="canal_right" data-i18n="canal_right">🔊 Canal droit seul</option>
       <option value="canal_alternate" data-i18n="canal_alternate">🔄 Canaux alternés (10s)</option>
       <option value="isochrone_asymmetric" data-i18n="isochrone_asymmetric">⚖️ Isochrone asymétrique</option>
+      <option value="enriched_left" data-i18n="enriched_left">🎵 Signal enrichi canal gauche</option>
+      <option value="enriched_right" data-i18n="enriched_right">🎵 Signal enrichi canal droit</option>
     </select>
     <span id="audio-mode-freq" style="display:none;font-size:12px;color:var(--text2);white-space:nowrap"></span>
   </div>
@@ -1202,6 +1204,12 @@ function playNote(freq,dur,vel,cat='🧬'){
   }else if(audioMode==='isochrone_asymmetric'){
     // Isochrone asymétrique : gauche 2 Hz, droite 10 Hz
     playIsochroneAsymmetric(freq,dur,vel);
+  }else if(audioMode==='enriched_left'){
+    // Signal enrichi harmoniques canal gauche (rééducation auditive)
+    playEnrichedNote(freq,dur,vel,-1);
+  }else if(audioMode==='enriched_right'){
+    // Signal enrichi harmoniques canal droit
+    playEnrichedNote(freq,dur,vel,1);
   }else if(audioMode==='isochrone'){
     playIsochroneNote(freq,dur,vel,beatFreq);
   }else{
@@ -1296,6 +1304,60 @@ function playIsochroneAsymmetric(freq,dur,vel){
   lfoR.connect(lgR);lgR.connect(gR.gain);
   oR.connect(gR);gR.connect(panR);panR.connect(masterGain);
   oR.start(t);oR.stop(t+dur);lfoR.start(t);lfoR.stop(t+dur);
+}
+
+function playEnrichedNote(freq,dur,vel,panValue){
+  // Signal enrichi avec onde triangle + harmoniques pour meilleure perception basses fréquences
+  // panValue: -1 = gauche, 1 = droite
+  const t=audioCtx.currentTime;
+  const pan=audioCtx.createStereoPanner();
+  pan.pan.value=panValue;
+  const masterG=audioCtx.createGain();
+
+  // Onde fondamentale (triangle riche en harmoniques impairs)
+  const o1=audioCtx.createOscillator(),g1=audioCtx.createGain();
+  o1.type='triangle';
+  o1.frequency.value=freq;
+  g1.gain.value=0.5; // 50% du volume total
+
+  // Harmonique 3 (renforce perception grave)
+  const o3=audioCtx.createOscillator(),g3=audioCtx.createGain();
+  o3.type='sine';
+  o3.frequency.value=freq*3;
+  g3.gain.value=0.15; // 15% du volume total
+
+  // Harmonique 5 (enrichit le spectre)
+  const o5=audioCtx.createOscillator(),g5=audioCtx.createGain();
+  o5.type='sine';
+  o5.frequency.value=freq*5;
+  g5.gain.value=0.08; // 8% du volume total
+
+  // Modulation d'amplitude douce à 4 Hz (évite acouphènes)
+  const lfo=audioCtx.createOscillator(),lfoG=audioCtx.createGain();
+  lfo.type='sine';
+  lfo.frequency.value=4; // 4 Hz = Theta (régénération)
+  lfoG.gain.value=vel*0.15; // Modulation légère
+
+  // Enveloppe ADSR douce
+  masterG.gain.setValueAtTime(0,t);
+  masterG.gain.linearRampToValueAtTime(vel*0.6,t+0.08); // Attack 80ms
+  masterG.gain.setValueAtTime(vel*0.6,t+dur*0.75); // Sustain
+  masterG.gain.exponentialRampToValueAtTime(0.001,t+dur*0.98); // Release doux
+
+  // Connecter tout
+  lfo.connect(lfoG);
+  lfoG.connect(masterG.gain);
+  o1.connect(g1);g1.connect(masterG);
+  o3.connect(g3);g3.connect(masterG);
+  o5.connect(g5);g5.connect(masterG);
+  masterG.connect(pan);
+  pan.connect(masterGain);
+
+  // Démarrer et arrêter
+  o1.start(t);o1.stop(t+dur);
+  o3.start(t);o3.stop(t+dur);
+  o5.start(t);o5.stop(t+dur);
+  lfo.start(t);lfo.stop(t+dur);
 }
 
 function showSeq(prot){
