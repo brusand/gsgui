@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Auditif - Perception Harmoniques</title>
+<style>
+:root{
+  --bg:#0D1117;--bg2:#161B22;--bg3:#21262D;
+  --text:#C9D1D9;--text2:#8B949E;
+  --teal:#1D9E75;--blue:#3B82F6;--orange:#D85A30;
+  --border:#30363D;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg);color:var(--text);padding:20px;
+  line-height:1.6;
+}
+.container{max-width:900px;margin:0 auto}
+.header{text-align:center;margin-bottom:40px}
+.header h1{font-size:28px;color:var(--teal);margin-bottom:10px}
+.header p{color:var(--text2);font-size:14px}
+.card{
+  background:var(--bg2);border:0.5px solid var(--border);
+  border-radius:12px;padding:24px;margin-bottom:20px;
+}
+.card-title{font-size:18px;font-weight:600;margin-bottom:16px;color:var(--teal)}
+.btn{
+  padding:12px 24px;border-radius:8px;border:none;
+  font-size:14px;font-weight:500;cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-primary{background:var(--teal);color:white}
+.btn-primary:hover{background:#17805F}
+.btn-primary:disabled{background:var(--bg3);color:var(--text2);cursor:not-allowed}
+.btn-secondary{background:var(--bg3);color:var(--text);border:0.5px solid var(--border)}
+.btn-secondary:hover{background:var(--border)}
+.test-controls{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.progress-bar{
+  height:6px;background:var(--bg3);border-radius:3px;
+  overflow:hidden;margin:16px 0;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));
+  transition:width 0.3s;
+}
+.result-box{
+  background:var(--bg3);padding:16px;border-radius:8px;
+  border-left:3px solid var(--teal);margin-top:16px;
+}
+.result-value{font-size:32px;font-weight:700;color:var(--teal)}
+.result-label{font-size:13px;color:var(--text2);margin-top:4px}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:16px;margin-top:16px;
+}
+.stat-card{
+  background:var(--bg3);padding:16px;border-radius:8px;
+  text-align:center;
+}
+.warning{
+  background:#3D2817;border-left:3px solid var(--orange);
+  padding:12px;border-radius:6px;margin:16px 0;
+  font-size:13px;color:#FFB380;
+}
+.step{margin-bottom:24px}
+.step-number{
+  display:inline-block;width:32px;height:32px;
+  background:var(--teal);color:white;border-radius:50%;
+  text-align:center;line-height:32px;font-weight:700;
+  margin-right:12px;
+}
+.volume-slider{
+  width:100%;height:6px;border-radius:3px;
+  background:var(--bg3);outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+.volume-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--teal);cursor:pointer;
+}
+.volume-slider::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--teal);cursor:pointer;border:none;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>🎧 Test Auditif - Perception Avec/Sans Harmoniques</h1>
+    <p>Test automatisé pour mesurer votre seuil de détection à 125 Hz</p>
+  </div>
+
+  <div class="warning">
+    ⚠️ <strong>IMPORTANT :</strong> Ce test nécessite un <strong>casque audio de qualité</strong> et un environnement calme. Si vous ressentez des acouphènes ou une gêne, arrêtez immédiatement.
+  </div>
+
+  <!-- Écran Instructions -->
+  <div id="screen-instructions" class="card">
+    <div class="card-title">📋 Instructions du Test</div>
+
+    <div class="step">
+      <span class="step-number">1</span>
+      <strong>Préparation :</strong>
+      <ul style="margin-left:50px;margin-top:8px">
+        <li>Mettez votre casque audio</li>
+        <li>Trouvez un endroit calme</li>
+        <li>Préparez-vous à boucher une oreille physiquement (avec votre doigt)</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <span class="step-number">2</span>
+      <strong>Test Oreille Droite (Référence) :</strong>
+      <ul style="margin-left:50px;margin-top:8px">
+        <li>Bouchez votre <strong>oreille gauche</strong></li>
+        <li>Le signal démarre silencieux et augmente progressivement</li>
+        <li>Cliquez sur <strong>"J'entends"</strong> dès que vous détectez le son</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <span class="step-number">3</span>
+      <strong>Test Oreille Gauche - Signal Pur :</strong>
+      <ul style="margin-left:50px;margin-top:8px">
+        <li>Bouchez votre <strong>oreille droite</strong></li>
+        <li>Signal sinusoïdal pur 125 Hz</li>
+        <li>Cliquez "J'entends" dès détection</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <span class="step-number">4</span>
+      <strong>Test Oreille Gauche - Signal Enrichi :</strong>
+      <ul style="margin-left:50px;margin-top:8px">
+        <li>Gardez l'<strong>oreille droite bouchée</strong></li>
+        <li>Signal enrichi (triangle + harmoniques 3×, 5×)</li>
+        <li>Cliquez "J'entends" dès détection</li>
+      </ul>
+    </div>
+
+    <div class="test-controls">
+      <button class="btn btn-primary" onclick="startTest()">🎯 Commencer le Test</button>
+      <button class="btn btn-secondary" onclick="window.location.href='./index.html'">← Retour aux Protéodies</button>
+    </div>
+  </div>
+
+  <!-- Écran Test en cours -->
+  <div id="screen-testing" class="card hidden">
+    <div class="card-title" id="test-title">Test en cours...</div>
+
+    <div id="test-instruction" style="font-size:16px;margin:20px 0;color:var(--text2)"></div>
+
+    <div class="progress-bar">
+      <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+    </div>
+
+    <div style="text-align:center;margin:32px 0">
+      <div style="font-size:14px;color:var(--text2);margin-bottom:12px">Volume actuel</div>
+      <div id="current-db" style="font-size:48px;font-weight:700;color:var(--teal)">-80 dB</div>
+    </div>
+
+    <div class="test-controls" style="justify-content:center">
+      <button id="btn-hear" class="btn btn-primary" onclick="markHeard()" disabled>
+        ✋ J'entends le son
+      </button>
+      <button class="btn btn-secondary" onclick="cancelTest()">Annuler</button>
+    </div>
+  </div>
+
+  <!-- Écran Résultats -->
+  <div id="screen-results" class="card hidden">
+    <div class="card-title">📊 Résultats du Test</div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="result-value" id="result-right">-- dB</div>
+        <div class="result-label">Oreille droite<br>(référence)</div>
+      </div>
+      <div class="stat-card">
+        <div class="result-value" id="result-left-pure">-- dB</div>
+        <div class="result-label">Oreille gauche<br>(signal pur)</div>
+      </div>
+      <div class="stat-card">
+        <div class="result-value" id="result-left-enriched">-- dB</div>
+        <div class="result-label">Oreille gauche<br>(signal enrichi)</div>
+      </div>
+    </div>
+
+    <div class="result-box" style="margin-top:24px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:12px">📈 Analyse</div>
+      <div id="analysis-text" style="font-size:14px;line-height:1.8"></div>
+    </div>
+
+    <div class="test-controls" style="margin-top:24px">
+      <button class="btn btn-primary" onclick="restartTest()">🔄 Recommencer le Test</button>
+      <button class="btn btn-secondary" onclick="window.location.href='./index.html'">← Retour aux Protéodies</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let audioCtx;
+let currentOsc,currentGain,currentLFO,currentLFOGain;
+let testPhase=0; // 0=right, 1=left pure, 2=left enriched
+let currentDB=-80;
+let testInterval;
+let results={right:null,leftPure:null,leftEnriched:null};
+
+async function startTest(){
+  document.getElementById('screen-instructions').classList.add('hidden');
+  document.getElementById('screen-testing').classList.remove('hidden');
+
+  if(!audioCtx){
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  }
+  if(audioCtx.state==='suspended')await audioCtx.resume();
+
+  testPhase=0;
+  currentDB=-80;
+  startPhase();
+}
+
+function startPhase(){
+  const titles=['🎧 Test Oreille Droite (Référence)','🎧 Test Oreille Gauche - Signal Pur','🎧 Test Oreille Gauche - Signal Enrichi'];
+  const instructions=[
+    '👉 Bouchez votre <strong>OREILLE GAUCHE</strong> et écoutez attentivement...',
+    '👈 Bouchez votre <strong>OREILLE DROITE</strong> et écoutez le signal pur...',
+    '👈 Gardez l\'<strong>OREILLE DROITE BOUCHÉE</strong> et écoutez le signal enrichi...'
+  ];
+
+  document.getElementById('test-title').innerHTML=titles[testPhase];
+  document.getElementById('test-instruction').innerHTML=instructions[testPhase];
+  document.getElementById('progress-fill').style.width=(testPhase/3*100)+'%';
+
+  currentDB=-80;
+  document.getElementById('btn-hear').disabled=false;
+
+  setTimeout(()=>{
+    playTestTone();
+    testInterval=setInterval(()=>{
+      currentDB+=0.5;
+      if(currentDB>0){
+        currentDB=0;
+        clearInterval(testInterval);
+        stopTestTone();
+        alert('Le volume maximum a été atteint. Test annulé pour cette oreille.');
+        cancelTest();
+      }
+      updateVolume();
+      document.getElementById('current-db').textContent=currentDB.toFixed(1)+' dB';
+    },200); // Augmente de 0.5 dB toutes les 200ms
+  },2000);
+}
+
+function playTestTone(){
+  const freq=125; // 125 Hz
+  const t=audioCtx.currentTime;
+
+  if(testPhase===0){
+    // Oreille droite : signal pur mono droite
+    const pan=audioCtx.createStereoPanner();
+    pan.pan.value=1; // Droite
+    currentGain=audioCtx.createGain();
+    currentOsc=audioCtx.createOscillator();
+    currentOsc.type='sine';
+    currentOsc.frequency.value=freq;
+    currentGain.gain.value=0;
+    currentOsc.connect(currentGain);
+    currentGain.connect(pan);
+    pan.connect(audioCtx.destination);
+    currentOsc.start(t);
+  }else if(testPhase===1){
+    // Oreille gauche : signal pur mono gauche
+    const pan=audioCtx.createStereoPanner();
+    pan.pan.value=-1; // Gauche
+    currentGain=audioCtx.createGain();
+    currentOsc=audioCtx.createOscillator();
+    currentOsc.type='sine';
+    currentOsc.frequency.value=freq;
+    currentGain.gain.value=0;
+    currentOsc.connect(currentGain);
+    currentGain.connect(pan);
+    pan.connect(audioCtx.destination);
+    currentOsc.start(t);
+  }else if(testPhase===2){
+    // Oreille gauche : signal enrichi (triangle + harmoniques)
+    const pan=audioCtx.createStereoPanner();
+    pan.pan.value=-1; // Gauche
+    currentGain=audioCtx.createGain();
+    currentGain.gain.value=0;
+
+    // Fondamental triangle
+    const o1=audioCtx.createOscillator(),g1=audioCtx.createGain();
+    o1.type='triangle';
+    o1.frequency.value=freq;
+    g1.gain.value=0.5;
+
+    // Harmonique 3
+    const o3=audioCtx.createOscillator(),g3=audioCtx.createGain();
+    o3.type='sine';
+    o3.frequency.value=freq*3;
+    g3.gain.value=0.15;
+
+    // Harmonique 5
+    const o5=audioCtx.createOscillator(),g5=audioCtx.createGain();
+    o5.type='sine';
+    o5.frequency.value=freq*5;
+    g5.gain.value=0.08;
+
+    // Modulation 4 Hz
+    currentLFO=audioCtx.createOscillator();
+    currentLFOGain=audioCtx.createGain();
+    currentLFO.type='sine';
+    currentLFO.frequency.value=4;
+    currentLFOGain.gain.value=0.1;
+
+    currentLFO.connect(currentLFOGain);
+    currentLFOGain.connect(currentGain.gain);
+
+    o1.connect(g1);g1.connect(currentGain);
+    o3.connect(g3);g3.connect(currentGain);
+    o5.connect(g5);g5.connect(currentGain);
+
+    currentGain.connect(pan);
+    pan.connect(audioCtx.destination);
+
+    currentOsc=o1; // Store for stopping
+    o1.start(t);
+    o3.start(t);
+    o5.start(t);
+    currentLFO.start(t);
+  }
+}
+
+function updateVolume(){
+  if(currentGain){
+    // Convert dB to amplitude (0 dB = 1.0, -80 dB = 0.0001)
+    const amplitude=Math.pow(10,currentDB/20);
+    currentGain.gain.setValueAtTime(amplitude*0.3,audioCtx.currentTime);
+  }
+}
+
+function stopTestTone(){
+  if(currentOsc){
+    currentOsc.stop();
+    currentOsc=null;
+  }
+  if(currentLFO){
+    currentLFO.stop();
+    currentLFO=null;
+  }
+}
+
+function markHeard(){
+  clearInterval(testInterval);
+  stopTestTone();
+  document.getElementById('btn-hear').disabled=true;
+
+  // Enregistrer résultat
+  if(testPhase===0){
+    results.right=currentDB;
+  }else if(testPhase===1){
+    results.leftPure=currentDB;
+  }else if(testPhase===2){
+    results.leftEnriched=currentDB;
+  }
+
+  testPhase++;
+
+  if(testPhase<3){
+    setTimeout(()=>startPhase(),1500);
+  }else{
+    showResults();
+  }
+}
+
+function showResults(){
+  document.getElementById('screen-testing').classList.add('hidden');
+  document.getElementById('screen-results').classList.remove('hidden');
+
+  document.getElementById('result-right').textContent=results.right.toFixed(1)+' dB';
+  document.getElementById('result-left-pure').textContent=results.leftPure.toFixed(1)+' dB';
+  document.getElementById('result-left-enriched').textContent=results.leftEnriched.toFixed(1)+' dB';
+
+  // Analyse
+  const ecartOreilles=Math.abs(results.leftPure-results.right);
+  const ameliorationHarmoniques=results.leftPure-results.leftEnriched;
+
+  let analysis='';
+  analysis+=`<strong>Écart entre oreilles (signal pur) :</strong> ${ecartOreilles.toFixed(1)} dB<br>`;
+
+  if(ecartOreilles<10){
+    analysis+=`✅ Écart faible - Audition relativement symétrique<br>`;
+  }else if(ecartOreilles<20){
+    analysis+=`⚠️ Écart modéré - Asymétrie auditive détectée<br>`;
+  }else{
+    analysis+=`🚨 Écart important - Consulter un ORL recommandé<br>`;
+  }
+
+  analysis+=`<br><strong>Amélioration avec harmoniques :</strong> ${ameliorationHarmoniques.toFixed(1)} dB<br>`;
+
+  if(ameliorationHarmoniques>5){
+    analysis+=`✅ <strong>Amélioration significative</strong> - Votre oreille gauche bénéficie grandement des harmoniques !<br>`;
+    analysis+=`→ <strong>Recommandation :</strong> Utiliser le mode <strong>🎵 Signal enrichi canal gauche</strong><br>`;
+  }else if(ameliorationHarmoniques>2){
+    analysis+=`⚡ Amélioration modérée - Les harmoniques aident un peu<br>`;
+    analysis+=`→ <strong>Recommandation :</strong> Alterner entre <strong>🔔 Bols</strong> et <strong>🎵 Signal enrichi</strong><br>`;
+  }else{
+    analysis+=`→ Peu de différence entre signal pur et enrichi<br>`;
+    analysis+=`→ <strong>Recommandation :</strong> Utiliser les <strong>🔔 Bols tibétains</strong> (harmoniques naturels)<br>`;
+  }
+
+  analysis+=`<br><strong>Objectif de rééducation :</strong> Réduire l'écart à < 10 dB en 12 semaines`;
+
+  document.getElementById('analysis-text').innerHTML=analysis;
+
+  // Sauvegarder dans localStorage
+  const testLog={
+    date:new Date().toISOString(),
+    results:results,
+    ecart:ecartOreilles,
+    amelioration:ameliorationHarmoniques
+  };
+  const logs=JSON.parse(localStorage.getItem('hearing-tests')||'[]');
+  logs.push(testLog);
+  localStorage.setItem('hearing-tests',JSON.stringify(logs));
+}
+
+function cancelTest(){
+  clearInterval(testInterval);
+  stopTestTone();
+  document.getElementById('screen-testing').classList.add('hidden');
+  document.getElementById('screen-instructions').classList.remove('hidden');
+}
+
+function restartTest(){
+  results={right:null,leftPure:null,leftEnriched:null};
+  document.getElementById('screen-results').classList.add('hidden');
+  document.getElementById('screen-instructions').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
