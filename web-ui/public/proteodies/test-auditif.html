@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Test Auditif - Perception Harmoniques</title>
+<title>Audiogramme Personnel - Test Auditif</title>
 <style>
 :root{
   --bg:#0D1117;--bg2:#161B22;--bg3:#21262D;
   --text:#C9D1D9;--text2:#8B949E;
-  --teal:#1D9E75;--blue:#3B82F6;--orange:#D85A30;
+  --teal:#1D9E75;--blue:#3B82F6;--orange:#D85A30;--red:#E5534B;
   --border:#30363D;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -17,9 +17,9 @@ body{
   background:var(--bg);color:var(--text);padding:20px;
   line-height:1.6;
 }
-.container{max-width:900px;margin:0 auto}
-.header{text-align:center;margin-bottom:40px}
-.header h1{font-size:28px;color:var(--teal);margin-bottom:10px}
+.container{max-width:1100px;margin:0 auto}
+.header{text-align:center;margin-bottom:30px}
+.header h1{font-size:28px;color:var(--teal);margin-bottom:8px}
 .header p{color:var(--text2);font-size:14px}
 .card{
   background:var(--bg2);border:0.5px solid var(--border);
@@ -33,417 +33,643 @@ body{
 }
 .btn-primary{background:var(--teal);color:white}
 .btn-primary:hover{background:#17805F}
-.btn-primary:disabled{background:var(--bg3);color:var(--text2);cursor:not-allowed}
+.btn-primary:active{transform:scale(0.98)}
 .btn-secondary{background:var(--bg3);color:var(--text);border:0.5px solid var(--border)}
 .btn-secondary:hover{background:var(--border)}
-.test-controls{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
-.progress-bar{
-  height:6px;background:var(--bg3);border-radius:3px;
-  overflow:hidden;margin:16px 0;
+.btn-danger{background:var(--red);color:white}
+.btn-danger:hover{background:#C94740}
+.controls{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.control-group{flex:1;min-width:200px}
+.control-label{
+  display:block;font-size:13px;font-weight:500;
+  color:var(--text2);margin-bottom:8px;
 }
-.progress-fill{
-  height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));
-  transition:width 0.3s;
+.slider-container{position:relative}
+.slider{
+  width:100%;height:8px;border-radius:4px;
+  background:var(--bg3);outline:none;
+  -webkit-appearance:none;appearance:none;
+  cursor:pointer;
 }
-.result-box{
-  background:var(--bg3);padding:16px;border-radius:8px;
-  border-left:3px solid var(--teal);margin-top:16px;
+.slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--teal);cursor:grab;
+  box-shadow:0 2px 6px rgba(0,0,0,0.3);
 }
-.result-value{font-size:32px;font-weight:700;color:var(--teal)}
-.result-label{font-size:13px;color:var(--text2);margin-top:4px}
-.stats-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:16px;margin-top:16px;
+.slider::-webkit-slider-thumb:active{cursor:grabbing}
+.slider::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--teal);cursor:grab;border:none;
+  box-shadow:0 2px 6px rgba(0,0,0,0.3);
 }
-.stat-card{
-  background:var(--bg3);padding:16px;border-radius:8px;
-  text-align:center;
+.slider-value{
+  display:inline-block;margin-top:6px;
+  font-size:16px;font-weight:600;color:var(--teal);
+}
+.freq-labels{
+  display:flex;justify-content:space-between;
+  font-size:11px;color:var(--text2);margin-top:4px;
+}
+.pan-indicator{
+  text-align:center;margin-top:6px;
+  font-size:14px;font-weight:600;
+}
+.signal-type{
+  display:flex;gap:12px;
+}
+.signal-type label{
+  flex:1;padding:12px;background:var(--bg3);
+  border:1.5px solid var(--border);border-radius:8px;
+  text-align:center;cursor:pointer;transition:all 0.2s;
+  font-size:14px;
+}
+.signal-type input[type="radio"]{display:none}
+.signal-type input[type="radio"]:checked + label{
+  background:var(--teal);color:white;
+  border-color:var(--teal);
 }
 .warning{
   background:#3D2817;border-left:3px solid var(--orange);
   padding:12px;border-radius:6px;margin:16px 0;
   font-size:13px;color:#FFB380;
 }
-.step{margin-bottom:24px}
-.step-number{
-  display:inline-block;width:32px;height:32px;
-  background:var(--teal);color:white;border-radius:50%;
-  text-align:center;line-height:32px;font-weight:700;
-  margin-right:12px;
+.audiogram-table{
+  width:100%;border-collapse:collapse;
+  margin-top:16px;
 }
-.volume-slider{
-  width:100%;height:6px;border-radius:3px;
-  background:var(--bg3);outline:none;
-  -webkit-appearance:none;appearance:none;
+.audiogram-table th,.audiogram-table td{
+  padding:10px;text-align:center;
+  border:0.5px solid var(--border);
 }
-.volume-slider::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;
-  width:20px;height:20px;border-radius:50%;
-  background:var(--teal);cursor:pointer;
+.audiogram-table th{
+  background:var(--bg3);font-weight:600;
+  font-size:13px;color:var(--text2);
 }
-.volume-slider::-moz-range-thumb{
-  width:20px;height:20px;border-radius:50%;
-  background:var(--teal);cursor:pointer;border:none;
+.audiogram-table td{font-size:14px}
+.audiogram-table td.measured{
+  background:rgba(29,158,117,0.1);
+  font-weight:600;color:var(--teal);
 }
-.hidden{display:none}
+.audiogram-table td.empty{color:var(--text2)}
+.test-actions{
+  display:flex;gap:12px;margin-top:20px;
+  justify-content:center;
+}
+.history-entry{
+  background:var(--bg3);padding:16px;border-radius:8px;
+  margin-bottom:12px;border:0.5px solid var(--border);
+}
+.history-header{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:12px;
+}
+.history-date{font-weight:600;color:var(--teal)}
+.history-delete{
+  background:transparent;border:none;
+  color:var(--text2);cursor:pointer;
+  font-size:18px;padding:4px 8px;
+}
+.history-delete:hover{color:var(--red)}
+.chart{
+  width:100%;height:300px;
+  background:var(--bg3);border-radius:8px;
+  padding:16px;margin-top:16px;
+  position:relative;
+}
+.status-indicator{
+  display:inline-block;width:12px;height:12px;
+  border-radius:50%;margin-right:6px;
+}
+.status-playing{background:#4ADE80;animation:pulse 1.5s infinite}
+.status-stopped{background:var(--text2)}
+@keyframes pulse{
+  0%,100%{opacity:1}
+  50%{opacity:0.5}
+}
 </style>
 </head>
 <body>
 
 <div class="container">
   <div class="header">
-    <h1>🎧 Test Auditif - Perception Avec/Sans Harmoniques</h1>
-    <p>Test automatisé pour mesurer votre seuil de détection à 125 Hz</p>
+    <h1>🎧 Audiogramme Personnel</h1>
+    <p>Test manuel avec contrôle précis du volume, fréquence et panoramique</p>
   </div>
 
   <div class="warning">
-    ⚠️ <strong>IMPORTANT :</strong> Ce test nécessite un <strong>casque audio de qualité</strong> et un environnement calme. Si vous ressentez des acouphènes ou une gêne, arrêtez immédiatement.
+    ⚠️ <strong>IMPORTANT :</strong> Casque audio de qualité requis. Environnement calme. Si acouphènes ou gêne → ARRÊT IMMÉDIAT.
   </div>
 
-  <!-- Écran Instructions -->
-  <div id="screen-instructions" class="card">
-    <div class="card-title">📋 Instructions du Test</div>
+  <!-- Contrôles du test -->
+  <div class="card">
+    <div class="card-title">🎛️ Contrôles du Test</div>
 
-    <div class="step">
-      <span class="step-number">1</span>
-      <strong>Préparation :</strong>
-      <ul style="margin-left:50px;margin-top:8px">
-        <li>Mettez votre casque audio</li>
-        <li>Trouvez un endroit calme</li>
-        <li>Préparez-vous à boucher une oreille physiquement (avec votre doigt)</li>
-      </ul>
+    <div class="controls">
+      <!-- Fréquence -->
+      <div class="control-group">
+        <label class="control-label">Fréquence</label>
+        <input type="range" id="freq-slider" class="slider"
+          min="0" max="7" value="0" step="1"
+          oninput="updateFreq()">
+        <div class="slider-value" id="freq-value">125 Hz</div>
+        <div class="freq-labels">
+          <span>125</span>
+          <span>250</span>
+          <span>500</span>
+          <span>1k</span>
+          <span>2k</span>
+          <span>3k</span>
+          <span>4k</span>
+          <span>8k</span>
+        </div>
+      </div>
+
+      <!-- Volume -->
+      <div class="control-group">
+        <label class="control-label">Volume (dB)</label>
+        <input type="range" id="vol-slider" class="slider"
+          min="-100" max="0" value="-60" step="1"
+          oninput="updateVolume()">
+        <div class="slider-value" id="vol-value">-60 dB</div>
+      </div>
+
+      <!-- Panoramique -->
+      <div class="control-group">
+        <label class="control-label">Panoramique</label>
+        <input type="range" id="pan-slider" class="slider"
+          min="-100" max="100" value="0" step="1"
+          oninput="updatePan()">
+        <div class="pan-indicator" id="pan-value">🎧 Centre</div>
+      </div>
     </div>
 
-    <div class="step">
-      <span class="step-number">2</span>
-      <strong>Test Oreille Droite (Référence) :</strong>
-      <ul style="margin-left:50px;margin-top:8px">
-        <li>Bouchez votre <strong>oreille gauche</strong></li>
-        <li>Le signal démarre silencieux et augmente progressivement</li>
-        <li>Cliquez sur <strong>"J'entends"</strong> dès que vous détectez le son</li>
-      </ul>
+    <!-- Type de signal -->
+    <div class="control-group" style="margin-bottom:20px">
+      <label class="control-label">Type de signal</label>
+      <div class="signal-type">
+        <input type="radio" name="signal-type" id="type-sine" value="sine" checked>
+        <label for="type-sine">🌊 Sinus pur</label>
+
+        <input type="radio" name="signal-type" id="type-enriched" value="enriched">
+        <label for="type-enriched">🔔🎵 Bols enrichis</label>
+      </div>
     </div>
 
-    <div class="step">
-      <span class="step-number">3</span>
-      <strong>Test Oreille Gauche - Signal Pur :</strong>
-      <ul style="margin-left:50px;margin-top:8px">
-        <li>Bouchez votre <strong>oreille droite</strong></li>
-        <li>Signal sinusoïdal pur 125 Hz</li>
-        <li>Cliquez "J'entends" dès détection</li>
-      </ul>
-    </div>
-
-    <div class="step">
-      <span class="step-number">4</span>
-      <strong>Test Oreille Gauche - Signal Enrichi :</strong>
-      <ul style="margin-left:50px;margin-top:8px">
-        <li>Gardez l'<strong>oreille droite bouchée</strong></li>
-        <li>Signal enrichi (triangle + harmoniques 3×, 5×)</li>
-        <li>Cliquez "J'entends" dès détection</li>
-      </ul>
-    </div>
-
-    <div class="test-controls">
-      <button class="btn btn-primary" onclick="startTest()">🎯 Commencer le Test</button>
-      <button class="btn btn-secondary" onclick="window.location.href='./index.html'">← Retour aux Protéodies</button>
-    </div>
-  </div>
-
-  <!-- Écran Test en cours -->
-  <div id="screen-testing" class="card hidden">
-    <div class="card-title" id="test-title">Test en cours...</div>
-
-    <div id="test-instruction" style="font-size:16px;margin:20px 0;color:var(--text2)"></div>
-
-    <div class="progress-bar">
-      <div id="progress-fill" class="progress-fill" style="width:0%"></div>
-    </div>
-
-    <div style="text-align:center;margin:32px 0">
-      <div style="font-size:14px;color:var(--text2);margin-bottom:12px">Volume actuel</div>
-      <div id="current-db" style="font-size:48px;font-weight:700;color:var(--teal)">-80 dB</div>
-    </div>
-
-    <div class="test-controls" style="justify-content:center">
-      <button id="btn-hear" class="btn btn-primary" onclick="markHeard()" disabled>
-        ✋ J'entends le son
+    <!-- Actions -->
+    <div class="test-actions">
+      <button class="btn btn-primary" id="btn-play" onclick="togglePlay()">
+        ▶️ Démarrer le signal
       </button>
-      <button class="btn btn-secondary" onclick="cancelTest()">Annuler</button>
+      <button class="btn btn-primary" id="btn-validate" onclick="validateMeasure()" disabled>
+        ✅ J'entends ! (Valider)
+      </button>
+      <button class="btn btn-secondary" onclick="resetCurrent()">
+        🔄 Réinitialiser
+      </button>
+    </div>
+
+    <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--text2)">
+      <span class="status-indicator status-stopped" id="status-indicator"></span>
+      <span id="status-text">Signal arrêté</span>
     </div>
   </div>
 
-  <!-- Écran Résultats -->
-  <div id="screen-results" class="card hidden">
-    <div class="card-title">📊 Résultats du Test</div>
+  <!-- Tableau audiogramme -->
+  <div class="card">
+    <div class="card-title">📊 Audiogramme Actuel</div>
 
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="result-value" id="result-right">-- dB</div>
-        <div class="result-label">Oreille droite<br>(référence)</div>
-      </div>
-      <div class="stat-card">
-        <div class="result-value" id="result-left-pure">-- dB</div>
-        <div class="result-label">Oreille gauche<br>(signal pur)</div>
-      </div>
-      <div class="stat-card">
-        <div class="result-value" id="result-left-enriched">-- dB</div>
-        <div class="result-label">Oreille gauche<br>(signal enrichi)</div>
-      </div>
+    <table class="audiogram-table">
+      <thead>
+        <tr>
+          <th>Fréquence</th>
+          <th>125 Hz</th>
+          <th>250 Hz</th>
+          <th>500 Hz</th>
+          <th>1 kHz</th>
+          <th>2 kHz</th>
+          <th>3 kHz</th>
+          <th>4 kHz</th>
+          <th>8 kHz</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gauche</strong></td>
+          <td class="empty" id="cell-L-125">—</td>
+          <td class="empty" id="cell-L-250">—</td>
+          <td class="empty" id="cell-L-500">—</td>
+          <td class="empty" id="cell-L-1000">—</td>
+          <td class="empty" id="cell-L-2000">—</td>
+          <td class="empty" id="cell-L-3000">—</td>
+          <td class="empty" id="cell-L-4000">—</td>
+          <td class="empty" id="cell-L-8000">—</td>
+        </tr>
+        <tr>
+          <td><strong>Droite</strong></td>
+          <td class="empty" id="cell-R-125">—</td>
+          <td class="empty" id="cell-R-250">—</td>
+          <td class="empty" id="cell-R-500">—</td>
+          <td class="empty" id="cell-R-1000">—</td>
+          <td class="empty" id="cell-R-2000">—</td>
+          <td class="empty" id="cell-R-3000">—</td>
+          <td class="empty" id="cell-R-4000">—</td>
+          <td class="empty" id="cell-R-8000">—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:16px;font-size:13px;color:var(--text2)">
+      💡 <strong>Astuce :</strong> Ajustez le volume jusqu'au seuil minimal où vous entendez, puis cliquez "J'entends !"
     </div>
 
-    <div class="result-box" style="margin-top:24px">
-      <div style="font-size:14px;font-weight:600;margin-bottom:12px">📈 Analyse</div>
-      <div id="analysis-text" style="font-size:14px;line-height:1.8"></div>
+    <div class="test-actions">
+      <button class="btn btn-primary" onclick="saveTest()">
+        💾 Sauvegarder ce test
+      </button>
+      <button class="btn btn-danger" onclick="clearCurrentTest()">
+        🗑️ Effacer toutes les mesures
+      </button>
     </div>
+  </div>
 
-    <div class="test-controls" style="margin-top:24px">
-      <button class="btn btn-primary" onclick="restartTest()">🔄 Recommencer le Test</button>
-      <button class="btn btn-secondary" onclick="window.location.href='./index.html'">← Retour aux Protéodies</button>
+  <!-- Historique -->
+  <div class="card">
+    <div class="card-title">📅 Historique des Tests</div>
+    <div id="history-container">
+      <div style="text-align:center;padding:30px;color:var(--text2)">
+        Aucun test enregistré
+      </div>
     </div>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="btn btn-secondary" onclick="window.location.href='./index.html'">
+      ← Retour aux Protéodies
+    </button>
   </div>
 </div>
 
 <script>
+// Audio context
 let audioCtx;
-let currentOsc,currentGain,currentLFO,currentLFOGain;
-let testPhase=0; // 0=right, 1=left pure, 2=left enriched
-let currentDB=-80;
-let testInterval;
-let results={right:null,leftPure:null,leftEnriched:null};
+let oscillators=[];
+let gainNode;
+let panNode;
+let lfoOsc,lfoGain;
 
-async function startTest(){
-  document.getElementById('screen-instructions').classList.add('hidden');
-  document.getElementById('screen-testing').classList.remove('hidden');
+// State
+let isPlaying=false;
+const FREQS=[125,250,500,1000,2000,3000,4000,8000];
+let currentFreqIdx=0;
+let currentVolume=-60;
+let currentPan=0;
+let currentSignalType='sine';
 
+// Current test data
+let currentTest={
+  date:null,
+  signalType:'sine',
+  measurements:{
+    L:{},
+    R:{}
+  }
+};
+
+// Init
+async function initAudio(){
   if(!audioCtx){
     audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   }
   if(audioCtx.state==='suspended')await audioCtx.resume();
-
-  testPhase=0;
-  currentDB=-80;
-  startPhase();
 }
 
-function startPhase(){
-  const titles=['🎧 Test Oreille Droite (Référence)','🎧 Test Oreille Gauche - Signal Pur','🎧 Test Oreille Gauche - Signal Enrichi'];
-  const instructions=[
-    '👉 Bouchez votre <strong>OREILLE GAUCHE</strong> et écoutez attentivement...',
-    '👈 Bouchez votre <strong>OREILLE DROITE</strong> et écoutez le signal pur...',
-    '👈 Gardez l\'<strong>OREILLE DROITE BOUCHÉE</strong> et écoutez le signal enrichi...'
-  ];
-
-  document.getElementById('test-title').innerHTML=titles[testPhase];
-  document.getElementById('test-instruction').innerHTML=instructions[testPhase];
-  document.getElementById('progress-fill').style.width=(testPhase/3*100)+'%';
-
-  currentDB=-80;
-  document.getElementById('btn-hear').disabled=false;
-
-  setTimeout(()=>{
-    playTestTone();
-    testInterval=setInterval(()=>{
-      currentDB+=0.5;
-      if(currentDB>0){
-        currentDB=0;
-        clearInterval(testInterval);
-        stopTestTone();
-        alert('Le volume maximum a été atteint. Test annulé pour cette oreille.');
-        cancelTest();
-      }
-      updateVolume();
-      document.getElementById('current-db').textContent=currentDB.toFixed(1)+' dB';
-    },200); // Augmente de 0.5 dB toutes les 200ms
-  },2000);
-}
-
-function playTestTone(){
-  const freq=125; // 125 Hz
-  const t=audioCtx.currentTime;
-
-  if(testPhase===0){
-    // Oreille droite : signal pur mono droite
-    const pan=audioCtx.createStereoPanner();
-    pan.pan.value=1; // Droite
-    currentGain=audioCtx.createGain();
-    currentOsc=audioCtx.createOscillator();
-    currentOsc.type='sine';
-    currentOsc.frequency.value=freq;
-    currentGain.gain.value=0;
-    currentOsc.connect(currentGain);
-    currentGain.connect(pan);
-    pan.connect(audioCtx.destination);
-    currentOsc.start(t);
-  }else if(testPhase===1){
-    // Oreille gauche : signal pur mono gauche
-    const pan=audioCtx.createStereoPanner();
-    pan.pan.value=-1; // Gauche
-    currentGain=audioCtx.createGain();
-    currentOsc=audioCtx.createOscillator();
-    currentOsc.type='sine';
-    currentOsc.frequency.value=freq;
-    currentGain.gain.value=0;
-    currentOsc.connect(currentGain);
-    currentGain.connect(pan);
-    pan.connect(audioCtx.destination);
-    currentOsc.start(t);
-  }else if(testPhase===2){
-    // Oreille gauche : signal enrichi (triangle + harmoniques)
-    const pan=audioCtx.createStereoPanner();
-    pan.pan.value=-1; // Gauche
-    currentGain=audioCtx.createGain();
-    currentGain.gain.value=0;
-
-    // Fondamental triangle
-    const o1=audioCtx.createOscillator(),g1=audioCtx.createGain();
-    o1.type='triangle';
-    o1.frequency.value=freq;
-    g1.gain.value=0.5;
-
-    // Harmonique 3
-    const o3=audioCtx.createOscillator(),g3=audioCtx.createGain();
-    o3.type='sine';
-    o3.frequency.value=freq*3;
-    g3.gain.value=0.15;
-
-    // Harmonique 5
-    const o5=audioCtx.createOscillator(),g5=audioCtx.createGain();
-    o5.type='sine';
-    o5.frequency.value=freq*5;
-    g5.gain.value=0.08;
-
-    // Modulation 4 Hz
-    currentLFO=audioCtx.createOscillator();
-    currentLFOGain=audioCtx.createGain();
-    currentLFO.type='sine';
-    currentLFO.frequency.value=4;
-    currentLFOGain.gain.value=0.1;
-
-    currentLFO.connect(currentLFOGain);
-    currentLFOGain.connect(currentGain.gain);
-
-    o1.connect(g1);g1.connect(currentGain);
-    o3.connect(g3);g3.connect(currentGain);
-    o5.connect(g5);g5.connect(currentGain);
-
-    currentGain.connect(pan);
-    pan.connect(audioCtx.destination);
-
-    currentOsc=o1; // Store for stopping
-    o1.start(t);
-    o3.start(t);
-    o5.start(t);
-    currentLFO.start(t);
+// Update controls
+function updateFreq(){
+  currentFreqIdx=parseInt(document.getElementById('freq-slider').value);
+  const freq=FREQS[currentFreqIdx];
+  const label=freq>=1000?(freq/1000)+'k':freq;
+  document.getElementById('freq-value').textContent=label+' Hz';
+  if(isPlaying){
+    stopSound();
+    setTimeout(playSound,50);
   }
 }
 
 function updateVolume(){
-  if(currentGain){
-    // Convert dB to amplitude (0 dB = 1.0, -80 dB = 0.0001)
-    const amplitude=Math.pow(10,currentDB/20);
-    currentGain.gain.setValueAtTime(amplitude*0.3,audioCtx.currentTime);
+  currentVolume=parseInt(document.getElementById('vol-slider').value);
+  document.getElementById('vol-value').textContent=currentVolume+' dB';
+  if(isPlaying&&gainNode){
+    const amp=Math.pow(10,currentVolume/20);
+    gainNode.gain.setValueAtTime(amp*0.3,audioCtx.currentTime);
   }
 }
 
-function stopTestTone(){
-  if(currentOsc){
-    currentOsc.stop();
-    currentOsc=null;
-  }
-  if(currentLFO){
-    currentLFO.stop();
-    currentLFO=null;
-  }
-}
-
-function markHeard(){
-  clearInterval(testInterval);
-  stopTestTone();
-  document.getElementById('btn-hear').disabled=true;
-
-  // Enregistrer résultat
-  if(testPhase===0){
-    results.right=currentDB;
-  }else if(testPhase===1){
-    results.leftPure=currentDB;
-  }else if(testPhase===2){
-    results.leftEnriched=currentDB;
-  }
-
-  testPhase++;
-
-  if(testPhase<3){
-    setTimeout(()=>startPhase(),1500);
-  }else{
-    showResults();
+function updatePan(){
+  currentPan=parseInt(document.getElementById('pan-slider').value);
+  let label;
+  if(currentPan<=-80)label='👈 Gauche';
+  else if(currentPan>=-50&&currentPan<=-20)label='👈 Gauche (léger)';
+  else if(currentPan>-20&&currentPan<20)label='🎧 Centre';
+  else if(currentPan>=20&&currentPan<=50)label='👉 Droite (léger)';
+  else label='👉 Droite';
+  document.getElementById('pan-value').innerHTML=label;
+  if(isPlaying&&panNode){
+    panNode.pan.setValueAtTime(currentPan/100,audioCtx.currentTime);
   }
 }
 
-function showResults(){
-  document.getElementById('screen-testing').classList.add('hidden');
-  document.getElementById('screen-results').classList.remove('hidden');
+// Sound generation
+async function playSound(){
+  await initAudio();
 
-  document.getElementById('result-right').textContent=results.right.toFixed(1)+' dB';
-  document.getElementById('result-left-pure').textContent=results.leftPure.toFixed(1)+' dB';
-  document.getElementById('result-left-enriched').textContent=results.leftEnriched.toFixed(1)+' dB';
+  const freq=FREQS[currentFreqIdx];
+  const amp=Math.pow(10,currentVolume/20);
+  const t=audioCtx.currentTime;
 
-  // Analyse
-  const ecartOreilles=Math.abs(results.leftPure-results.right);
-  const ameliorationHarmoniques=results.leftPure-results.leftEnriched;
+  currentSignalType=document.querySelector('input[name="signal-type"]:checked').value;
 
-  let analysis='';
-  analysis+=`<strong>Écart entre oreilles (signal pur) :</strong> ${ecartOreilles.toFixed(1)} dB<br>`;
+  // Create gain and pan
+  gainNode=audioCtx.createGain();
+  panNode=audioCtx.createStereoPanner();
+  gainNode.gain.value=amp*0.3;
+  panNode.pan.value=currentPan/100;
 
-  if(ecartOreilles<10){
-    analysis+=`✅ Écart faible - Audition relativement symétrique<br>`;
-  }else if(ecartOreilles<20){
-    analysis+=`⚠️ Écart modéré - Asymétrie auditive détectée<br>`;
+  if(currentSignalType==='sine'){
+    // Pure sine
+    const osc=audioCtx.createOscillator();
+    osc.type='sine';
+    osc.frequency.value=freq;
+    osc.connect(gainNode);
+    osc.start(t);
+    oscillators.push(osc);
   }else{
-    analysis+=`🚨 Écart important - Consulter un ORL recommandé<br>`;
+    // Bols enrichis
+    const f0=freq*0.92;
+
+    // Triangle fundamental
+    const o1=audioCtx.createOscillator(),g1=audioCtx.createGain();
+    o1.type='triangle';
+    o1.frequency.value=f0;
+    g1.gain.value=0.4;
+    o1.connect(g1);
+    g1.connect(gainNode);
+    o1.start(t);
+    oscillators.push(o1);
+
+    // Inharmonic 2.76×
+    const o276=audioCtx.createOscillator(),g276=audioCtx.createGain();
+    o276.type='sine';
+    o276.frequency.value=f0*2.76;
+    g276.gain.value=0.2;
+    o276.connect(g276);
+    g276.connect(gainNode);
+    o276.start(t);
+    oscillators.push(o276);
+
+    // Harmonic 3×
+    const o3=audioCtx.createOscillator(),g3=audioCtx.createGain();
+    o3.type='sine';
+    o3.frequency.value=freq*3;
+    g3.gain.value=0.12;
+    o3.connect(g3);
+    g3.connect(gainNode);
+    o3.start(t);
+    oscillators.push(o3);
+
+    // Inharmonic 5.2×
+    const o52=audioCtx.createOscillator(),g52=audioCtx.createGain();
+    o52.type='sine';
+    o52.frequency.value=f0*5.2;
+    g52.gain.value=0.08;
+    o52.connect(g52);
+    g52.connect(gainNode);
+    o52.start(t);
+    oscillators.push(o52);
+
+    // Harmonic 5×
+    const o5=audioCtx.createOscillator(),g5=audioCtx.createGain();
+    o5.type='sine';
+    o5.frequency.value=freq*5;
+    g5.gain.value=0.06;
+    o5.connect(g5);
+    g5.connect(gainNode);
+    o5.start(t);
+    oscillators.push(o5);
+
+    // LFO 4 Hz
+    lfoOsc=audioCtx.createOscillator();
+    lfoGain=audioCtx.createGain();
+    lfoOsc.type='sine';
+    lfoOsc.frequency.value=4;
+    lfoGain.gain.value=amp*0.18;
+    lfoOsc.connect(lfoGain);
+    lfoGain.connect(gainNode.gain);
+    lfoOsc.start(t);
   }
 
-  analysis+=`<br><strong>Amélioration avec harmoniques :</strong> ${ameliorationHarmoniques.toFixed(1)} dB<br>`;
+  gainNode.connect(panNode);
+  panNode.connect(audioCtx.destination);
 
-  if(ameliorationHarmoniques>5){
-    analysis+=`✅ <strong>Amélioration significative</strong> - Votre oreille gauche bénéficie grandement des harmoniques !<br>`;
-    analysis+=`→ <strong>Recommandation :</strong> Utiliser le mode <strong>🎵 Signal enrichi canal gauche</strong><br>`;
-  }else if(ameliorationHarmoniques>2){
-    analysis+=`⚡ Amélioration modérée - Les harmoniques aident un peu<br>`;
-    analysis+=`→ <strong>Recommandation :</strong> Alterner entre <strong>🔔 Bols</strong> et <strong>🎵 Signal enrichi</strong><br>`;
+  isPlaying=true;
+  updateUI();
+}
+
+function stopSound(){
+  oscillators.forEach(osc=>osc.stop());
+  oscillators=[];
+  if(lfoOsc){
+    lfoOsc.stop();
+    lfoOsc=null;
+  }
+  isPlaying=false;
+  updateUI();
+}
+
+function togglePlay(){
+  if(isPlaying){
+    stopSound();
   }else{
-    analysis+=`→ Peu de différence entre signal pur et enrichi<br>`;
-    analysis+=`→ <strong>Recommandation :</strong> Utiliser les <strong>🔔 Bols tibétains</strong> (harmoniques naturels)<br>`;
+    playSound();
+  }
+}
+
+function updateUI(){
+  const btnPlay=document.getElementById('btn-play');
+  const btnValidate=document.getElementById('btn-validate');
+  const statusInd=document.getElementById('status-indicator');
+  const statusText=document.getElementById('status-text');
+
+  if(isPlaying){
+    btnPlay.innerHTML='⏸️ Arrêter le signal';
+    btnValidate.disabled=false;
+    statusInd.className='status-indicator status-playing';
+    statusText.textContent='Signal en cours';
+  }else{
+    btnPlay.innerHTML='▶️ Démarrer le signal';
+    btnValidate.disabled=true;
+    statusInd.className='status-indicator status-stopped';
+    statusText.textContent='Signal arrêté';
+  }
+}
+
+// Validate measure
+function validateMeasure(){
+  const freq=FREQS[currentFreqIdx];
+  const side=currentPan<=-50?'L':(currentPan>=50?'R':null);
+
+  if(!side){
+    alert('⚠️ Positionnez le panoramique complètement à gauche (-100) ou droite (+100) pour valider une mesure.');
+    return;
   }
 
-  analysis+=`<br><strong>Objectif de rééducation :</strong> Réduire l'écart à < 10 dB en 12 semaines`;
+  // Save measure
+  currentTest.measurements[side][freq]=currentVolume;
+  currentTest.signalType=currentSignalType;
 
-  document.getElementById('analysis-text').innerHTML=analysis;
+  // Update table
+  const cellId=`cell-${side}-${freq}`;
+  const cell=document.getElementById(cellId);
+  cell.textContent=currentVolume+' dB';
+  cell.className='measured';
 
-  // Sauvegarder dans localStorage
-  const testLog={
-    date:new Date().toISOString(),
-    results:results,
-    ecart:ecartOreilles,
-    amelioration:ameliorationHarmoniques
+  // Stop sound
+  stopSound();
+
+  // Success feedback
+  const freqLabel=freq>=1000?(freq/1000)+'k':freq;
+  const sideLabel=side==='L'?'Gauche':'Droite';
+  alert(`✅ Mesure enregistrée!\n\n${sideLabel} @ ${freqLabel} Hz : ${currentVolume} dB`);
+}
+
+function resetCurrent(){
+  if(confirm('Réinitialiser la fréquence actuelle?')){
+    stopSound();
+    document.getElementById('vol-slider').value=-60;
+    updateVolume();
+  }
+}
+
+function clearCurrentTest(){
+  if(confirm('⚠️ Effacer TOUTES les mesures du test actuel?')){
+    currentTest={
+      date:null,
+      signalType:document.querySelector('input[name="signal-type"]:checked').value,
+      measurements:{L:{},R:{}}
+    };
+    // Clear table
+    FREQS.forEach(f=>{
+      ['L','R'].forEach(side=>{
+        const cell=document.getElementById(`cell-${side}-${f}`);
+        cell.textContent='—';
+        cell.className='empty';
+      });
+    });
+    stopSound();
+  }
+}
+
+// Save test
+function saveTest(){
+  const hasMeasures=Object.keys(currentTest.measurements.L).length>0||
+                    Object.keys(currentTest.measurements.R).length>0;
+
+  if(!hasMeasures){
+    alert('⚠️ Aucune mesure à sauvegarder. Effectuez au moins une mesure avant de sauvegarder.');
+    return;
+  }
+
+  currentTest.date=new Date().toISOString();
+
+  const history=JSON.parse(localStorage.getItem('audiogram-history')||'[]');
+  history.push(JSON.parse(JSON.stringify(currentTest)));
+  localStorage.setItem('audiogram-history',JSON.stringify(history));
+
+  alert('✅ Test sauvegardé!');
+
+  // Clear current
+  currentTest={
+    date:null,
+    signalType:document.querySelector('input[name="signal-type"]:checked').value,
+    measurements:{L:{},R:{}}
   };
-  const logs=JSON.parse(localStorage.getItem('hearing-tests')||'[]');
-  logs.push(testLog);
-  localStorage.setItem('hearing-tests',JSON.stringify(logs));
+  FREQS.forEach(f=>{
+    ['L','R'].forEach(side=>{
+      const cell=document.getElementById(`cell-${side}-${f}`);
+      cell.textContent='—';
+      cell.className='empty';
+    });
+  });
+
+  loadHistory();
 }
 
-function cancelTest(){
-  clearInterval(testInterval);
-  stopTestTone();
-  document.getElementById('screen-testing').classList.add('hidden');
-  document.getElementById('screen-instructions').classList.remove('hidden');
+// Load history
+function loadHistory(){
+  const history=JSON.parse(localStorage.getItem('audiogram-history')||'[]');
+  const container=document.getElementById('history-container');
+
+  if(!history.length){
+    container.innerHTML='<div style="text-align:center;padding:30px;color:var(--text2)">Aucun test enregistré</div>';
+    return;
+  }
+
+  container.innerHTML=history.slice().reverse().map((test,idx)=>{
+    const date=new Date(test.date);
+    const dateStr=date.toLocaleDateString('fr-FR')+' '+date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    const realIdx=history.length-1-idx;
+
+    let tableHTML='<table class="audiogram-table" style="margin-top:12px"><thead><tr><th>Freq</th>';
+    FREQS.forEach(f=>{
+      const label=f>=1000?(f/1000)+'k':f;
+      tableHTML+=`<th>${label} Hz</th>`;
+    });
+    tableHTML+='</tr></thead><tbody>';
+
+    ['L','R'].forEach(side=>{
+      tableHTML+=`<tr><td><strong>${side==='L'?'Gauche':'Droite'}</strong></td>`;
+      FREQS.forEach(f=>{
+        const val=test.measurements[side][f];
+        tableHTML+=`<td class="${val!==undefined?'measured':'empty'}">${val!==undefined?val+' dB':'—'}</td>`;
+      });
+      tableHTML+='</tr>';
+    });
+    tableHTML+='</tbody></table>';
+
+    const typeLabel=test.signalType==='sine'?'🌊 Sinus pur':'🔔🎵 Bols enrichis';
+
+    return`
+      <div class="history-entry">
+        <div class="history-header">
+          <div>
+            <div class="history-date">${dateStr}</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:4px">${typeLabel}</div>
+          </div>
+          <button class="history-delete" onclick="deleteTest(${realIdx})" title="Supprimer">🗑️</button>
+        </div>
+        ${tableHTML}
+      </div>
+    `;
+  }).join('');
 }
 
-function restartTest(){
-  results={right:null,leftPure:null,leftEnriched:null};
-  document.getElementById('screen-results').classList.add('hidden');
-  document.getElementById('screen-instructions').classList.remove('hidden');
+function deleteTest(idx){
+  if(confirm('Supprimer ce test?')){
+    const history=JSON.parse(localStorage.getItem('audiogram-history')||'[]');
+    history.splice(idx,1);
+    localStorage.setItem('audiogram-history',JSON.stringify(history));
+    loadHistory();
+  }
 }
+
+// Init on load
+window.addEventListener('DOMContentLoaded',()=>{
+  updateFreq();
+  updateVolume();
+  updatePan();
+  updateUI();
+  loadHistory();
+});
 </script>
 
 </body>
