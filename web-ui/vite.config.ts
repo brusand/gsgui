@@ -1,13 +1,36 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'static-html-routes',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          // Route proteodies V1
+          if (req.url === '/proteodies' || req.url === '/proteodies/') {
+            const filePath = path.resolve(__dirname, 'public/proteodies/index.html')
+            res.setHeader('Content-Type', 'text/html')
+            res.end(fs.readFileSync(filePath))
+            return
+          }
+          next()
+        })
+      }
+    }
+  ],
   server: {
     port: 3000,
     host: true,
-    allowedHosts: ['calounette.ddns.net'],
+    allowedHosts: ['calounette.ddns.net', 'brunold.ddns.net'],
     proxy: {
       '/api/v1': {
         target: 'http://127.0.0.1:8001',

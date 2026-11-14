@@ -488,24 +488,23 @@ def save_challenge_strategy(challenge_id: str, strategy_name: str, scheduled_at:
         
         with gsgui_ini_lock:
             config = ConfigObj(GSGUI_INI_PATH, encoding='utf-8')
-            
-            # S'assurer que la structure existe
+
+            # S'assurer que la structure existe SANS écraser les données existantes du profil
             if 'players' not in config:
                 config['players'] = {}
             if profile_id not in config['players']:
-                config['players'][profile_id] = {}
+                raise ValueError(f"Profil '{profile_id}' non trouvé dans gsgui.ini — ne pas créer un profil vide")
             if 'scheduled_strategies' not in config['players'][profile_id]:
                 config['players'][profile_id]['scheduled_strategies'] = {}
-            
+
             # Sauvegarder la stratégie sous le profil
             config['players'][profile_id]['scheduled_strategies'][challenge_id] = {
                 'strategy_name': strategy_name,
                 'challenge_title': challenge_title,
                 'scheduled_at': scheduled_at
             }
-            
+
             config.write()
-            # Utiliser le titre fourni ou l'ID
             challenge_display_name = challenge_title if challenge_title else f"Challenge {challenge_id}"
             log_and_broadcast(f"💾 Saved strategy {strategy_name} for {challenge_display_name}", "success", profile_id)
             return True
@@ -532,15 +531,15 @@ def save_strategy_with_actions(challenge_id: str, strategy_name: str, actions: l
         
         with gsgui_ini_lock:
             config = ConfigObj(GSGUI_INI_PATH, encoding='utf-8')
-            
-            # S'assurer que la structure existe
+
+            # S'assurer que la structure existe SANS écraser les données existantes du profil
             if 'players' not in config:
                 config['players'] = {}
             if profile_id not in config['players']:
-                config['players'][profile_id] = {}
+                raise ValueError(f"Profil '{profile_id}' non trouvé dans gsgui.ini — ne pas créer un profil vide")
             if 'scheduled_strategies' not in config['players'][profile_id]:
                 config['players'][profile_id]['scheduled_strategies'] = {}
-            
+
             # Créer la structure hiérarchique pour la stratégie
             strategy_data = {
                 'strategy_name': strategy_name,
