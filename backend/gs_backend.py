@@ -3248,7 +3248,9 @@ async def cleanup_expired_strategies_for_profile(profile_id: str):
                         future_jobs = []
                         if strategy_scheduler:
                             for job in strategy_scheduler.get_jobs():
-                                if job.id.startswith(f'{profile_id}_{challenge_id}_'):
+                                # Format réel: {profile_id}_extended_{strategy_name}_{challenge_id}_...
+                                if (job.id.startswith(f'{profile_id}_') and
+                                        f'_{challenge_id}_' in job.id):
                                     future_jobs.append(job)
                         
                         if future_jobs:

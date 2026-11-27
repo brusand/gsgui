@@ -58,11 +58,14 @@ class ConfigManager:
             
         except Exception as e:
             logger.error(f"Error loading configs: {e}")
-            # Créer des configs par défaut en cas d'erreur
+            # IMPORTANT: ne créer les defaults QUE si les fichiers n'existent pas encore
+            # Sinon on écrase un fichier existant valide avec des données vides
             self.config = ConfigObj(self.config_file, encoding='utf-8')
             self.strategies = ConfigObj(self.strategies_file, encoding='utf-8')
-            self._create_default_config()
-            self._create_default_strategies()
+            if not os.path.exists(self.config_file):
+                self._create_default_config()
+            if not os.path.exists(self.strategies_file):
+                self._create_default_strategies()
     
     def _create_default_config(self):
         """Crée une configuration par défaut"""
