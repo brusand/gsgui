@@ -143,7 +143,7 @@ class ExtendedStrategyExecutor:
                     now_results.append({'success': False, 'error': str(e)})
         
         # Handle FUTURE actions if any - utiliser APScheduler
-        execution_id = f"{strategy_name}_{challenge_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        execution_id = f"{strategy_name}_{challenge_id}_{profile_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         if future_actions:
             self.active_executions[execution_id] = {
                 'profile_id': profile_id,
@@ -2019,7 +2019,7 @@ class ExtendedStrategyExecutor:
         try:
             from app.services.strategy_scheduler import strategy_scheduler
             for job in list(strategy_scheduler.scheduler.get_jobs()):
-                if job.id.startswith(profile_id) and f'_{challenge_id}_' in job.id:
+                if job.id.startswith(f'{profile_id}_') and f'_{challenge_id}_' in job.id:
                     job.remove()
                     logger.info(f"🗑️ Removed job {job.id}")
                     cancelled += 1
@@ -2065,7 +2065,7 @@ class ExtendedStrategyExecutor:
         now_actions  = [a for a in actions if a.get('timing') == 'now']
         future_actions = [a for a in actions if a.get('timing') != 'now']
 
-        execution_id = f"oneshot_{challenge_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        execution_id = f"oneshot_{challenge_id}_{profile_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
 
         # Execute NOW actions immediately
         for action in now_actions:
@@ -2213,7 +2213,7 @@ class ExtendedStrategyExecutor:
                     deadline_str = part.split('=')[1].strip()
 
         # Create monitoring job
-        execution_id = f"conditional_{strategy_name}_{challenge_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        execution_id = f"conditional_{strategy_name}_{challenge_id}_{profile_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
 
         # Schedule first check immediately
         from app.services.strategy_scheduler import strategy_scheduler
@@ -2234,10 +2234,9 @@ class ExtendedStrategyExecutor:
 
         logger.info(f"📅 Scheduled conditional check for '{strategy_name}' - will verify every 5min until condition met")
 
-        # Save conditional strategy to DB for restart persistence
-        await self._save_conditional_strategy(
-            challenge_id, strategy_name, schedule_when, profile_id, challenge_url, execution_id
-        )
+        # Persistance au redémarrage : l'entrée de la stratégie reste dans gsgui.ini
+        # (scheduled_strategies) ; au démarrage, schedule_strategies_from_ini() la ré-exécute
+        # et execute_strategy() ré-arme ce check conditionnel via schedule_when.
 
         return execution_id
 
@@ -2411,105 +2410,6 @@ class ExtendedStrategyExecutor:
         elif operator == '==':
             return value == threshold
         return False
-
-    async def _save_conditional_strategy(
-        self, challenge_id: str, strategy_name: str, schedule_when: str,
-        profile_id: str, challenge_url: str, execution_id: str
-    ):
-        """Save conditional strategy to DB hierarchical structure for restart persistence"""
-        try:
-            if save_strategy_with_actions is None:
-                logger.warning("⚠️ save_strategy_with_actions not available - conditional strategy won't persist across restarts")
-                return
-
-            # Create a special action marker for conditional scheduling
-            actions = [{
-                'action': 'conditional_wait',
-                'timing': 'now',
-                'parameters': [schedule_when],
-                'scheduled_time': datetime.now().isoformat(),
-                'status': 'pending',
-                'execution_id': execution_id
-            }]
-
-            # Save with special metadata
-            success = save_strategy_with_actions(
-                challenge_id=challenge_id,
-                strategy_name=f"CONDITIONAL_{strategy_name}",
-                actions=actions,
-                profile_id=profile_id,
-                challenge_url=challenge_url,
-                metadata={
-                    'conditional': True,
-                    'schedule_when': schedule_when,
-                    'original_strategy': strategy_name
-                }
-            )
-
-            if success:
-                logger.info(f"💾 Saved conditional strategy '{strategy_name}' to DB (survives restart)")
-            else:
-                logger.warning(f"⚠️ Failed to save conditional strategy '{strategy_name}' to DB")
-
-        except Exception as e:
-            logger.error(f"❌ Error saving conditional strategy: {e}")
-
-    async def restore_conditional_strategies(self):
-        """Restore conditional strategies from DB after restart"""
-        try:
-            from gs_backend import get_all_strategies
-            if get_all_strategies is None:
-                logger.warning("⚠️ get_all_strategies not available")
-                return
-
-            # Get all strategies from DB
-            all_strategies = get_all_strategies()
-
-            for strategy in all_strategies:
-                metadata = strategy.get('metadata', {})
-                if not metadata.get('conditional'):
-                    continue
-
-                # This is a conditional strategy
-                challenge_id = strategy['challenge_id']
-                profile_id = strategy['profile_id']
-                challenge_url = strategy.get('challenge_url', '')
-                schedule_when = metadata.get('schedule_when')
-                original_strategy = metadata.get('original_strategy')
-
-                if not schedule_when or not original_strategy:
-                    continue
-
-                logger.info(f"🔄 Restoring conditional strategy '{original_strategy}' for challenge {challenge_id}")
-
-                # Check if challenge is still active
-                try:
-                    user = config_manager.get_user(profile_id)
-                    if not user or not user.get('xtoken'):
-                        logger.warning(f"⚠️ No token for profile {profile_id}, skipping")
-                        continue
-
-                    api_client = GuruShotsAPI(user['xtoken'])
-                    challenge_end_time = await self._get_challenge_end_time(api_client, challenge_id)
-
-                    if challenge_end_time <= datetime.now():
-                        logger.info(f"⏹️ Challenge {challenge_id} already ended, cleaning up")
-                        # TODO: cleanup from DB
-                        continue
-
-                    # Restore conditional scheduling
-                    await self._schedule_conditional_strategy(
-                        profile_id, challenge_id, challenge_url,
-                        original_strategy, schedule_when, challenge_end_time
-                    )
-
-                    logger.info(f"✅ Restored conditional strategy '{original_strategy}'")
-
-                except Exception as e:
-                    logger.error(f"❌ Error restoring conditional strategy: {e}")
-
-        except Exception as e:
-            logger.error(f"❌ Error in restore_conditional_strategies: {e}")
 
     async def _cleanup_conditional_strategy(self, challenge_id: str, profile_id: str):
         """Cleanup conditional strategy from DB after it has been triggered"""

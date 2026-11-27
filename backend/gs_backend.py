@@ -1236,7 +1236,7 @@ async def clean_strategy_for_challenge(profile_id: str, challenge_id: str):
                 continue
                 
             # Supprimer tous les jobs qui contiennent le challenge_id
-            if challenge_id in job.id and profile_id in job.id:
+            if job.id.startswith(f'{profile_id}_') and f'_{challenge_id}_' in job.id:
                 try:
                     strategy_scheduler.scheduler.remove_job(job.id)
                     jobs_removed += 1
@@ -3498,11 +3498,8 @@ async def startup_event():
             await schedule_strategies_from_ini()
             logger.info("✅ StrategyScheduler service initialized")
 
-            # Restaurer les stratégies conditionnelles (schedule_when)
-            logger.info("🔄 Restoring conditional strategies...")
-            from app.services.extended_strategy_executor import extended_strategy_executor
-            await extended_strategy_executor.restore_conditional_strategies()
-            logger.info("✅ Conditional strategies restored")
+            # Les stratégies conditionnelles (schedule_when) sont restaurées par
+            # schedule_strategies_from_ini() : leur entrée reste dans gsgui.ini.
 
             # Initialiser le service AutoRefreshScheduler
             try:
