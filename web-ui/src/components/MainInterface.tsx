@@ -236,16 +236,24 @@ const MainInterface: React.FC<MainInterfaceProps> = ({
   const handleTurboAction = async () => {
     if (selectedChallenges.size === 0) return;
     
-    if (selectedChallenges.size !== 1) {
-      alert('Veuillez sélectionner exactement UN challenge pour activer le turbo');
-      return;
-    }
-
     setIsLoading(true);
     try {
-      const challengeIds = Array.from(selectedChallenges);
-      await apiClient.activateTurbo(challengeIds, profileName);
-      await refreshChallenges(); // Refresh après l'action
+      // Ordre de sélection conservé ; les turbos s'enchaînent côté backend
+      const DONE = ['won', 'used'];
+      const selected = Array.from(selectedChallenges).map(id => challenges.find(ch => ch.id === id) || { id } as Challenge);
+      const skipped = selected.filter(c => DONE.includes((c.turbo_status || '').toLowerCase()));
+      skipped.forEach(c => wsService.emitLocalLog(
+        `⏭️ Turbo ignoré : ${c.title || c.id} (déjà ${(c.turbo_status || '').toLowerCase() === 'won' ? 'gagné' : 'utilisé'})`, 'warning'));
+      const items = selected
+        .filter(c => !DONE.includes((c.turbo_status || '').toLowerCase()))
+        .map(c => ({ id: c.id, title: c.title }));
+      if (items.length === 0) {
+        wsService.emitLocalLog('⚠️ Aucun turbo à lancer : tous les challenges sélectionnés sont déjà gagnés ou utilisés', 'warning');
+        return;
+      }
+      const result = await apiClient.activateTurboBatch(items, profileName);
+      wsService.emitLocalLog(`🚀 ${result.queued} turbo(s) mis en file`, 'info');
+      // Le rafraîchissement se fait après chaque turbo (challenge_update WebSocket)
     } catch (error) {
       console.error('Erreur turbo challenges:', error);
       alert(`Erreur lors de l'activation Turbo: ${error instanceof Error ? error.message : String(error)}`);

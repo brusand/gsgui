@@ -24,6 +24,14 @@ ssl_context.check_hostname = False
 ssl_context.verify_mode = ssl.CERT_NONE
 
 
+class TurboAlreadyQueued(Exception):
+    """Un turbo est déjà en attente ou en cours pour ce profil + challenge."""
+
+
+class TurboNotAvailable(Exception):
+    """GuruShots refuse le turbo (déjà gagné, utilisé, verrouillé…)."""
+
+
 class TurboExecutor:
     """
     Service d'exécution turbo
@@ -32,7 +40,61 @@ class TurboExecutor:
     
     def __init__(self):
         self.active_executions: Dict[str, asyncio.Task] = {}
+        # Verrous : un seul turbo à la fois par profil, et un seul à la fois par challenge
+        # (deux profils sur le même challenge passent l'un après l'autre)
+        self._profile_locks: Dict[str, asyncio.Lock] = {}
+        self._challenge_locks: Dict[str, asyncio.Lock] = {}
+        # Turbos en attente ou en cours : "{profile}_{challenge}" -> 'queued' | 'running'
+        self.pending: Dict[str, str] = {}
         logger.info("🚀 TurboExecutor initialized")
+
+    def _lock(self, table: Dict[str, asyncio.Lock], key: str) -> asyncio.Lock:
+        if key not in table:
+            table[key] = asyncio.Lock()
+        return table[key]
+
+    def is_pending(self, profile_id: str, challenge_id: str) -> bool:
+        return f"{profile_id}_{challenge_id}" in self.pending
+
+    async def execute_turbo(
+        self,
+        profile_id: str,
+        turbo_id: str,
+        challenge_id: str,
+        challenge_title: Optional[str],
+        challenge_time_left: Optional[str],
+        algorithm: str,
+        xtoken: str
+    ) -> Dict[str, Any]:
+        """
+        Point d'entrée unique des turbos (bouton, batch, API) : file d'attente + verrous.
+        - même profil + même challenge déjà en file/en cours → TurboAlreadyQueued
+        - ordre d'acquisition fixe profil → challenge (pas d'interblocage)
+        """
+        challenge_id = str(challenge_id)
+        key = f"{profile_id}_{challenge_id}"
+        if key in self.pending:
+            raise TurboAlreadyQueued(
+                f"Turbo déjà {'en cours' if self.pending[key] == 'running' else 'en attente'} "
+                f"pour le challenge {challenge_id} (profil {profile_id})")
+        self.pending[key] = 'queued'
+        profile_lock = self._lock(self._profile_locks, profile_id)
+        challenge_lock = self._lock(self._challenge_locks, challenge_id)
+        try:
+            if profile_lock.locked() or challenge_lock.locked():
+                who = "ce profil" if profile_lock.locked() else "un autre profil sur ce challenge"
+                logger.info(f"⏳ Turbo {challenge_id} ({profile_id}) en attente : turbo en cours pour {who}")
+                await connection_manager.notify_turbo_log(
+                    profile_id, turbo_id, 'info',
+                    f"⏳ Turbo {challenge_title or challenge_id} en attente (turbo en cours pour {who})")
+            async with profile_lock:
+                async with challenge_lock:
+                    self.pending[key] = 'running'
+                    return await self._execute_turbo_now(
+                        profile_id, turbo_id, challenge_id, challenge_title,
+                        challenge_time_left, algorithm, xtoken)
+        finally:
+            self.pending.pop(key, None)
 
     def aio_connect_session(self, xtoken):
         """Retourne les headers de session pour ce profil - VERSION FONCTIONNELLE"""
@@ -59,9 +121,9 @@ class TurboExecutor:
                 profile_id, turbo_id, 'in progress',
                 f"🚀 Activation turbo pour challenge {challenge_id}"
             )
-            self.aio_header = self.aio_connect_session(xtoken)
+            headers = self.aio_connect_session(xtoken)
             # Étape 1: Récupérer la liste des paires de photos à choisir
-            async with aiohttp.ClientSession(headers=self.aio_header,
+            async with aiohttp.ClientSession(headers=headers,
                                              connector=aiohttp.TCPConnector(ssl=False)) as session:
                 async with session.post('https://api.gurushots.com/rest/get_challenge_turbo',
                                         data={'challenge_id': challenge_id}) as response:
@@ -148,7 +210,7 @@ class TurboExecutor:
             print(f"❌ Erreur lors de l'activation turbo: {e}")
             self.turbo_finished.emit(str(challenge_id), False)
 
-    async def execute_turbo(
+    async def _execute_turbo_now(
         self,
         profile_id: str,
         turbo_id: str,
@@ -176,14 +238,21 @@ class TurboExecutor:
             logger.info(f"🚀 Activation turbo pour challenge {challenge_id}")
             await connection_manager.notify_turbo_log(
                 profile_id, turbo_id, 'in progress',
-                f"🚀 Activation turbo pour challenge {challenge_id} {xtoken}"
+                f"🚀 Activation turbo pour challenge {challenge_id}"
             )
-            self.aio_header = self.aio_connect_session(xtoken)
+            # En-têtes LOCAUX à ce turbo : l'instance est partagée entre profils,
+            # un attribut self.* serait écrasé par un turbo lancé en parallèle sur un autre profil
+            headers = self.aio_connect_session(xtoken)
             # Étape 1: Récupérer les données turbo du challenge
-            turbo_data = await self._get_challenge_turbo_data(challenge_id, self.aio_header)
+            turbo_data = await self._get_challenge_turbo_data(challenge_id, headers)
             
-            if not turbo_data or not turbo_data.get('success'):
+            if not turbo_data:
                 raise Exception("Failed to get turbo data from GuruShots API")
+            if not turbo_data.get('success'):
+                api_msg = turbo_data.get('message') or turbo_data.get('error') or 'refusé'
+                raise TurboNotAvailable(
+                    f"Turbo non disponible pour {challenge_title or challenge_id} "
+                    f"(déjà gagné ou utilisé ?) — GuruShots : {api_msg}")
             
             images = turbo_data.get('images', [])
             max_selections = turbo_data.get('max_selections', 10)
@@ -203,7 +272,7 @@ class TurboExecutor:
                 profile_id=profile_id,
                 turbo_id=turbo_id,
                 challenge_id=challenge_id,
-                headers=self.aio_header,
+                headers=headers,
                 image_pairs=images,
                 algorithm=algorithm,
                 challenge_title=challenge_title,
@@ -303,7 +372,7 @@ class TurboExecutor:
         try:
             # Utiliser ssl=False comme dans GSGUI original
             connector = aiohttp.TCPConnector(ssl=False)
-            async with aiohttp.ClientSession(headers=self.aio_header, connector=connector) as session:
+            async with aiohttp.ClientSession(headers=headers, connector=connector) as session:
                 async with session.post(
                     'https://api.gurushots.com/rest/get_challenge_turbo',
                     data={'challenge_id': challenge_id}
@@ -527,7 +596,7 @@ class TurboExecutor:
                 else:
                     # Utiliser ssl=False comme dans GSGUI original
                     connector = aiohttp.TCPConnector(ssl=False)
-                    async with aiohttp.ClientSession(headers=self.aio_header, connector=connector) as session:
+                    async with aiohttp.ClientSession(headers=headers, connector=connector) as session:
                         async with session.post(
                             'https://api.gurushots.com/rest/get_challenge_ranking',
                             data={
@@ -684,7 +753,7 @@ class TurboExecutor:
 
             # Utiliser ssl=False comme dans GSGUI original
             connector = aiohttp.TCPConnector(ssl=False)
-            async with aiohttp.ClientSession(headers=self.aio_header, connector=connector) as session:
+            async with aiohttp.ClientSession(headers=headers, connector=connector) as session:
                 payload = {
                     'challenge_id': challenge_id,
                     'image_id': image_id

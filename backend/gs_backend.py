@@ -1316,6 +1316,108 @@ async def run_commands_once(profile_id: str, challenge_id: str, body: dict):
         logger.error(f"❌ run_commands_once error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+class TurboBatchChallenge(BaseModel):
+    id: str
+    title: Optional[str] = None
+
+class TurboBatchRequest(BaseModel):
+    challenges: List[TurboBatchChallenge]
+
+# Lots turbo en cours/terminés (mémoire) + références des tâches (évite leur garbage collection)
+turbo_batches: Dict[str, Dict[str, Any]] = {}
+_turbo_batch_tasks: set = set()
+
+async def _run_turbo_batch(profile_id: str, batch_id: str, x_token: str, algorithm: Optional[str]):
+    """Exécute les turbos d'un lot l'un après l'autre (les verrous de turbo_executor
+    sérialisent aussi avec les turbos d'autres profils sur le même challenge)."""
+    from app.services.turbo_executor import turbo_executor, TurboAlreadyQueued, TurboNotAvailable
+    batch = turbo_batches[batch_id]
+    items = batch['items']
+    total = len(items)
+    batch['status'] = 'running'
+    log_and_broadcast(f"🚀 File turbo : {total} challenge(s) à traiter l'un après l'autre", "info", profile_id)
+    for idx, item in enumerate(items, 1):
+        title = item['title'] or f"Challenge {item['id']}"
+        item['status'] = 'running'
+        log_and_broadcast(f"🚀 Turbo {idx}/{total} : {title}", "info", profile_id)
+        try:
+            result = await turbo_executor.execute_turbo(
+                profile_id=profile_id,
+                turbo_id=f"{batch_id}_{idx}",
+                challenge_id=item['id'],
+                challenge_title=title,
+                challenge_time_left=None,
+                algorithm=algorithm,
+                xtoken=x_token
+            )
+            ok = result.get('success', False)
+            item['status'] = 'success' if ok else 'failed'
+            item['successful_pairs'] = result.get('successful_pairs', 0)
+            if ok:
+                log_and_broadcast(f"🎉 Turbo {idx}/{total} réussi : {title} ({item['successful_pairs']} paires)", "success", profile_id)
+            else:
+                log_and_broadcast(f"❌ Turbo {idx}/{total} échoué : {title}", "error", profile_id)
+        except (TurboAlreadyQueued, TurboNotAvailable) as e:
+            item['status'] = 'skipped'
+            log_and_broadcast(f"⏭️ Turbo {idx}/{total} ignoré : {e}", "warning", profile_id)
+        except Exception as e:
+            item['status'] = 'failed'
+            item['error'] = str(e)
+            log_and_broadcast(f"❌ Turbo {idx}/{total} en erreur : {title} — {e}", "error", profile_id)
+        # Rafraîchir l'interface après chaque challenge
+        try:
+            await connection_manager.notify_challenge_update(profile_id, {
+                "action": "turbo_completed", "challenge_id": item['id'],
+                "success": item['status'] == 'success', "batch_id": batch_id
+            })
+        except Exception:
+            pass
+    counts = {k: sum(1 for i in items if i['status'] == k) for k in ('success', 'failed', 'skipped')}
+    batch['status'] = 'completed'
+    batch['finished_at'] = datetime.now().isoformat()
+    log_and_broadcast(
+        f"🏁 File turbo terminée : {counts['success']} réussi(s), {counts['failed']} échoué(s), {counts['skipped']} ignoré(s)",
+        "success" if counts['failed'] == 0 else "warning", profile_id)
+
+@app.post("/api/v1/profiles/{profile_id}/turbo/execute-batch")
+async def execute_turbo_batch(profile_id: str, request: TurboBatchRequest):
+    """Met en file plusieurs turbos (exécutés séquentiellement en tâche de fond). Répond immédiatement."""
+    import uuid
+    profile_id = profile_id.lower()
+    if profile_id not in profiles:
+        raise HTTPException(status_code=404, detail=f"Profile {profile_id} not found. Please register first.")
+    x_token = profiles[profile_id].get('xtoken')
+    if not x_token:
+        raise HTTPException(status_code=401, detail=f"No valid token for profile {profile_id}")
+    if not request.challenges:
+        raise HTTPException(status_code=400, detail="Aucun challenge fourni")
+
+    # Dédoublonner en gardant l'ordre de sélection
+    seen, items = set(), []
+    for c in request.challenges:
+        if c.id not in seen:
+            seen.add(c.id)
+            items.append({'id': str(c.id), 'title': c.title, 'status': 'queued'})
+
+    batch_id = f"turbo_{profile_id}_{uuid.uuid4().hex[:8]}"
+    turbo_batches[batch_id] = {
+        'batch_id': batch_id, 'profile_id': profile_id, 'status': 'queued',
+        'created_at': datetime.now().isoformat(), 'items': items
+    }
+    task = asyncio.create_task(
+        _run_turbo_batch(profile_id, batch_id, x_token, profiles[profile_id].get('turbo_algorithm')))
+    _turbo_batch_tasks.add(task)
+    task.add_done_callback(_turbo_batch_tasks.discard)
+    return {'batch_id': batch_id, 'queued': len(items)}
+
+@app.get("/api/v1/profiles/{profile_id}/turbo/batches/{batch_id}")
+async def get_turbo_batch(profile_id: str, batch_id: str):
+    """État d'un lot turbo"""
+    batch = turbo_batches.get(batch_id)
+    if not batch or batch['profile_id'] != profile_id.lower():
+        raise HTTPException(status_code=404, detail="Lot turbo introuvable")
+    return batch
+
 @app.post("/api/v1/profiles/{profile_id}/turbo/execute")
 async def execute_turbo_complete(profile_id: str, request: TurboExecutionRequest):
         """Exécute un turbo complet avec le système d'algorithmes sophistiqués"""
@@ -1400,7 +1502,13 @@ async def execute_turbo_complete(profile_id: str, request: TurboExecutionRequest
 
             return response
 
+        except HTTPException:
+            raise
         except Exception as e:
+            from app.services.turbo_executor import TurboAlreadyQueued, TurboNotAvailable
+            if isinstance(e, (TurboAlreadyQueued, TurboNotAvailable)):
+                log_and_broadcast(f"⏭️ {e}", "warning", profile_id)
+                raise HTTPException(status_code=409, detail=str(e))
             print(f"❌ Error executing turbo: {e}")
 
             # Sauvegarder l'échec

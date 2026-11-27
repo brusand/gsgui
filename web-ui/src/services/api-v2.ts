@@ -113,6 +113,13 @@ class GSGUIApiClient {
     return response.data;
   }
 
+  // Turbo multiple : file séquentielle côté backend (réponse immédiate, suivi par WebSocket)
+  async activateTurboBatch(challenges: { id: string; title?: string }[], profileName: string = 'bruno'): Promise<{ batch_id: string; queued: number }> {
+    const profileId = profileName.toLowerCase();
+    const response = await this.api.post(`/profiles/${profileId}/turbo/execute-batch`, { challenges });
+    return response.data;
+  }
+
   // Strategies
   async getStrategies(): Promise<Strategy[]> {
     const response = await this.api.get<{ strategies: Strategy[] }>('/strategies/list');
