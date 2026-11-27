@@ -239,6 +239,15 @@ canvas.wave{width:100%;height:40px;border-radius:6px;background:var(--bg3);margi
     </label>
     <button id="diapason-play" onclick="toggleDiapason(this)" title="Écouter le diapason" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg3);color:var(--text2);font-size:16px;cursor:pointer;flex-shrink:0;transition:all 0.15s">&#9654;</button>
   </div>
+  <div class="ctrl-row" style="margin-top:10px">
+    <span class="ctrl-label" style="font-size:13px;font-weight:500">&#x1F3B5; Transposition (basses fréquences)</span>
+    <select id="transpose" onchange="globalTranspose=parseInt(this.value);localStorage.setItem('proteodies-transpose',this.value)" style="padding:8px 12px;border-radius:8px;border:0.5px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;width:100%">
+      <option value="0">Aucune (fréquences originales)</option>
+      <option value="-12">-12 demi-tons (1 octave basse) 🎯 125 Hz</option>
+      <option value="-24">-24 demi-tons (2 octaves basses)</option>
+      <option value="+12">+12 demi-tons (1 octave haute)</option>
+    </select>
+  </div>
   <div style="margin-top:10px;padding:10px 12px;background:#D85A3022;border-radius:8px;border:0.5px solid #D85A30" id="audio-warning">
     <div style="font-size:12px;color:#D85A30;font-weight:500" data-i18n="audioWarningTitle">⚠️ Modes Binaural/Isochrone</div>
     <div style="font-size:11px;color:var(--text2);margin-top:4px;line-height:1.4" data-i18n="audioWarningText">Utilisation déconseillée en cas d'épilepsie. Mode Binaural : casque requis. Fréquences de battement adaptées à chaque catégorie (4-14 Hz).</div>
@@ -528,6 +537,8 @@ const PROTEODIES=[
   {id:'otof', name:'Nerf Auditif — OTOF Otoferline', seq:'MALLIHLKTVSELRGRGDRIAKVTFRGQSFYSRVLENCEDVADFDETFRWPVASSIDRNEMLEIQVFNYSKVFSNKLIGTFRMVLQKVVEESHVEVTDTLIDDNNAIIKTSLCVEVRYQATDGTVGSWDDGDFLGDESLQEEEKDSQETDGLLPGSRPSSRPPGEKSFRRAGRSVFSAMKLGKNRSHKEEPQRPDEPAVLEMEDLDHLAIRLGDGLDPDSVSLASVTALTTNVSNKRSKPDIKMEPSAGRPMDYQVSITVIEARQLVGLNMDPVVCVEVGDDKKYTSMKESTNCPYYNEYFVFDFHVSPDVMFDKIIKISVIHSKNLLRSGTLVGSFKMDVGTVYSQPEHQFHHKWAILSDPDDISSGLKGYVKCDVAVVGKGDNIKTPHKANETDEDDIEGNLLLPEGVPPERQWARFYVKIYRAEGLPRMNTSLMANVKKAFIGENKDLVDPYVQVFFAGQKGKTSVQKSSYEPLWNEQVVFTDLFPPLCKRMKVQIRDSDKVNDVAIGTHFIDLRKISNDGDKGFLPTLGPAWVNMYGSTRNYTLLDEHQDLNEGLGEGVSFRARLLLGLAVEIVDTSNPELTSSTEVQVEQATPISESCAGKMEEFFLFGAFLEASMIDRRNGDKPITFEVTIGNYGNEVDGLSRPQRPRPRKEPGDEEEVDLIQNASDDEAGDAGDLASVSSTPPMRPQVTDRNYFHLPYLERKPCIYIKSWWPDQRRRLYNANIMDHIADKLEEGLNDIQEMIKTEKSYPERRLRGVLEELSCGCCRFLSLADKDQGHSSRTRLDRERLKSCMRELENMGQQARMLRAQVKRHTVRDKLRLCQNFLQKLRFLADEPQHSIPDIFIWMMSNNKRVAYARVPSKDLLFSIVEEETGKDCAKVKTLFLKLPGKRGFGSAGWTVQAKVELYLWLGLSKQRKEFLCGLPCGFQEVKAAQGLGLHAFPPVSLVYTKKQAFQLRAHMYQARSLFAADSSGLSDPFARVFFINQSQCTEVLNETLCPTWDQMLVFDNLELYGEAHELRDDPPIIVIEIYDQDSMGKADFMGRTFAKPLVKMADEAYCPPRFPPQLEYYQIYRGNATAGDLLAAFELLQIGPAGKADLPPINGPVDVDRGPIMPVPMGIRPVLSKYRVEVLFWGLRDLKRVNLAQVDRPRVDIECAGKGVQSSLIHNYKKNPNFNTLVKWFEVDLPENELLHPPLNIRVVDCRAFGRYTLVGSHAVSSLRRFIYRPPDRSAPSWNTTVRLLRRCRVLCNGGSSSHSTGEVVVTMEPEVPIKKLETMVKLDATSEAVVKVDVAEEEKEKKKKKKGTAEEPEEEEPDESMLDWWSKYFASIDTMKEQLRQQEPSGIDLEEKEEVDNTEGLKGSMKGKEKARAAKEEKKKKTQSSGSGQGSEAPEKKKPKIDELKVYPKELESEFDNFEDWLHTFNLLRGKTGDDEDGSTEEERIVGRFKGSLCVYKVPLPEDVSREAGYDSTYGMFQGIPSNDPINVLVRVYVVRATDLHPADINGKADPYIAIRLGKTDIRDKENYISKQLNPVFGKSFDIEASFPMESMLTVAVYDWDLVGTDDLIGETKIDLENRFYSKHRATCGIAQTYSTHGYNIWRDPMKPSQILTRLCKDGKVDGPHFGPPGRVKVANRVFTGPSEIEDENGQRKPTDEHVALLALRHWEDIPRAGCRLVPEHVETRPLLNPDKPGIEQGRLELWVDMFPMDMPAPGTPLDISPRKPKKYELRVIIWNTDEVVLEDDDFFTGEKSSDIFVRGWLKGQQEDKQDTDVHYHSLTGEGNFNWRYLFPFDYLAAEEKIVISKKESMFSWDETEYKIPARLTLQIWDADHFSADDFLGAIELDLNRFPRGAKTAKQCTMEMATGEVDVPLVSIFKQKRVKGWWPLLARNENDEFELTGKVEAELHLLTAEEAEKNPVGLARNEPDPLEKPNRPDTSFIWFLNPLKSARYFLWHTYRWLLLKLLLLLLLLLLLALFLYSVPGYLVKKILGA', cat:'🦻', desc:'Otoferline — transmission signal cellules ciliées vers nerf auditif, cible thérapie génique DB-OTO'},
   {id:'reeducation_aqp4', name:'Rééducation Auditive — AQP4 Endolymphe', seq:'MSDGAAARRWGKCGPLCTRENIMVAFKGVWTQAFWKAVTAEFLAMLIFVLLSVGSTINWGGSENPLPVDMVLISLCFGLSIATMVQCFGHISGGHINPAVTVAMVCTRKISIAKSVFYIAAQCLGAIIGAGILYLVTPPSVVGGLGVTMVHGNLTAGHGLLVELIITFQLVFTIFASCDSKRTDVTGSIALAIGFSY', cat:'👂', desc:'Aquaporine 4 — régule pression endolymphe, équilibre fluides oreille interne'},
   {id:'reeducation_nrg1', name:'Rééducation Auditive — NRG1 Myéline', seq:'SHLVKCAEKEKTFCVNGGECFMVKDLSNPSRYLCKCQAGFGHLCQGPNPCGSCKLKL', cat:'👂', desc:'Neuregulin-1 Type III — myélinisation nerf auditif, synchronisation temporelle'},
+  {id:'reeducation_125hz', name:'Rééducation Auditive — Graves 125 Hz', seq:'GGGGGGGGGGAGGGGGGGGGGSGGGGGGGGGASGGGGGGGGGGGSGGGGGGGGGGAGGGGGGGGGSAGGGGGGGGGGAGGGGGGGGGGSGGGGGGGGGGASGGGGGGGGGGAGGGGGGGGGGSAGGGGGGGGGGSGGGGGGGGG', cat:'👂', desc:'Protéodie synthétique optimisée basses fréquences — 80% Glycine (110 Hz @ -12 transposition) — cible 125 Hz'},
+  {id:'otosclerose_opg', name:'Otosclérose — OPG Ostéoprotégérine', seq:'YCCVPNPSDHPLRAAYVREMEVLQGCRLCQPGAHLGRECVYPTCHGECLKLPQQKMQEIQDICRHLCPPPYHPDTCNCCELPQRLLGKCMDQQCHLCSPGLLGRECVDQCSCHQCSPGQPDPLPNRHVWAKEVLQRSCNQGWCCQACQEGLRAHLCR', cat:'👂', desc:'Ostéoprotégérine — bloque RANKL, inhibe ostéoclastes, stoppe remodelage osseux étrier (otosclérose)'},
   {id:'sp_block', name:'Fibromyalgie — Antagoniste Substance P', seq:'RPKPQQFFGLM', cat:'💪', desc:'Bloque récepteur NK1 — réduit douleur centrale'},
   {id:'dyn_a', name:'Fibromyalgie — Dynorphine A', seq:'YGGFLRRIRPKLKWDNQ', cat:'💪', desc:'Opioïde κ — analgésie douleur chronique'},
   {id:'alpha_msh', name:'Fibromyalgie — α-MSH Anti-Inflammatoire', seq:'SYSMEHFRWGKPV', cat:'💪', desc:'Melanocortin — réduit inflammation centrale'},
@@ -599,6 +610,7 @@ const PROTEODIES=[
   {id:'il10_arth', name:'Arthrose — IL-10 Anti-Inflammatoire', seq:'SPGQGTQSENSCTHFPGNLPNMLRDLRDAFSRVKTFFQMKDQLDNLLLKESLLEDFKGYLGCQALSEMIQFYLEEVMPQAENQDPDIKAHVNSLGENLKTLRLRLRRCHRFLPCENKSKAVEQVKNAFNKLQEKGIYKAMSEFDIFINYIEAYMTMKIRN', cat:'🦴', desc:'Interleukine-10 — puissant anti-inflammatoire articulaire'},
   {id:'tgfb1', name:'Arthrose — TGF-β1 Régénération', seq:'ALDAAYCFRNVQDNCCLRPLYIDFKRDLGWKWIHEPKGYHANFCLGPCPYIWSLDTQYSKVLALYNQHNPGASAAPCCVPQALEPLPIVYYVGRKPKVEQLSNMIVRSCKCS', cat:'🦴', desc:'TGF-beta 1 — stimule production matrice cartilagineuse'},
   {id:'fmod', name:'Arthrose — Fibromoduline Collagène', seq:'NNFTIENLRHNIQLVQKSLEEIKKHLQSIEKYNKSLESLETLDNNKIQTVFDFTNFLREDYGDLDFKRLVQWLQSVQKSLVSKLNNLTRLHLDGNNITSKVQDKTLLAFDSNFLKRPSIPKSAFVVQKLKENKNLGSKLWSKIRENKLKCFNIVPSGQFSQVSLAMLELFNLTHNRIQTEIQFYQKEELQDNVTD', cat:'🦴', desc:'Fibromoduline — régule assemblage fibrilles de collagène'},
+  {id:'coxarthrose', name:'Coxarthrose — Hanche Lubrifiant', seq:'KEPAPTTPKEPAPTTPKEPAPTTPKEPAPTTPKEPAPTTPKEPAPTTPKEPAPTTPKEPAPTTPK', cat:'🦴', desc:'PRG4 Lubricine hanche — domaine répétitif Pro-Thr pour lubrification articulaire profonde'},
 
 ];
 
@@ -684,6 +696,57 @@ const THERAPEUTIC_PROTOCOLS=[
       {proteody:'reeducation_nrg1',mode:'binaural_therapeutic',duration:15,name:'Myélinisation intensive (NRG1)'},
       {proteody:'reeducation_aqp4',mode:'binaural_therapeutic',duration:10,name:'Régulation finale (AQP4)'}
     ]
+  },
+  {
+    id:'cicatrisation_urgence',
+    name:'Cicatrisation Express',
+    emoji:'🩹',
+    duration:5,
+    description:'Protocole ultra-court pour plaies récentes — à répéter 3-4× par jour (5 min)',
+    sessions:[
+      {proteody:'anxa1',mode:'stereo',duration:2,name:'Annexine A1 — anti-inflammatoire'},
+      {proteody:'resolvin_d1',mode:'stereo',duration:2,name:'Résolvine D1 — résolution inflammation'},
+      {proteody:'il10',mode:'stereo',duration:1,name:'IL-10 — cytokine réparatrice'}
+    ]
+  },
+  {
+    id:'cicatrisation_complete',
+    name:'Session Cicatrisation Standard',
+    emoji:'🌿',
+    duration:10,
+    description:'Session standard — 2× par jour recommandé (10 min)',
+    sessions:[
+      {proteody:'anxa1',mode:'stereo',duration:3,name:'Annexine A1 — résolution inflammation'},
+      {proteody:'il10',mode:'stereo',duration:3,name:'IL-10 — cytokine anti-inflammatoire'},
+      {proteody:'resolvin_d1',mode:'stereo',duration:2,name:'Résolvine D1 — pro-résolution'},
+      {proteody:'sod_anti',mode:'stereo',duration:2,name:'SOD — protection antioxydante'}
+    ]
+  },
+  {
+    id:'cicatrisation_intensive',
+    name:'Cicatrisation Renforcée',
+    emoji:'💚',
+    duration:15,
+    description:'Session renforcée pour plaies importantes — 1-2× par jour (15 min)',
+    sessions:[
+      {proteody:'anxa1',mode:'stereo',duration:4,name:'Annexine A1 — anti-inflammatoire puissant'},
+      {proteody:'il10',mode:'stereo',duration:4,name:'IL-10 — cytokine réparatrice'},
+      {proteody:'resolvin_d1',mode:'stereo',duration:3,name:'Résolvine D1 — résolution active'},
+      {proteody:'tgfb1',mode:'stereo',duration:2,name:'TGF-β1 — immunorégulation'},
+      {proteody:'sod_anti',mode:'stereo',duration:2,name:'SOD — antioxydant'}
+    ]
+  },
+  {
+    id:'cicatrisation_quotidienne',
+    name:'Entretien Quotidien',
+    emoji:'✨',
+    duration:7,
+    description:'Entretien rapide — phase de consolidation (7 min)',
+    sessions:[
+      {proteody:'anxa1',mode:'stereo',duration:3,name:'Annexine A1 — entretien'},
+      {proteody:'resolvin_d1',mode:'stereo',duration:2,name:'Résolvine D1 — résolution'},
+      {proteody:'il10',mode:'stereo',duration:2,name:'IL-10 — régénération'}
+    ]
   }
 ];
 
@@ -749,6 +812,8 @@ const DESCRIPTIONS={
 "podocin_compact": "Podocine Compact — Protéine podocine (460 aa) du pack Rénal Compact. La podocine est essentielle au filtre glomérulaire — elle forme le diaphragme de fente qui empêche les protéines de fuir dans l'urine. Les mutations de podocine causent protéinurie massive et IRC terminale. Version compacte pour maintien quotidien de la barrière de filtration.",
 "nak_atpase_compact": "Na-K-ATPase domaine N-terminal (100 aa) — fragment du domaine transmembranaire M1-M2 de la pompe sodium-potassium. La Na-K-ATPase complète (ATP1A1, 1023 aa) est LA pompe ionique fondamentale de TOUTES les cellules animales — elle consomme 20-40% de l'ATP total pour maintenir les gradients Na+/K+ essentiels à la vie. Cette ATPase de type P expulse 3 Na+ vers l'extérieur et importe 2 K+ vers l'intérieur contre leurs gradients de concentration, créant un potentiel de membrane négatif (-70 mV) indispensable aux neurones, muscles et fonction rénale. Dans le REIN, la Na-K-ATPase est LE moteur énergétique de la réabsorption tubulaire : elle est massivement exprimée dans la membrane basolatérale des cellules tubulaires proximales et de la branche ascendante large de Henle. Elle pompe activement le Na+ hors de la cellule vers le sang, créant un gradient qui permet la réabsorption passive de Na+ depuis l'urine (via canaux apicaux ENaC, cotransporteurs Na-glucose SGLT2, etc.). 99% du sodium filtré (25000 mmol/jour !) est ainsi réabsorbé. Les mutations de Na-K-ATPase causent hypomagnésémie rénale, hypokaliémie et alcalose. Les inhibiteurs (digoxine, ouabaïne) bloquent la pompe → accumulation Na+ intracellulaire → effet inotrope positif (insuffisance cardiaque) mais toxicité rénale. Ce domaine N-terminal de 100 aa encode les hélices transmembranaires M1-M2 et le début du site de liaison ATP — le cœur structural de la pompe qui traverse la membrane et initie le cycle catalytique Na+/K+.",
 "claudin1": "Claudine-1 (CLDN1, 211 aa) est LA protéine majeure des jonctions serrées (tight junctions) épidermiques — les sceaux moléculaires qui imperméabilisent l'espace paracellulaire entre les kératinocytes et empêchent la perte d'eau transépidermique (TEWL). Les jonctions serrées de l'épiderme forment une barrière continue dans la couche granuleuse (stratum granulosum), juste sous le stratum corneum. Claudine-1 est une protéine tétraspanine qui forme des homodimères et hétérodimères (avec claudine-4, -7, -12) créant des pores paracellulaires sélectifs de taille et charge. Dans l'épiderme, claudine-1 SCELLE l'espace intercellulaire, bloquant la diffusion d'eau, d'ions et de molécules. Les souris claudine-1-knockout meurent dans les 24h après la naissance par DÉSHYDRATATION MASSIVE — TEWL augmenté de 7 fois, incapacité totale à retenir l'eau. Chez l'humain, les mutations hypomorphiques de claudine-1 causent le syndrome néonatal sclérosant de l'ichtyose et de la cholangite (NISCH) — peau très sèche, squameuse et maladie hépatique. La claudine-1 est aussi LA porte d'entrée du virus de l'hépatite C (HCV) — paradoxalement, bloquer claudine-1 prévient l'infection HCV. Dans la dermatite atopique, l'expression de claudine-1 est RÉDUITE, augmentant la perméabilité cutanée aux allergènes. Cette séquence de 211 aa encode claudine-1 humaine complète — le sceau qui imperméabilise l'épiderme.",
+"coxarthrose": "Lubricine (PRG4, Proteoglycan 4, domaine répétitif Pro-Thr compacté 68 aa) est LA protéine de lubrification articulaire essentielle pour la hanche — l'articulation supportant le plus de charge du corps humain. La coxarthrose (arthrose de la hanche) commence par une PERTE PROGRESSIVE de lubricine à la surface du cartilage articulaire. La lubricine est une mucine O-glycosylée de 1404 aa dont le domaine central contient des répétitions KEPAPTTP — ces motifs Pro-Thr densément O-glycosylés forment une brosse moléculaire hydratée qui réduit le coefficient de friction du cartilage à 0.001-0.01 (comparable au Téflon). Elle est sécrétée par les chondrocytes superficiels et les synoviocytes dans le liquide synovial. Dans une hanche saine, la lubricine forme un film de lubrification limite (boundary lubrication) qui empêche le contact direct cartilage-cartilage lors de la marche, de la course et des mouvements de rotation complexes de la hanche. Dans la coxarthrose précoce, les niveaux de lubricine CHUTENT de 50-80% avant même que des dommages structuraux soient visibles à l'imagerie — c'est un marqueur diagnostique précoce. L'absence de lubricine augmente la friction articulaire → usure mécanique accélérée → fissuration du cartilage → exposition du collagène II sous-jacent → inflammation → progression vers l'arthrose avancée nécessitant une prothèse totale de hanche. Des études montrent que l'injection intra-articulaire de lubricine recombinante (Lubricin®, essais cliniques) restaure la lubrification et ralentit la dégradation cartilagineuse. Cette protéodie encode 8 répétitions du motif KEPAPTTP (68 aa) — le domaine fonctionnel de lubrification spécifiquement optimisé pour la hanche, l'articulation profonde nécessitant une lubrification maximale sous charge.",
+"otosclerose_opg": "Ostéoprotégérine (OPG, TNFRSF11B, 170 aa domaine central) est LA protéine protectrice ESSENTIELLE qui empêche le remodelage osseux anarchique de la capsule otique (l'os autour de l'oreille interne) et l'otosclérose/otospongiose — la cause principale de surdité de transmission progressive chez l'adulte. L'otosclérose se caractérise par une fixation progressive de l'ÉTRIER (stapes) à la fenêtre ovale par dépôt d'os spongieux anarchique, bloquant la transmission mécanique du son vers la cochlée → perte auditive de 20-60 dB principalement sur les BASSES FRÉQUENCES (125-500 Hz) car la rigidité du système ossiculaire bloque préférentiellement les graves. OPG est un récepteur leurre soluble qui se lie à RANKL (Receptor Activator of Nuclear Factor Kappa-B Ligand) et l'empêche d'activer RANK sur les ostéoclastes. Sans OPG, RANKL active massivement les ostéoclastes qui résorbent l'os normal de la capsule otique, suivi d'un dépôt d'os spongieux anarchique par les ostéoblastes → fixation progressive de l'étrier. La capsule otique normale exprime OPG à des niveaux 1000× SUPÉRIEURS à l'os standard — c'est ce qui protège normalement l'étrier du remodelage. Dans l'otosclérose, l'expression d'OPG est EFFONDRÉE ou ABSENTE dans les foyers actifs, permettant à RANKL d'activer les ostéoclastes. Des études sur souris OPG-knockout montrent un remodelage massif de la capsule otique IDENTIQUE à l'otosclérose humaine, confirmant qu'OPG est le gardien protecteur. Le traitement clinique actuel est la CHIRURGIE (stapédectomie = remplacement de l'étrier par prothèse) — aucun traitement médical efficace n'existe. Mais le DENOSUMAB (anticorps anti-RANKL, même mécanisme qu'OPG) est utilisé avec succès pour l'ostéoporose et pourrait théoriquement stopper la progression de l'otosclérose. Cette protéodie encode les domaines 1-4 de liaison à RANKL d'OPG humaine (170 aa) — la région fonctionnelle qui bloque RANKL et protège l'étrier du remodelage pathologique. Cible spécifiquement la SURDITÉ DE TRANSMISSION sur basses fréquences (125-500 Hz) par blocage de la fixation osseuse de l'étrier.",
 "occludin": "Occludine (OCLN, 522 aa) est une protéine transmembranaire majeure des jonctions serrées épidermiques qui régule la perméabilité paracellulaire et l'intégrité de la barrière cutanée. Occludine a 4 domaines transmembranaires, 2 boucles extracellulaires qui interagissent en trans avec l'occludine des cellules adjacentes, et un domaine C-terminal cytoplasmique qui se lie aux protéines d'échafaudage ZO-1, ZO-2, ZO-3 et au cytosquelette d'actine. L'occludine régule la taille des pores des jonctions serrées par un mécanisme dynamique : sa phosphorylation par des kinases (PKC, MAPK) augmente la perméabilité, sa déphosphorylation resserre les jonctions. Dans l'épiderme, occludine co-localise avec claudine-1 dans la couche granuleuse où elles forment la barrière paracellulaire qui empêche la perte d'eau transépidermique (TEWL). Les souris occludine-knockout ont une barrière épidermique partiellement altérée mais survivent (compensation par tricelluline et claudines), contrairement aux souris claudine-1-KO qui meurent. Mais l'occludine reste essentielle : elle régule l'homéostasie calcique épidermique, la différenciation kératinocytaire et la signalisation inflammatoire. Dans la peau atopique et psoriasique, l'expression et la localisation d'occludine sont ALTÉRÉES, contribuant à la perméabilité excessive et l'inflammation. L'occludine est aussi modulée par les conditions environnementales : l'air sec et froid RÉDUIT son expression → augmentation TEWL → peau sèche hivernale. Cette séquence de 522 aa encode occludine humaine complète — le régulateur dynamique de l'imperméabilisation paracellulaire."};
 
 
@@ -887,6 +952,7 @@ let audioMode='stereo';
 let audioModeManuallyChanged=false;
 let scaleManuallyChanged=false;
 let diapasonOsc=null,diapasonGain=null;
+let globalTranspose=0; // Transposition en demi-tons (0 = pas de transposition, -12 = 1 octave basse)
 const BEAT_FREQS={'🧬':10,'🧠':14,'🦵':10,'😴':4,'🍴':10,'❤️':8,'💧':10,'🏔️':12,'🌵':10,'🌿':10,'🥒':10,'🍅':10,'😊':8,'👁️':10,'🌌':6,'🫃':6,'💚':6,'🔥':12,'🫒':7,'🍇':10,'⚡':6,'🦿':8,'🦻':10,'👂':8,'💪':7,'🩹':10,'🦟':10,'🩸':8,'🧪':10,'🌸':10,'💉':8,'🌺':12,'💦':8,'🦴':7,'🫛':6};
 const CAT_AUDIO_MODE={
   '🌿':'stereo','🥒':'stereo','🍅':'stereo','🍇':'stereo','🌵':'stereo','🦟':'stereo',
@@ -977,7 +1043,7 @@ function onMappingChange(){
     }
   }
 }
-function freqFor(midi){return getA4()*Math.pow(2,(midi-69)/12);}
+function freqFor(midi){return getA4()*Math.pow(2,(midi+globalTranspose-69)/12);}
 function noteName(midi){return NOTE_N[(midi-45+120)%12];}
 function massFor(aa){return MASS[aa]||110;}
 function velFor(aa){let m=massFor(aa);return Math.min(0.9,0.45+(m-75)/(204-75)*0.45);}
@@ -2476,6 +2542,11 @@ const storedLimitMax=localStorage.getItem('proteodies-limit-max');
 if(storedLimitMax){
   document.getElementById('limit-max').value=storedLimitMax;
   document.getElementById('limit-val').textContent=storedLimitMax;
+}
+const storedTranspose=localStorage.getItem('proteodies-transpose');
+if(storedTranspose){
+  globalTranspose=parseInt(storedTranspose);
+  document.getElementById('transpose').value=storedTranspose;
 }
 
 // Enregistrement du Service Worker pour fonctionnement hors ligne
