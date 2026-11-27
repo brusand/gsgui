@@ -10,3 +10,4 @@ __index.html
 /pids/
 *.pid
 *.pyc
+data/*.bak-*

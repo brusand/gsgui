@@ -14,6 +14,7 @@ interface ActionButtonsProps {
   onTurbo: () => void;
   onApplyStrategy: (strategy: string) => void;
   onOpenStrategyPlus: () => void;
+  onStrategiesChanged?: () => void;
   onShowActiveStrategies: () => void;
   onEditStrategies: () => void;
   onSelectAll: () => void;
@@ -38,6 +39,7 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
   onTurbo,
   onApplyStrategy,
   onOpenStrategyPlus,
+  onStrategiesChanged,
   onShowActiveStrategies,
   onEditStrategies,
   onSelectAll,
@@ -271,6 +273,7 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
         selectedCount={selectedCount}
         onConfirm={handleStrategyConfirm}
         onCancel={handleStrategyCancel}
+        onStrategiesChanged={onStrategiesChanged}
       />
 
     </div>

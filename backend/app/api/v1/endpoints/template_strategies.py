@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Optional
 import logging
 from configobj import ConfigObj
 
-from app.utils.paths import STRATEGIES_INI_PATH_STR
+from app.utils.paths import STRATEGIES_INI_PATH_STR, GSGUI_INI_PATH_STR
 from app.services.command_schema import (
     COMMAND_SCHEMA,
     parse_template_commands,
@@ -32,6 +32,43 @@ def _load_strategies() -> ConfigObj:
 
 def _save_strategies(cfg: ConfigObj):
     cfg.write()
+
+
+def _strategies_in_use() -> Dict[str, List[str]]:
+    """Noms de stratégies utilisés par une stratégie programmée (gsgui.ini, tous profils)
+    → {strategy_name: ["profil/challenge", ...]}"""
+    used: Dict[str, List[str]] = {}
+    try:
+        g = ConfigObj(GSGUI_INI_PATH_STR, encoding="utf-8")
+        for pid, pdata in (g.get("players") or {}).items():
+            if not isinstance(pdata, dict):
+                continue
+            for cid, sdata in (pdata.get("scheduled_strategies") or {}).items():
+                if isinstance(sdata, dict) and sdata.get("strategy_name"):
+                    used.setdefault(sdata["strategy_name"], []).append(f"{pid}/{cid}")
+    except Exception as e:
+        logger.error(f"❌ Lecture gsgui.ini impossible: {e}")
+        raise
+    return used
+
+
+def purge_orphan_instances() -> Dict[str, Any]:
+    """Supprime de strategies.ini les instances Stratégie+ (modele__profil__challenge)
+    qui ne sont plus utilisées par aucune stratégie programmée. Sauvegarde avant écriture."""
+    import shutil
+    from datetime import datetime
+    used = _strategies_in_use()
+    cfg = _load_strategies()
+    orphans = [n for n in cfg.keys() if is_instance(n) and n not in used]
+    backup = None
+    if orphans:
+        backup = f"{STRATEGIES_INI_PATH_STR}.bak-{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        shutil.copy2(STRATEGIES_INI_PATH_STR, backup)
+        for n in orphans:
+            del cfg[n]
+        _save_strategies(cfg)
+        logger.info(f"🧹 {len(orphans)} instance(s) orpheline(s) supprimée(s) de strategies.ini (sauvegarde: {backup})")
+    return {"removed": orphans, "kept_in_use": sorted(n for n in used if is_instance(n)), "backup": backup}
 
 
 def _section_to_template(name: str, section: Dict) -> Dict[str, Any]:
@@ -189,10 +226,23 @@ def delete_template(name: str, force: bool = False):
             detail="Refus de supprimer un template pur. Passer force=true pour forcer."
         )
 
+    used = _strategies_in_use().get(name)
+    if used:
+        raise HTTPException(
+            status_code=409,
+            detail=f"'{name}' est utilisée par une stratégie en cours ({', '.join(used)}) — annule-la d'abord."
+        )
+
     del cfg[name]
     _save_strategies(cfg)
     logger.info(f"🗑️ '{name}' supprimé")
     return {"deleted": name}
+
+
+@router.post("/strategies-maintenance/purge-instances")
+def purge_instances():
+    """Ménage : supprime les instances Stratégie+ qui ne servent plus."""
+    return purge_orphan_instances()
 
 
 # ─────────────────────────────────────────────────────────────

@@ -687,6 +687,7 @@ const MainInterface: React.FC<MainInterfaceProps> = ({
           onTurbo={handleTurboAction}
           onApplyStrategy={handleStrategyApplication}
           onOpenStrategyPlus={handleOpenStrategyEditor}
+          onStrategiesChanged={loadStrategies}
           onShowActiveStrategies={handleShowActiveStrategies}
           onEditStrategies={handleEditStrategies}
           onSelectAll={handleSelectAll}

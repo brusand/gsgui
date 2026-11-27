@@ -96,3 +96,14 @@
     font-size: 12px;
   }
 }
+/* Poubelle par stratégie + ménage */
+.strategy-option { position: relative; }
+.strategy-delete-btn {
+  margin-left: auto; background: none; border: none; cursor: pointer;
+  font-size: 15px; opacity: 0.35; padding: 2px 6px; align-self: center;
+}
+.strategy-delete-btn:hover:not(:disabled) { opacity: 1; }
+.strategy-delete-btn:disabled { cursor: wait; }
+.strategy-message { margin-top: 10px; font-size: 0.9em; color: #27ae60; }
+.strategy-message.error { color: #e74c3c; }
+.strategy-purge-btn { margin-right: auto; }

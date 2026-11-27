@@ -3606,6 +3606,15 @@ async def startup_event():
             await schedule_strategies_from_ini()
             logger.info("✅ StrategyScheduler service initialized")
 
+            # Ménage : instances Stratégie+ qui ne servent plus (après la restauration)
+            try:
+                from app.api.v1.endpoints.template_strategies import purge_orphan_instances
+                purged = purge_orphan_instances()
+                if purged["removed"]:
+                    logger.info(f"🧹 Ménage strategies.ini : {len(purged['removed'])} instance(s) orpheline(s) supprimée(s)")
+            except Exception as e:
+                logger.error(f"❌ Ménage strategies.ini impossible: {e}")
+
             # Les stratégies conditionnelles (schedule_when) sont restaurées par
             # schedule_strategies_from_ini() : leur entrée reste dans gsgui.ini.
 

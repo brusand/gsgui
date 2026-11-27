@@ -219,6 +219,11 @@ class GSGUIApiClient {
     return response.data;
   }
 
+  async purgeStrategyInstances(): Promise<{ removed: string[]; kept_in_use: string[]; backup: string | null }> {
+    const response = await this.api.post('/strategies-maintenance/purge-instances');
+    return response.data;
+  }
+
   async deleteTemplate(name: string, force = false): Promise<any> {
     const response = await this.api.delete(`/templates/${encodeURIComponent(name)}`, {
       params: { force },
