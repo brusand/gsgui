@@ -2301,9 +2301,12 @@ def api_delete_challenge(challenge_id):
 
 
 if __name__ == '__main__':
+    # Mode debug (débogueur Werkzeug + rechargement auto) seulement sur demande explicite
+    # (ANALYZER_DEBUG=1) : le serveur écoute sur 0.0.0.0, le débogueur ne doit pas être exposé
+    app.debug = os.environ.get('ANALYZER_DEBUG') == '1'
     # Démarrer le scheduler uniquement dans le process principal (pas le reloader werkzeug)
     if not app.debug or os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
         scheduler.start()
     print("🌐 Démarrage du serveur web GuruShots Analyzer")
     print("📊 Interface web disponible sur: http://localhost:5001")
-    app.run(debug=True, host='0.0.0.0', port=5001)
+    app.run(debug=app.debug, host='0.0.0.0', port=5001)

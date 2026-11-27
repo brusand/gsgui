@@ -1018,13 +1018,32 @@
             }
         }
     </style>
+    <script>
+        // Allers-retours GSGUI ↔ Web Analyzer : onglets nommés réutilisés, URL suivant l'hôte courant
+        window.name = 'gsgui_analyzer';
+        const GSGUI_URL = `${window.location.protocol}//${window.location.hostname}:3000/`;
+        function backToGsgui(e) {
+            e.preventDefault();
+            let w = window.open('', 'gsgui_main');
+            if (!w) { window.open(GSGUI_URL, 'gsgui_main'); return false; }
+            try {
+                if (w.location.href === 'about:blank') w.location.href = GSGUI_URL;
+            } catch (err) { /* onglet GSGUI déjà ouvert : ne pas le recharger */ }
+            w.focus();
+            return false;
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const a = document.getElementById('back-to-gsgui');
+            if (a) a.href = GSGUI_URL;
+        });
+    </script>
 </head>
 <body>
     <div class="container">
         <!-- Header -->
         <div class="header">
             <div style="position: absolute; top: 20px; right: 30px;">
-                <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer"
+                <a id="back-to-gsgui" href="/" target="gsgui_main" onclick="return backToGsgui(event)"
                    style="background: white; color: #ff6b6b; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: transform 0.2s;"
                    onmouseover="this.style.transform='scale(1.05)'"
                    onmouseout="this.style.transform='scale(1)'">

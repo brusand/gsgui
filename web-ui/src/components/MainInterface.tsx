@@ -17,6 +17,24 @@ interface MainInterfaceProps {
   onDisconnect: () => void;
 }
 
+// Allers-retours GSGUI ↔ Web Analyzer : chaque appli a un onglet nommé, réutilisé au lieu
+// d'en ouvrir un nouveau ; l'URL suit l'hôte courant (localhost, IP du réseau ou nom ddns)
+const GSGUI_WINDOW = 'gsgui_main';
+const ANALYZER_WINDOW = 'gsgui_analyzer';
+const ANALYZER_URL = () => `${window.location.protocol}//${window.location.hostname}:5001/`;
+
+const openOrFocus = (url: string, name: string) => {
+  const w = window.open('', name);
+  if (!w) { window.open(url, name); return; }   // popup bloqué : ouverture classique
+  try {
+    // Onglet tout juste créé (vide) → charger l'URL ; onglet existant d'une autre origine → exception
+    if (w.location.href === 'about:blank') w.location.href = url;
+  } catch {
+    // onglet déjà ouvert sur l'autre appli : on ne le recharge pas
+  }
+  w.focus();
+};
+
 const MainInterface: React.FC<MainInterfaceProps> = ({
   profileName,
   onDisconnect
@@ -602,6 +620,9 @@ const MainInterface: React.FC<MainInterfaceProps> = ({
     loadDebugLogsStatus();
   }, []);
 
+  // Nommer cet onglet pour que le Web Analyzer puisse y revenir sans en ouvrir un autre
+  useEffect(() => { window.name = GSGUI_WINDOW; }, []);
+
   // Charger le statut de l'auto-refresh au démarrage
   useEffect(() => {
     const loadAutoRefreshStatus = async () => {
@@ -637,9 +658,9 @@ const MainInterface: React.FC<MainInterfaceProps> = ({
               🚪 Déconnexion
             </button>
             <a
-              href="http://localhost:5001"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={ANALYZER_URL()}
+              target={ANALYZER_WINDOW}
+              onClick={(e) => { e.preventDefault(); openOrFocus(ANALYZER_URL(), ANALYZER_WINDOW); }}
               className="btn btn-analyzer"
               style={{
                 marginLeft: '10px',
