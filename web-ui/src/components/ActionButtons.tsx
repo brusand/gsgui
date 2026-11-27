@@ -13,6 +13,7 @@ interface ActionButtonsProps {
   onFill: (voteCount: number) => void;
   onTurbo: () => void;
   onApplyStrategy: (strategy: string) => void;
+  onOpenStrategyPlus: () => void;
   onShowActiveStrategies: () => void;
   onEditStrategies: () => void;
   onSelectAll: () => void;
@@ -21,8 +22,10 @@ interface ActionButtonsProps {
   onShowStrategies: () => void;
   onDeepPurge: () => void;
   onToggleAutoRefresh: () => void;
+  onToggleDebugLogs: () => void;
   autoRefreshEnabled: boolean;
   autoRefreshInterval: number;
+  debugLogsEnabled: boolean;
 }
 
 const ActionButtons: React.FC<ActionButtonsProps> = ({
@@ -34,6 +37,7 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
   onFill,
   onTurbo,
   onApplyStrategy,
+  onOpenStrategyPlus,
   onShowActiveStrategies,
   onEditStrategies,
   onSelectAll,
@@ -42,12 +46,28 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
   onShowStrategies,
   onDeepPurge,
   onToggleAutoRefresh,
+  onToggleDebugLogs,
   autoRefreshEnabled,
-  autoRefreshInterval
+  autoRefreshInterval,
+  debugLogsEnabled
 }) => {
   const [showVoteDialog, setShowVoteDialog] = useState<boolean>(false);
+  const [showStrategyDialog, setShowStrategyDialog] = useState<boolean>(false);
+
+  // Stratégie : gestion historique (choix d'une stratégie de strategies.ini)
   const handleStrategyClick = () => {
-    onApplyStrategy('__open_editor__');
+    if (selectedCount > 0) {
+      setShowStrategyDialog(true);
+    }
+  };
+
+  const handleStrategyConfirm = (strategy: string) => {
+    setShowStrategyDialog(false);
+    onApplyStrategy(strategy);
+  };
+
+  const handleStrategyCancel = () => {
+    setShowStrategyDialog(false);
   };
 
   const handleFillClick = (e?: React.MouseEvent) => {
@@ -133,16 +153,27 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
           {selectedCount > 0 && ` (${selectedCount})`}
         </button>
 
-        {/* Bouton Stratégie */}
+        {/* Bouton Stratégie (gestion historique) */}
         <button
           onClick={handleStrategyClick}
+          disabled={selectedCount === 0 || isLoading}
+          className="btn btn-info"
+          title={`Sélectionner et appliquer une stratégie sur ${selectedCount} challenge(s)`}
+        >
+          📅 Stratégie
+          {selectedCount > 0 && ` (${selectedCount})`}
+        </button>
+
+        {/* Bouton Stratégie+ (nouvel éditeur visuel) */}
+        <button
+          onClick={onOpenStrategyPlus}
           disabled={isLoading}
           className="btn btn-info"
           title={selectedCount > 0
-            ? `Appliquer une stratégie sur ${selectedCount} challenge(s) sélectionné(s)`
-            : 'Appliquer une stratégie one-shot (saisie d\'URL)'}
+            ? `Créer / éditer une stratégie sur ${selectedCount} challenge(s) sélectionné(s)`
+            : 'Créer / éditer une stratégie one-shot (saisie d\'URL)'}
         >
-          📅 Stratégie
+          ✨ Stratégie+
           {selectedCount > 0 && ` (${selectedCount})`}
         </button>
 
@@ -186,6 +217,17 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
           📋 Logs
         </button>
 
+        {/* Bouton Debug Logs */}
+        <button
+          onClick={onToggleDebugLogs}
+          disabled={isLoading}
+          className={`btn ${debugLogsEnabled ? 'btn-warning' : 'btn-secondary'}`}
+          title={debugLogsEnabled ? 'Désactiver les logs backend (votes/turbos)' : 'Activer les logs backend (votes/turbos)'}
+          style={{ opacity: debugLogsEnabled ? 1 : 0.6 }}
+        >
+          {debugLogsEnabled ? '🔔 Debug ON' : '🔕 Debug OFF'}
+        </button>
+
         {/* Bouton Purge Profonde */}
         <button
           onClick={onDeepPurge}
@@ -220,6 +262,15 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
         selectedCount={selectedCount}
         onConfirm={handleVoteConfirm}
         onCancel={handleVoteCancel}
+      />
+
+      {/* Dialog de sélection de stratégie (gestion historique) */}
+      <StrategySelectionDialog
+        isOpen={showStrategyDialog}
+        strategies={strategies}
+        selectedCount={selectedCount}
+        onConfirm={handleStrategyConfirm}
+        onCancel={handleStrategyCancel}
       />
 
     </div>

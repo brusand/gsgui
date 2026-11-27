@@ -227,6 +227,17 @@ class GSGUIApiClient {
     return response.data;
   }
 
+  // Debug logs toggle
+  async getDebugLogsStatus(): Promise<{ enabled: boolean; level: string }> {
+    const response = await this.api.get('/debug/logs/status');
+    return response.data;
+  }
+
+  async toggleDebugLogs(): Promise<{ enabled: boolean; message: string }> {
+    const response = await this.api.post('/debug/logs/toggle');
+    return response.data;
+  }
+
   // Health check
   async healthCheck(): Promise<boolean> {
     try {

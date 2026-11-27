@@ -594,6 +594,29 @@ class ExtendedStrategyExecutor:
             if execution_id in self.active_executions:
                 del self.active_executions[execution_id]
     
+    def _has_pending_revote_job(self, challenge_id: str, profile_id: str) -> bool:
+        """True si un job revote est encore programmé pour ce challenge/profil."""
+        try:
+            from app.services.strategy_scheduler import strategy_scheduler
+            prefix = f"{profile_id}_extended_revote_{challenge_id}_"
+            return any(job.id.startswith(prefix) for job in strategy_scheduler.scheduler.get_jobs())
+        except Exception:
+            return False
+
+    def _has_other_pending_jobs(self, challenge_id: str, profile_id: str) -> bool:
+        """True s'il reste des actions programmées (hors revote) pour ce challenge/profil."""
+        try:
+            from app.services.strategy_scheduler import strategy_scheduler
+            revote_prefix = f"{profile_id}_extended_revote_{challenge_id}_"
+            for job in strategy_scheduler.scheduler.get_jobs():
+                if (job.id.startswith(f"{profile_id}_") and f"_{challenge_id}_" in job.id
+                        and not job.id.startswith(revote_prefix)
+                        and '_cleanup_' not in job.id):
+                    return True
+            return False
+        except Exception:
+            return True  # dans le doute, ne pas nettoyer
+
     async def _cleanup_completed_strategy(self, challenge_id: str, profile_id: str):
         """Nettoie une stratégie terminée de gsgui.ini"""
         try:
@@ -622,7 +645,12 @@ class ExtendedStrategyExecutor:
                         for action in ctx.get('actions', [])
                     )
                     break
-            
+
+            # Un revote qui se re-programme (job APScheduler en attente) garde la stratégie active,
+            # même quand il n'y a pas de contexte d'exécution (stratégie 100 % immédiate, ex. Stratégie+)
+            if not is_auto_recurring and self._has_pending_revote_job(challenge_id, profile_id):
+                is_auto_recurring = True
+
             success = True
             if not is_auto_recurring:
                 # Supprimer la stratégie du fichier gsgui.ini (sauf si auto-récurrente)
@@ -630,7 +658,7 @@ class ExtendedStrategyExecutor:
             
             if success:
                 if is_auto_recurring:
-                    cleanup_message = f"🔄 Stratégie récurrente {strategy_name} continuée pour challenge {challenge_id}"
+                    cleanup_message = f"🔄 Stratégie récurrente continuée pour challenge {challenge_id}"
                 else:
                     cleanup_message = f"🧹 Stratégie extended terminée et nettoyée pour challenge {challenge_id}"
                 logger.info(cleanup_message)
@@ -1184,6 +1212,10 @@ class ExtendedStrategyExecutor:
                 result = await self._execute_revote_action(api_client, int(challenge_id), challenge_url, params, profile_id)
                 if result.get('completed', False):
                     await self._cleanup_revote_strategy(str(challenge_id), profile_id)
+                    # Revote terminé : si plus rien d'autre n'est programmé, la stratégie est finie
+                    # → on la retire de gsgui.ini (le nom disparaît alors de la colonne Stratégie)
+                    if not self._has_other_pending_jobs(str(challenge_id), profile_id):
+                        await self._cleanup_completed_strategy(str(challenge_id), profile_id)
             else:
                 logger.error(f"Unknown action type: {action_type}")
                 return {'success': False, 'error': f'Unknown action type: {action_type}'}

@@ -502,7 +502,7 @@ def save_challenge_strategy(challenge_id: str, strategy_name: str, scheduled_at:
             if 'players' not in config:
                 config['players'] = {}
             if profile_id not in config['players']:
-                config['players'][profile_id] = {}
+                raise ValueError(f"Profil '{profile_id}' non trouvé dans gsgui.ini — ne pas créer un profil vide")
             if 'scheduled_strategies' not in config['players'][profile_id]:
                 config['players'][profile_id]['scheduled_strategies'] = {}
             
@@ -546,7 +546,7 @@ def save_strategy_with_actions(challenge_id: str, strategy_name: str, actions: l
             if 'players' not in config:
                 config['players'] = {}
             if profile_id not in config['players']:
-                config['players'][profile_id] = {}
+                raise ValueError(f"Profil '{profile_id}' non trouvé dans gsgui.ini — ne pas créer un profil vide")
             if 'scheduled_strategies' not in config['players'][profile_id]:
                 config['players'][profile_id]['scheduled_strategies'] = {}
             
@@ -3351,7 +3351,9 @@ async def cleanup_expired_strategies_for_profile(profile_id: str):
                         future_jobs = []
                         if strategy_scheduler:
                             for job in strategy_scheduler.get_jobs():
-                                if job.id.startswith(f'{profile_id}_{challenge_id}_'):
+                                # Format réel: {profile_id}_extended_{strategy_name}_{challenge_id}_...
+                                if (job.id.startswith(f'{profile_id}_') and
+                                        f'_{challenge_id}_' in job.id):
                                     future_jobs.append(job)
                         
                         if future_jobs:
@@ -3391,6 +3393,25 @@ async def cleanup_expired_strategies_global():
     except Exception as e:
         print(f"❌ Erreur cleanup global: {e}")
         return 0
+
+@app.get("/api/v1/debug/logs/status")
+async def get_debug_logs_status():
+    """Retourne l'état actuel du logging de l'exécuteur de stratégies"""
+    lg = logging.getLogger("app.services.extended_strategy_executor")
+    enabled = lg.level == logging.INFO
+    return {"enabled": enabled, "level": logging.getLevelName(lg.level)}
+
+@app.post("/api/v1/debug/logs/toggle")
+async def toggle_debug_logs():
+    """Active ou désactive les logs de l'exécuteur de stratégies (votes/turbos) sans redémarrage"""
+    lg = logging.getLogger("app.services.extended_strategy_executor")
+    if lg.level == logging.INFO:
+        lg.setLevel(logging.CRITICAL)
+        return {"enabled": False, "message": "Logs désactivés"}
+    else:
+        lg.setLevel(logging.INFO)
+        lg.propagate = True
+        return {"enabled": True, "message": "Logs activés"}
 
 @app.get("/api/v1/debug/scheduler-status")
 async def get_scheduler_status():
@@ -3501,41 +3522,32 @@ async def startup_event():
         logger.warning("⚠️ Strategies will be stored but not automatically executed")
 
 if __name__ == "__main__":
-    # Configuration du logging avant démarrage
     import logging.handlers
-    
-    # Setup logging rotatif
-    log_dir = "../logs"
+    from app.utils.paths import LOGS_DIR
+
+    log_dir = str(LOGS_DIR)
     os.makedirs(log_dir, exist_ok=True)
-    
-    # Configuration du logger racine
-    root_logger = logging.getLogger()
-    root_logger.setLevel(logging.INFO)
-    
-    # Supprimer les handlers existants
-    for handler in root_logger.handlers[:]:
-        root_logger.removeHandler(handler)
-    
-    # Handler rotatif pour backend.log
+
     backend_handler = logging.handlers.RotatingFileHandler(
         filename=os.path.join(log_dir, "backend.log"),
-        maxBytes=10 * 1024 * 1024,  # 10 MB
+        maxBytes=10 * 1024 * 1024,
         backupCount=5,
         encoding='utf-8'
     )
     backend_handler.setFormatter(logging.Formatter(
-        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+        '%(asctime)s [%(name)s] %(levelname)s - %(message)s'
     ))
-    
-    # Handler console
-    console_handler = logging.StreamHandler()
-    console_handler.setFormatter(logging.Formatter(
-        '%(asctime)s - %(levelname)s - %(message)s'
-    ))
-    
-    # Ajouter les handlers
+
+    # Root logger silencieux
+    root_logger = logging.getLogger()
+    root_logger.setLevel(logging.CRITICAL)
+    for handler in root_logger.handlers[:]:
+        root_logger.removeHandler(handler)
     root_logger.addHandler(backend_handler)
-    root_logger.addHandler(console_handler)
-    
-    logger.info("🚀 Démarrage du backend GSGUI avec vrais challenges...")
-    uvicorn.run(app, host="127.0.0.1", port=8001, log_level="info")
+
+    # Logs uniquement pour l'exécuteur de stratégies (votes/turbos), activables via le bouton Debug
+    lg = logging.getLogger("app.services.extended_strategy_executor")
+    lg.setLevel(logging.INFO)
+    lg.propagate = True
+
+    uvicorn.run(app, host="127.0.0.1", port=8001, log_level="critical")
