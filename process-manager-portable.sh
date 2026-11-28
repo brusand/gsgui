@@ -369,9 +369,9 @@ start_webanalyzer() {
     local full_cmd
     if [[ -n "$VENV_PATH" ]]; then
         log_info "Utilisation de l'environnement virtuel: $VENV_PATH"
-        full_cmd="source '$VENV_PATH' && $WEBANALYZER_CMD"
+        full_cmd="source '$VENV_PATH' && export ANALYZER_BASE_PATH='/analyzer' && $WEBANALYZER_CMD"
     else
-        full_cmd="$WEBANALYZER_CMD"
+        full_cmd="export ANALYZER_BASE_PATH='/analyzer' && $WEBANALYZER_CMD"
     fi
 
     # Démarrer en arrière-plan avec redirection des logs

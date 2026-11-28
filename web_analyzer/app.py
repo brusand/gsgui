@@ -4,7 +4,7 @@ GURUSHOTS WEB ANALYZER
 Application web pour l'analyse interactive des stratégies GuruShots
 """
 
-from flask import Flask, render_template, jsonify, request, send_file
+from flask import Flask, render_template, jsonify, request, send_file, make_response
 import sqlite3
 import os
 import json
@@ -1301,7 +1301,15 @@ scheduler = MonitoringScheduler()
 @app.route('/')
 def index():
     """Page d'accueil"""
-    return render_template('index.html')
+    # Détecter si on est servi via un reverse proxy avec préfixe
+    # En regardant X-Forwarded-Prefix ou en utilisant une variable d'environnement
+    base_path = os.environ.get('ANALYZER_BASE_PATH', '')
+    response = make_response(render_template('index.html', base_path=base_path))
+    # Désactiver le cache pour forcer le rechargement du nouveau JavaScript
+    response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
 
 @app.route('/api/challenges')
 def api_challenges():

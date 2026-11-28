@@ -1270,6 +1270,9 @@
     </div>
 
     <script>
+        // Configuration du base path pour les appels API
+        const API_BASE_PATH = '{{ base_path }}';
+
         class GuruShotsAnalyzer {
             constructor() {
                 this.challenges = [];
@@ -1308,7 +1311,7 @@
             // ─────────────────────────────────────────
             async loadEndedChallenges() {
                 try {
-                    const resp = await fetch('/api/ended-challenges');
+                    const resp = await fetch(`${API_BASE_PATH}/api/ended-challenges`);
                     const data = await resp.json();
                     if (!data.success) return;
 
@@ -1353,7 +1356,7 @@
 
             async _loadEndedMiniChart(id) {
                 try {
-                    const resp = await fetch(`/api/monitoring/history/${id}`);
+                    const resp = await fetch(`${API_BASE_PATH}/api/monitoring/history/${id}`);
                     const data = await resp.json();
                     if (!data.success || data.snapshots.length < 2) return;
                     const el = document.getElementById(`ended-chart-${id}`);
@@ -1414,7 +1417,7 @@
                 errEl.style.display = 'none';
 
                 try {
-                    const resp = await fetch('/api/add-challenge', {
+                    const resp = await fetch(`${API_BASE_PATH}/api/add-challenge`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ challenge_url: url })
@@ -1446,7 +1449,7 @@
             // ─────────────────────────────────────────
             async refreshChallenge(challengeId) {
                 try {
-                    const resp = await fetch(`/api/refresh-challenge/${challengeId}`, { method: 'POST' });
+                    const resp = await fetch(`${API_BASE_PATH}/api/refresh-challenge/${challengeId}`, { method: 'POST' });
                     const data = await resp.json();
                     if (data.success) {
                         this._monitoringLoaded = false;
@@ -1462,7 +1465,7 @@
             // ─────────────────────────────────────────
             async _updateSchedulerStatus() {
                 try {
-                    const resp = await fetch('/api/scheduler/status');
+                    const resp = await fetch(`${API_BASE_PATH}/api/scheduler/status`);
                     const data = await resp.json();
                     const el = document.getElementById('schedulerStatus');
                     if (!el) return;
@@ -1479,7 +1482,7 @@
             async deleteChallenge(challengeId, title) {
                 if (!confirm(`Supprimer toutes les données de "${title}" ?\n\nCela supprime snapshots, followings, photos. Irréversible.`)) return;
                 try {
-                    const resp = await fetch(`/api/delete-challenge/${challengeId}`, { method: 'POST' });
+                    const resp = await fetch(`${API_BASE_PATH}/api/delete-challenge/${challengeId}`, { method: 'POST' });
                     const data = await resp.json();
                     if (data.success) {
                         await this.loadMonitoring();
@@ -1492,7 +1495,7 @@
             async purgeTables() {
                 if (!confirm('Purger toutes les tables (challenges, snapshots, followings) ? Cette action est irréversible.')) return;
                 try {
-                    const resp = await fetch('/api/purge-tables', { method: 'POST' });
+                    const resp = await fetch(`${API_BASE_PATH}/api/purge-tables`, { method: 'POST' });
                     const data = await resp.json();
                     if (data.success) {
                         alert('Tables purgées et recréées.');
@@ -1505,28 +1508,28 @@
 
             async schedulerStartAll() {
                 try {
-                    await fetch('/api/scheduler/start-all', { method: 'POST' });
+                    await fetch(`${API_BASE_PATH}/api/scheduler/start-all`, { method: 'POST' });
                     await this.loadMonitoring();
                 } catch(e) { console.error(e); }
             }
 
             async schedulerStopAll() {
                 try {
-                    await fetch('/api/scheduler/stop-all', { method: 'POST' });
+                    await fetch(`${API_BASE_PATH}/api/scheduler/stop-all`, { method: 'POST' });
                     await this.loadMonitoring();
                 } catch(e) { console.error(e); }
             }
 
             async schedulerStart(challengeId) {
                 try {
-                    await fetch(`/api/scheduler/start/${challengeId}`, { method: 'POST' });
+                    await fetch(`${API_BASE_PATH}/api/scheduler/start/${challengeId}`, { method: 'POST' });
                     await this.loadMonitoring();
                 } catch(e) { console.error(e); }
             }
 
             async schedulerStop(challengeId) {
                 try {
-                    await fetch(`/api/scheduler/stop/${challengeId}`, { method: 'POST' });
+                    await fetch(`${API_BASE_PATH}/api/scheduler/stop/${challengeId}`, { method: 'POST' });
                     await this.loadMonitoring();
                 } catch(e) { console.error(e); }
             }
@@ -1555,7 +1558,7 @@
                 btn.disabled = true;
 
                 try {
-                    const resp = await fetch('/api/monitoring');
+                    const resp = await fetch(`${API_BASE_PATH}/api/monitoring`);
                     const data = await resp.json();
 
                     if (!data.success) {
@@ -1811,7 +1814,7 @@
                 this._chartData = this._chartData || {};
                 for (const id of challengeIds) {
                     try {
-                        const resp = await fetch(`/api/monitoring/history/${id}`);
+                        const resp = await fetch(`${API_BASE_PATH}/api/monitoring/history/${id}`);
                         const data = await resp.json();
                         if (!data.success || data.snapshots.length < 2) continue;
                         this._chartData[id] = data.snapshots;
@@ -1842,7 +1845,7 @@
                     // Charger les données si pas encore en cache
                     if (!this._chartData[id]) {
                         try {
-                            const resp = await fetch(`/api/monitoring/history/${id}`);
+                            const resp = await fetch(`${API_BASE_PATH}/api/monitoring/history/${id}`);
                             const data = await resp.json();
                             if (data.success && data.snapshots.length >= 2) {
                                 this._chartData[id] = data.snapshots;
@@ -1967,7 +1970,7 @@
 
             async loadChallenges() {
                 try {
-                    const response = await fetch('/api/challenges');
+                    const response = await fetch(`${API_BASE_PATH}/api/challenges`);
                     const data = await response.json();
 
                     if (data.success) {
@@ -1988,7 +1991,7 @@
                 const currentChallengeId = this._getSelectedChallengeId();
 
                 try {
-                    const response = await fetch('/api/challenges');
+                    const response = await fetch(`${API_BASE_PATH}/api/challenges`);
                     const data = await response.json();
 
                     if (data.success) {
@@ -2065,7 +2068,7 @@
                 this.deleteChallengeBtn.style.display = 'block';
 
                 try {
-                    const response = await fetch(`/api/members/${challengeId}`);
+                    const response = await fetch(`${API_BASE_PATH}/api/members/${challengeId}`);
                     const data = await response.json();
 
                     if (data.success) {
@@ -2156,7 +2159,7 @@
                 try {
                     const visibleEntries = this.getVisibleEntries();
 
-                    const response = await fetch('/api/analyze', {
+                    const response = await fetch(`${API_BASE_PATH}/api/analyze`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
@@ -2208,7 +2211,7 @@
                 this.deleteChallengeBtn.disabled = true;
 
                 try {
-                    const response = await fetch(`/api/delete-challenge/${this.currentChallenge}`, {
+                    const response = await fetch(`${API_BASE_PATH}/api/delete-challenge/${this.currentChallenge}`, {
                         method: 'DELETE'
                     });
 
@@ -2296,7 +2299,7 @@
                 if (!this.currentChallenge) return;
 
                 try {
-                    const response = await fetch(`/api/ultra-precision/${this.currentChallenge}`);
+                    const response = await fetch(`${API_BASE_PATH}/api/ultra-precision/${this.currentChallenge}`);
                     const data = await response.json();
 
                     if (data.success) {
@@ -2383,7 +2386,7 @@
                 if (placeholder) placeholder.style.display = 'none';
                 if (btn) btn.style.display = 'none';
                 try {
-                    const resp = await fetch(`/api/monitoring/history/${challengeId}`);
+                    const resp = await fetch(`${API_BASE_PATH}/api/monitoring/history/${challengeId}`);
                     const data = await resp.json();
                     if (!data.success || data.snapshots.length < 2) {
                         el.innerHTML = '<p style="color:#6c757d;padding:20px;">Pas encore assez de données.</p>';
@@ -2463,7 +2466,7 @@
                 if (placeholder) placeholder.style.display = 'none';
                 container.innerHTML = '<p style="color:#6c757d;">Chargement...</p>';
                 try {
-                    const resp = await fetch(`/api/followings/${challengeId}`);
+                    const resp = await fetch(`${API_BASE_PATH}/api/followings/${challengeId}`);
                     const data = await resp.json();
                     if (!data.success) { container.innerHTML = `<p style="color:#dc3545;">${data.error}</p>`; return; }
                     if (!data.members.length) { container.innerHTML = '<p style="color:#6c757d;">Aucun following collecté pour ce challenge.</p>'; return; }
@@ -2517,7 +2520,7 @@
                 el.innerHTML = '<p style="color:#6c757d;padding:20px;">Chargement...</p>';
 
                 try {
-                    const resp = await fetch(`/api/followings/${challengeId}/member/${memberId}/photos`);
+                    const resp = await fetch(`${API_BASE_PATH}/api/followings/${challengeId}/member/${memberId}/photos`);
                     const data = await resp.json();
                     if (!data.success) { el.innerHTML = `<p style="color:#dc3545;">${data.error}</p>`; return; }
                     if (!Object.keys(data.photos).length) {

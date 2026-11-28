@@ -21,7 +21,15 @@ interface MainInterfaceProps {
 // d'en ouvrir un nouveau ; l'URL suit l'hôte courant (localhost, IP du réseau ou nom ddns)
 const GSGUI_WINDOW = 'gsgui_main';
 const ANALYZER_WINDOW = 'gsgui_analyzer';
-const ANALYZER_URL = () => `${window.location.protocol}//${window.location.hostname}:5001/`;
+const ANALYZER_URL = () => {
+  const port = window.location.port;
+  // Si port non-standard (3000, 8080), utiliser :5001 direct
+  if (port && port !== '80' && port !== '443') {
+    return `${window.location.protocol}//${window.location.hostname}:5001/`;
+  }
+  // Sinon via nginx, utiliser /analyzer/
+  return `${window.location.protocol}//${window.location.host}/analyzer/`;
+};
 
 const openOrFocus = (url: string, name: string) => {
   const w = window.open('', name);
