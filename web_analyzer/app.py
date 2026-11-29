@@ -1702,12 +1702,72 @@ def save_following_snapshot(conn, c_id, now_iso, items):
     conn.commit()
 
 
+@app.route('/api/available-challenges')
+def api_available_challenges():
+    """Récupérer la liste des challenges ouverts disponibles sur GuruShots"""
+    try:
+        # Appel à l'API GuruShots pour récupérer les challenges actifs
+        try:
+            resp = http_requests.post(
+                f'{GURUSHOTS_API}/get_my_active_challenges',
+                data={},
+                timeout=10,
+                headers=GS_HEADERS
+            )
+            resp.raise_for_status()
+            api_data = resp.json()
+        except http_requests.RequestException as e:
+            return jsonify({'success': False, 'error': f'Erreur API GuruShots: {str(e)}'})
+
+        # Extraire les challenges disponibles
+        challenges = []
+
+        # Challenges actifs (ceux dans lesquels on est inscrit)
+        member_challenges = api_data.get('challenges', [])
+        for c in member_challenges:
+            challenges.append({
+                'id': int(c['id']),
+                'title': c.get('title', ''),
+                'url': c.get('url', ''),
+                'close_time': c.get('close_time', 0),
+                'type': 'active',
+                'is_member': True
+            })
+
+        # Challenges ouverts/inactifs
+        open_challenges = api_data.get('open_challenges', [])
+        for c in open_challenges:
+            # Éviter les doublons
+            if not any(ch['id'] == int(c['id']) for ch in challenges):
+                challenges.append({
+                    'id': int(c['id']),
+                    'title': c.get('title', ''),
+                    'url': c.get('url', ''),
+                    'close_time': c.get('close_time', 0),
+                    'type': 'open',
+                    'is_member': False
+                })
+
+        # Trier par date de fin (les plus proches en premier)
+        challenges.sort(key=lambda x: x['close_time'])
+
+        return jsonify({
+            'success': True,
+            'challenges': challenges,
+            'count': len(challenges)
+        })
+
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)})
+
+
 @app.route('/api/add-challenge', methods=['POST'])
 def api_add_challenge():
     """Ajouter un challenge via son URL GuruShots"""
     try:
         data = request.json or {}
         challenge_url = (data.get('challenge_url') or '').strip()
+
         if not challenge_url:
             return jsonify({'success': False, 'error': 'challenge_url requis'})
 

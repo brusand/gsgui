@@ -1083,10 +1083,33 @@
         <div class="modal-overlay" id="addChallengeModal">
             <div class="modal">
                 <h3>Ajouter un challenge</h3>
-                <p class="modal-hint">Saisissez l'URL du challenge GuruShots (ex : <em>12-hours105</em>)</p>
-                <input type="text" class="modal-input" id="challengeUrlInput"
-                       placeholder="challenge-url-slug"
-                       onkeydown="if(event.key==='Enter') app.submitAddChallenge()">
+
+                <!-- Mode sélection -->
+                <div id="challengeSelectMode">
+                    <p class="modal-hint">Sélectionnez un challenge dans la liste</p>
+                    <select class="modal-input" id="challengeSelect" style="margin-bottom: 10px;">
+                        <option value="">Chargement des challenges...</option>
+                    </select>
+                    <div style="text-align: center; margin: 10px 0;">
+                        <button class="btn-link" onclick="app.switchToManualMode()" style="font-size: 0.9em; color: #666; border: none; background: none; cursor: pointer; text-decoration: underline;">
+                            Ou saisir manuellement l'URL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mode manuel -->
+                <div id="challengeManualMode" style="display: none;">
+                    <p class="modal-hint">Saisissez l'URL du challenge GuruShots (ex : <em>12-hours105</em>)</p>
+                    <input type="text" class="modal-input" id="challengeUrlInput"
+                           placeholder="challenge-url-slug"
+                           onkeydown="if(event.key==='Enter') app.submitAddChallenge()">
+                    <div style="text-align: center; margin: 10px 0;">
+                        <button class="btn-link" onclick="app.switchToSelectMode()" style="font-size: 0.9em; color: #666; border: none; background: none; cursor: pointer; text-decoration: underline;">
+                            Retour à la sélection
+                        </button>
+                    </div>
+                </div>
+
                 <div class="modal-error" id="modalError"></div>
                 <div class="modal-actions">
                     <button class="btn-modal-cancel" onclick="app.closeAddModal()">Annuler</button>
@@ -1388,28 +1411,119 @@
             // ─────────────────────────────────────────
             //  Modal — Ajouter un challenge
             // ─────────────────────────────────────────
-            openAddModal() {
+            async openAddModal() {
+                // Réinitialiser le formulaire
                 document.getElementById('challengeUrlInput').value = '';
                 document.getElementById('modalError').style.display = 'none';
                 document.getElementById('modalSubmitBtn').disabled = false;
+
+                // Afficher le mode sélection par défaut
+                this.switchToSelectMode();
+
+                // Charger les challenges disponibles
+                await this.loadAvailableChallenges();
+
                 document.getElementById('addChallengeModal').classList.add('open');
-                setTimeout(() => document.getElementById('challengeUrlInput').focus(), 50);
             }
 
             closeAddModal() {
                 document.getElementById('addChallengeModal').classList.remove('open');
             }
 
+            switchToSelectMode() {
+                document.getElementById('challengeSelectMode').style.display = 'block';
+                document.getElementById('challengeManualMode').style.display = 'none';
+            }
+
+            switchToManualMode() {
+                document.getElementById('challengeSelectMode').style.display = 'none';
+                document.getElementById('challengeManualMode').style.display = 'block';
+                setTimeout(() => document.getElementById('challengeUrlInput').focus(), 50);
+            }
+
+            async loadAvailableChallenges() {
+                const select = document.getElementById('challengeSelect');
+                select.innerHTML = '<option value="">Chargement...</option>';
+
+                try {
+                    const resp = await fetch(`${API_BASE_PATH}/api/available-challenges`);
+                    const data = await resp.json();
+
+                    if (!data.success || !data.challenges || data.challenges.length === 0) {
+                        select.innerHTML = '<option value="">Aucun challenge disponible</option>';
+                        return;
+                    }
+
+                    // Grouper par type
+                    const activeChallenges = data.challenges.filter(c => c.is_member);
+                    const openChallenges = data.challenges.filter(c => !c.is_member);
+
+                    let html = '<option value="">-- Sélectionner un challenge --</option>';
+
+                    if (activeChallenges.length > 0) {
+                        html += '<optgroup label="Mes challenges actifs">';
+                        activeChallenges.forEach(c => {
+                            const timeLeft = c.close_time ? this._formatTimeLeft(c.close_time) : '';
+                            html += `<option value="${c.url}">${this._esc(c.title)} ${timeLeft}</option>`;
+                        });
+                        html += '</optgroup>';
+                    }
+
+                    if (openChallenges.length > 0) {
+                        html += '<optgroup label="Challenges ouverts">';
+                        openChallenges.forEach(c => {
+                            const timeLeft = c.close_time ? this._formatTimeLeft(c.close_time) : '';
+                            html += `<option value="${c.url}">${this._esc(c.title)} ${timeLeft}</option>`;
+                        });
+                        html += '</optgroup>';
+                    }
+
+                    select.innerHTML = html;
+
+                } catch (err) {
+                    select.innerHTML = '<option value="">Erreur de chargement</option>';
+                    console.error('Erreur chargement challenges:', err);
+                }
+            }
+
+            _formatTimeLeft(closeTime) {
+                const now = Math.floor(Date.now() / 1000);
+                const secondsLeft = closeTime - now;
+                if (secondsLeft <= 0) return '(terminé)';
+
+                const days = Math.floor(secondsLeft / 86400);
+                const hours = Math.floor((secondsLeft % 86400) / 3600);
+                const minutes = Math.floor((secondsLeft % 3600) / 60);
+
+                if (days > 0) return `(${days}j ${hours}h)`;
+                if (hours > 0) return `(${hours}h ${minutes}m)`;
+                return `(${minutes}m)`;
+            }
+
             async submitAddChallenge() {
-                const input = document.getElementById('challengeUrlInput');
                 const errEl = document.getElementById('modalError');
                 const btn = document.getElementById('modalSubmitBtn');
-                const url = input.value.trim();
 
-                if (!url) {
-                    errEl.textContent = 'Veuillez saisir une URL de challenge.';
-                    errEl.style.display = 'block';
-                    return;
+                // Déterminer si on est en mode sélection ou manuel
+                const selectMode = document.getElementById('challengeSelectMode').style.display !== 'none';
+                let challengeUrl = null;
+
+                if (selectMode) {
+                    const select = document.getElementById('challengeSelect');
+                    challengeUrl = select.value;
+                    if (!challengeUrl) {
+                        errEl.textContent = 'Veuillez sélectionner un challenge.';
+                        errEl.style.display = 'block';
+                        return;
+                    }
+                } else {
+                    const input = document.getElementById('challengeUrlInput');
+                    challengeUrl = input.value.trim();
+                    if (!challengeUrl) {
+                        errEl.textContent = 'Veuillez saisir une URL de challenge.';
+                        errEl.style.display = 'block';
+                        return;
+                    }
                 }
 
                 btn.disabled = true;
@@ -1420,7 +1534,7 @@
                     const resp = await fetch(`${API_BASE_PATH}/api/add-challenge`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ challenge_url: url })
+                        body: JSON.stringify({ challenge_url: challengeUrl })
                     });
                     const data = await resp.json();
 
