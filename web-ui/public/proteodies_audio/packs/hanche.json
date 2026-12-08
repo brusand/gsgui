@@ -1,0 +1,36 @@
+{
+  "id": "hanche",
+  "name": "Hanche",
+  "emoji": "🩼",
+  "mode": "isochrone_7hz",
+  "scale": "mib",
+  "freq": "7 Hz",
+  "effect": "Réduction épanchement de synovie",
+  "desc": "Pack complet Hanche : IL-1Ra Antagoniste, Annexine A1 Ac2-26, Aquaporine 1 Drainage + 1 autres",
+  "proteodies": [
+    {
+      "id": "hanche_il1ra",
+      "name": "Hanche — IL-1Ra Antagoniste",
+      "seq": "MRPSGRKSSKMQAFRIWDVNQKTFYLRNNQLVAGYLQGPNVNLEEKIDVVPIEPHALFLGIHGGKMCLSCVKSGDETRLQLEAVNITDLSENRKQDKRFAFIRSDSGPTTSFESAACPGWFLCTAMEADQPVSLTNMPDEGVMVTKFYFQEDE",
+      "desc": "Antagoniste du récepteur IL-1 (anakinra) — freine la synovite qui produit le liquide en excès"
+    },
+    {
+      "id": "hanche_anxa1",
+      "name": "Hanche — Annexine A1 Ac2-26",
+      "seq": "AMVSEFLKQAWFIENEEQEYVQTVK",
+      "desc": "Peptide Ac2-26 — limite la fuite vasculaire et l afflux de neutrophiles dans la synoviale"
+    },
+    {
+      "id": "hanche_aqp1",
+      "name": "Hanche — Aquaporine 1 Drainage",
+      "seq": "MASEFKKKLFWRAVVAEFLATTLFVFISIGSALGFKYPVGNNQTAVQDNVKVSLAFGLSIATLAQSVGHISGAHLNPAVTLGLLLSCQISIFRALMYIIAQCVGAIVATAILSGITSSLTGNSLGRNDLADGVNSGQGLGIEIIGTLQLVLCVLATTDRRRRDLGGSAPLAIGLSVALGHLLAIDYTGCGINPARSFGSAVITHNFSNHWIFWVGPFIGGALAVLIYDFILAPRSSDLTDRVKVWTSGQVEEYDLDADDINSRVEMKPK",
+      "desc": "Canal à eau AQP1 des synoviocytes et capillaires — réabsorption du liquide synovial"
+    },
+    {
+      "id": "hanche_amsh",
+      "name": "Hanche — α-MSH Anti-Exsudat",
+      "seq": "SYSMEHFRWGKPV",
+      "desc": "Mélanocortine — réduit inflammation articulaire et perméabilité vasculaire"
+    }
+  ]
+}

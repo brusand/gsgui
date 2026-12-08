@@ -110,7 +110,7 @@ canvas.wave{width:100%;height:40px;border-radius:6px;background:var(--bg3);margi
     <button class="lang-btn" onclick="setLang('en')">EN</button>
   </div>
 </div>
-<p class="sub" data-i18n="subtitle">La molé met l'eau ! &middot; 189 proteodies</p>
+<p class="sub" data-i18n="subtitle">La molé met l'eau ! &middot; 195 proteodies</p>
 <p class="sub" style="font-size:11px;margin-top:-14px;color:#666" data-i18n="tagline">De la molécule à la mélodie, de la séquence à la santé</p>
 
 <div class="now" id="now-box" style="display:none">
@@ -575,6 +575,10 @@ const PROTEODIES=[
   {id:'renalase_compact', name:'Rénal Compact — Rénalase Protection', seq:'MGPLRTLSLPLLLLSWAGPLSAQRTFNVDKAEKESGGDWEVIEKLFNAYGAVSWRQTRFEAMDFKFEEVDYRLRKAGEAAGRQLGEGGFWMLDKSKPSNYDLMAAIYKRWFTDHPGFVQSVDSKGKKLVWCNTHRGAKLTYYEKGLFRGVLFPDKHSKQKWKDPNVTNAEPVIILVSGGPPLRRVTVDLLKDPRVQDLTGGPFGNYLHGRWTGLLSDKEWPVWVDLPDGQSKGDAQRRLDLAAWQKLGRSLYGNIPDKDANVKDAAEKGGGGQGIRPAINVGLSANSDAIRFEDMKLNELRRRFSVDESLRPGIKQRLWDSLQGGYREAFGAFLDQEVTEKKKTSKMQAFRSLPLPTSASQNL', cat:'🫛', desc:'Enzyme rénalase — réduit stress oxydatif tubulaire, abaisse créatinine'},
   {id:'podocin_compact', name:'Rénal Compact — Podocin Filtre', seq:'MAQETWQRVGEDQKGTQMKKNLKAMNEIPVDQKKRDRKVAVILGLFCLFCFLFCSLVFRGSSKQVPLGASANATEELPSGVSMIVGRTTRNAMAGGDNQAQQRLLDELANVSEHMLREQERRLREQEVQELQNQVRELQNEAEGDLSFLPRLEELLATYKNRVKPLQKAHQAQKQGLSEKSPQKGAKQLQAELQETQKEAEKLKKQNEILQSQLSMAEEKSLQESSVTLEMDKFKEEEESLMQKQSEYLRLQHVNTSLSELEDAQKEGGDGKQTVKVLQETQEKLKDAEERLKRESELSMESQQVEEVSAQLQESQLELKAEDEDEAKGLEDLCREVGVLCDEVAALRLCCAEVGGAFRTFYEDPALQRHCVDAGYWGQANMKCCESGGLECSLGPSWCQHSDPCCARGMQTGKQYKCVQKSYVKGADYLEKDNCQKVYDSCNEGFYLNGRQICLSTKKL', cat:'🫛', desc:'Podocine — protéine podocytes, maintient filtre glomérulaire, prévient protéinurie'},
   {id:'nak_atpase_compact', name:'Rénal Compact — Na-K-ATPase Pompe', seq:'MGKGVGMDERAAARNEQVGLIIIGVAVFLGVSFFILSLILGEYSTVPTKDNLKKIMVELGNDLTKPVQKAAKDQAEGSKSLEKLFVFIIMVVMTIFLFMF', cat:'🫛', desc:'Domaine Na-K-ATPase — pompe ionique fondamentale, régule sodium/potassium'},
+  {id:'hanche_il1ra', name:'Hanche — IL-1Ra Antagoniste', seq:'MRPSGRKSSKMQAFRIWDVNQKTFYLRNNQLVAGYLQGPNVNLEEKIDVVPIEPHALFLGIHGGKMCLSCVKSGDETRLQLEAVNITDLSENRKQDKRFAFIRSDSGPTTSFESAACPGWFLCTAMEADQPVSLTNMPDEGVMVTKFYFQEDE', cat:'🩼', desc:'Antagoniste du récepteur IL-1 (anakinra) — freine la synovite qui produit le liquide en excès'},
+  {id:'hanche_anxa1', name:'Hanche — Annexine A1 Ac2-26', seq:'AMVSEFLKQAWFIENEEQEYVQTVK', cat:'🩼', desc:'Peptide Ac2-26 — limite la fuite vasculaire et l afflux de neutrophiles dans la synoviale'},
+  {id:'hanche_aqp1', name:'Hanche — Aquaporine 1 Drainage', seq:'MASEFKKKLFWRAVVAEFLATTLFVFISIGSALGFKYPVGNNQTAVQDNVKVSLAFGLSIATLAQSVGHISGAHLNPAVTLGLLLSCQISIFRALMYIIAQCVGAIVATAILSGITSSLTGNSLGRNDLADGVNSGQGLGIEIIGTLQLVLCVLATTDRRRRDLGGSAPLAIGLSVALGHLLAIDYTGCGINPARSFGSAVITHNFSNHWIFWVGPFIGGALAVLIYDFILAPRSSDLTDRVKVWTSGQVEEYDLDADDINSRVEMKPK', cat:'🩼', desc:'Canal à eau AQP1 des synoviocytes et capillaires — réabsorption du liquide synovial'},
+  {id:'hanche_amsh', name:'Hanche — α-MSH Anti-Exsudat', seq:'SYSMEHFRWGKPV', cat:'🩼', desc:'Mélanocortine — réduit inflammation articulaire et perméabilité vasculaire'},
   {id:'aqp3', name:'Peau Sèche — AQP3 Hydratation', seq:'MEKEKSEFFRRTKQFLTLVLVLAVIGSTGIIN', cat:'💦', desc:'Aquaporine-3 — canal à eau + glycérol épidermique'},
   {id:'filaggrin', name:'Peau Sèche — Filaggrine NMF', seq:'SHQSQVQGSRRHSDRGRSRGRSGRSGSRHSVRGS', cat:'💦', desc:'Protéine NMF — retient eau dans cornéocytes'},
   {id:'loricrin', name:'Peau Sèche — Loricrine Barrière', seq:'SQHSVQGQGQSHSQSQGQSQQQGQGQSQSQSQGQSQGQSQGQSQSQGQSHSSQGQSQGQ', cat:'💦', desc:'Protéine majeure barrière cornée — imperméabilisation'},
@@ -764,28 +768,28 @@ const CAT_COLORS={
   '😴':'#185FA5','🍴':'#D85A30','❤️':'#993556',
   '💧':'#0F6E56','🏔️':'#639922','🌵':'#3B6D11',
   '🌿':'#639922','🥒':'#3B8A2A','🍅':'#D85A30','😊':'#993556',
-  '👁️':'#3B9FBF','🌌':'#8B5CF6','🫃':'#2A9D8F','💚':'#10B981','🔥':'#F97316','🫒':'#84CC16','🍇':'#8B5A99','⚡':'#DC2626','🦿':'#7C3AED','🦻':'#0EA5E9','👂':'#06B6D4','💪':'#EC4899','🩹':'#10B981','🦟':'#E07B39','🩸':'#DC143C','🧪':'#8B5CF6','🌸':'#DA70D6','💉':'#E91E63','🌺':'#FF6B9D','💦':'#00CED1','🦴':'#CD853F','🫛':'#4A7C3C'
+  '👁️':'#3B9FBF','🌌':'#8B5CF6','🫃':'#2A9D8F','💚':'#10B981','🔥':'#F97316','🫒':'#84CC16','🍇':'#8B5A99','⚡':'#DC2626','🦿':'#7C3AED','🦻':'#0EA5E9','👂':'#06B6D4','💪':'#EC4899','🩹':'#10B981','🦟':'#E07B39','🩸':'#DC143C','🧪':'#8B5CF6','🌸':'#DA70D6','💉':'#E91E63','🌺':'#FF6B9D','💦':'#00CED1','🦴':'#CD853F','🫛':'#4A7C3C','🩼':'#3A86C8'
 };
 const CAT_NAMES_FR={
   '🧬':'PIEZO1','🧠':'Neuro','🦵':'Genou',
   '😴':'Sommeil','🍴':'Boulimie','❤️':'Tension',
   '💧':'Eau','🏔️':'Altitude','🌵':'Cactus',
   '🌿':'Plantes','🥒':'Concombre','🍅':'Tomate','😊':'Humeur',
-  '👁️':'Yeux','🌌':'Conscience','🫃':'Intestin','💚':'Mianne','🔥':'Métabolisme','🫒':'Foie','🍇':'Vigne','⚡':'Neuro-Douleur','🦿':'Jambes Sans Repos','🦻':'Ménière','👂':'Rééducation Auditive','💪':'Fibromyalgie','🩹':'Anti-Inflammatoire','🦟':'Anti-Démangeaisons','🩸':'Sang','🧪':'Protocol H','🌸':'Orchidées','💉':'Diabète','🌺':'Hibiscus Canicule','💦':'Peau Sèche','🦴':'Arthrose','🫛':'Rénal Compact'
+  '👁️':'Yeux','🌌':'Conscience','🫃':'Intestin','💚':'Mianne','🔥':'Métabolisme','🫒':'Foie','🍇':'Vigne','⚡':'Neuro-Douleur','🦿':'Jambes Sans Repos','🦻':'Ménière','👂':'Rééducation Auditive','💪':'Fibromyalgie','🩹':'Anti-Inflammatoire','🦟':'Anti-Démangeaisons','🩸':'Sang','🧪':'Protocol H','🌸':'Orchidées','💉':'Diabète','🌺':'Hibiscus Canicule','💦':'Peau Sèche','🦴':'Arthrose','🫛':'Rénal Compact','🩼':'Hanche'
 };
 const CAT_NAMES_EN={
   '🧬':'PIEZO1','🧠':'Neuro','🦵':'Knee',
   '😴':'Sleep','🍴':'Binge Eating','❤️':'Blood Pressure',
   '💧':'Water','🏔️':'Altitude','🌵':'Cactus',
   '🌿':'Plants','🥒':'Cucumber','🍅':'Tomato','😊':'Mood',
-  '👁️':'Eyes','🌌':'Consciousness','🫃':'Gut','💚':'Mianne','🔥':'Metabolism','🫒':'Liver','🍇':'Vine','⚡':'Neuro-Pain','🦿':'Restless Legs','🦻':'Ménière','👂':'Auditory Rehabilitation','💪':'Fibromyalgia','🩹':'Anti-Inflammatory','🦟':'Anti-Itch','🩸':'Blood','🧪':'Protocol H','🌸':'Orchids','💉':'Diabetes','🌺':'Hibiscus Heat Wave','💦':'Dry Skin','🦴':'Arthritis','🫛':'Renal Compact'
+  '👁️':'Eyes','🌌':'Consciousness','🫃':'Gut','💚':'Mianne','🔥':'Metabolism','🫒':'Liver','🍇':'Vine','⚡':'Neuro-Pain','🦿':'Restless Legs','🦻':'Ménière','👂':'Auditory Rehabilitation','💪':'Fibromyalgia','🩹':'Anti-Inflammatory','🦟':'Anti-Itch','🩸':'Blood','🧪':'Protocol H','🌸':'Orchids','💉':'Diabetes','🌺':'Hibiscus Heat Wave','💦':'Dry Skin','🦴':'Arthritis','🫛':'Renal Compact','🩼':'Hip'
 };
 let CAT_NAMES=CAT_NAMES_FR;
 
 const I18N={
   fr:{
     title:'Proteodies Player',
-    subtitle:'La molé met l\'eau ! · 191 proteodies',
+    subtitle:'La molé met l\'eau ! · 195 proteodies',
     tagline:'De la molécule à la mélodie, de la séquence à la santé',
     tempo:'Tempo',
     duration:'Duree',
@@ -828,7 +832,7 @@ const I18N={
   },
   en:{
     title:'Proteodies Player',
-    subtitle:'From molecule to melody! · 167 proteodies',
+    subtitle:'From molecule to melody! · 195 proteodies',
     tagline:'From molecule to melody, from sequence to health',
     tempo:'Tempo',
     duration:'Duration',
@@ -880,16 +884,16 @@ let audioMode='stereo';
 let audioModeManuallyChanged=false;
 let scaleManuallyChanged=false;
 let diapasonOsc=null,diapasonGain=null;
-const BEAT_FREQS={'🧬':10,'🧠':14,'🦵':10,'😴':4,'🍴':10,'❤️':8,'💧':10,'🏔️':12,'🌵':10,'🌿':10,'🥒':10,'🍅':10,'😊':8,'👁️':10,'🌌':6,'🫃':6,'💚':6,'🔥':12,'🫒':7,'🍇':10,'⚡':6,'🦿':8,'🦻':10,'👂':8,'💪':7,'🩹':10,'🦟':10,'🩸':8,'🧪':10,'🌸':10,'💉':8,'🌺':12,'💦':8,'🦴':7,'🫛':6};
+const BEAT_FREQS={'🧬':10,'🧠':14,'🦵':10,'😴':4,'🍴':10,'❤️':8,'💧':10,'🏔️':12,'🌵':10,'🌿':10,'🥒':10,'🍅':10,'😊':8,'👁️':10,'🌌':6,'🫃':6,'💚':6,'🔥':12,'🫒':7,'🍇':10,'⚡':6,'🦿':8,'🦻':10,'👂':8,'💪':7,'🩹':10,'🦟':10,'🩸':8,'🧪':10,'🌸':10,'💉':8,'🌺':12,'💦':8,'🦴':7,'🫛':6,'🩼':7};
 const CAT_AUDIO_MODE={
   '🌿':'stereo','🥒':'stereo','🍅':'stereo','🍇':'stereo','🌵':'stereo','🦟':'stereo',
   '🧬':'isochronic','🧠':'isochronic','🦵':'isochronic','😴':'isochronic','🍴':'isochronic',
   '❤️':'isochronic','🏔️':'isochronic','😊':'isochronic','👁️':'isochronic','🌌':'isochronic',
-  '🫃':'isochronic','💚':'isochronic','🔥':'isochronic','🫒':'isochronic','⚡':'isochronic','🦿':'isochronic','🦻':'isochronic','👂':'binaural_therapeutic','💪':'isochronic','🩹':'isochronic','🩸':'isochronic','🧪':'isochronic','🌸':'isochronic','💉':'isochronic','🌺':'isochronic','💦':'isochronic','🦴':'isochronic','🫛':'isochronic'
+  '🫃':'isochronic','💚':'isochronic','🔥':'isochronic','🫒':'isochronic','⚡':'isochronic','🦿':'isochronic','🦻':'isochronic','👂':'binaural_therapeutic','💪':'isochronic','🩹':'isochronic','🩸':'isochronic','🧪':'isochronic','🌸':'isochronic','💉':'isochronic','🌺':'isochronic','💦':'isochronic','🦴':'isochronic','🫛':'isochronic','🩼':'isochronic'
 };
 const CAT_DEFAULT_SCALE={
   // Mib Lydien (effet INHIBANT/CALMANT) - calmer, apaiser, relaxer
-  '😴':'mib','❤️':'mib','🦿':'mib','💪':'mib','🩹':'mib','🦟':'mib','🩸':'mib','🦻':'mib','👂':'mib','🦴':'mib','🫛':'mib',
+  '😴':'mib','❤️':'mib','🦿':'mib','💪':'mib','🩹':'mib','🦟':'mib','🩸':'mib','🦻':'mib','👂':'mib','🦴':'mib','🫛':'mib','🩼':'mib',
   // Sib Lydien (effet ÉQUILIBRANT) - équilibre, harmonise
   '💉':'sib',
   // Fa Lydien (effet STIMULANT/ÉNERGISANT) - activer, stimuler, régénérer
