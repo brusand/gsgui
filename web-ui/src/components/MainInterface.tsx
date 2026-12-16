@@ -117,21 +117,16 @@ const MainInterface: React.FC<MainInterfaceProps> = ({
     };
 
     const handleChallengesRefreshed = (data: any) => {
-      // Auto-refresh depuis le scheduler - mettre à jour directement les challenges
       // Ignorer les rafraîchissements d'un autre profil
       if (data.profile_id && profileName && data.profile_id.toLowerCase() !== profileName.toLowerCase()) {
         return;
       }
-      if (data.challenges && Array.isArray(data.challenges)) {
-        console.log(`🔄 Auto-Refresh: ${data.challenges.length} challenges mis à jour`);
-        const newChallenges = data.challenges;
-        setChallenges(newChallenges);
-        // Conserver les sélections qui existent encore dans la nouvelle liste
-        setSelectedChallenges(prev => {
-          const newIds = new Set(newChallenges.map((c: any) => c.id));
-          return new Set([...prev].filter(id => newIds.has(id)));
-        });
-      }
+      // Le scheduler envoie les données brutes GuruShots (sans end_time,
+      // time_left_display, rank/level à plat, statuts turbo/boost...), ce qui
+      // cassait la mise en page du tableau jusqu'au refresh suivant.
+      // On recharge donc via l'API REST, qui renvoie le format attendu.
+      console.log('🔄 Auto-Refresh: rechargement des challenges');
+      refreshChallenges();
     };
 
     wsService.on('log', handleLogMessage);
