@@ -74,7 +74,8 @@ CAT_CONFIG = {
     '🌺': {'scale': 'fa', 'freq': 12, 'mode': 'isochrone_10hz', 'name': 'Hibiscus Canicule', 'effect': 'Thermorégulation'},
     '💦': {'scale': 'fa', 'freq': 8, 'mode': 'isochrone_8hz', 'name': 'Peau Sèche', 'effect': 'Hydratation cutanée'},
     '🦴': {'scale': 'mib', 'freq': 7, 'mode': 'isochrone_7hz', 'name': 'Arthrose', 'effect': 'Anti-inflammatoire + Régénération'},
-    '🫛': {'scale': 'mib', 'freq': 6, 'mode': 'isochrone_7hz', 'name': 'Rénal Compact', 'effect': 'Fonction rénale (version compacte)'}
+    '🫛': {'scale': 'mib', 'freq': 6, 'mode': 'isochrone_7hz', 'name': 'Rénal Compact', 'effect': 'Fonction rénale (version compacte)'},
+    '🩼': {'scale': 'mib', 'freq': 7, 'mode': 'isochrone_7hz', 'name': 'Hanche', 'effect': 'Réduction épanchement de synovie'}
 }
 
 # 1. Générer index des packs (léger, pour le sélecteur)

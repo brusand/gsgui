@@ -233,7 +233,7 @@
     "id": "meniere",
     "name": "Ménière",
     "emoji": "🦻",
-    "count": 11,
+    "count": 12,
     "mode": "isochrone_10hz",
     "scale": "mib",
     "freq": "10 Hz",
@@ -298,6 +298,16 @@
     "scale": "mib",
     "freq": "10 Hz",
     "effect": "Réduction inflammation"
+  },
+  {
+    "id": "hanche",
+    "name": "Hanche",
+    "emoji": "🩼",
+    "count": 4,
+    "mode": "isochrone_7hz",
+    "scale": "mib",
+    "freq": "7 Hz",
+    "effect": "Réduction épanchement de synovie"
   },
   {
     "id": "intestin",
