@@ -118,6 +118,10 @@ const MainInterface: React.FC<MainInterfaceProps> = ({
 
     const handleChallengesRefreshed = (data: any) => {
       // Auto-refresh depuis le scheduler - mettre à jour directement les challenges
+      // Ignorer les rafraîchissements d'un autre profil
+      if (data.profile_id && profileName && data.profile_id.toLowerCase() !== profileName.toLowerCase()) {
+        return;
+      }
       if (data.challenges && Array.isArray(data.challenges)) {
         console.log(`🔄 Auto-Refresh: ${data.challenges.length} challenges mis à jour`);
         const newChallenges = data.challenges;

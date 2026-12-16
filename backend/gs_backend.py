@@ -960,12 +960,10 @@ async def get_challenges(profile_name: str):
         # Récupérer les vrais challenges
         real_challenges = await fetch_real_challenges(x_token, profile_name.lower())
         
+        # Pas de fallback vers un autre token : un profil sans challenge
+        # doit afficher une liste vide, pas les challenges du profil par défaut.
         if not real_challenges:
-            print("⚠️ No real challenges, using config token...")
-            # Fallback: essayer avec le token de la config
-            config_token = get_user_token_from_config()
-            if config_token:
-                real_challenges = await fetch_real_challenges(config_token, profile_name.lower())
+            real_challenges = []
         
         # Charger les stratégies organisées par profil
         challenge_strategies_by_profile = load_challenge_strategies()
