@@ -841,12 +841,24 @@ class ExtendedStrategyExecutor:
 
         return result
     
+    @staticmethod
+    def _parse_photo_index(param: str) -> Optional[int]:
+        """'[N]' -> N (0-based), 'N' -> N-1 (1-based), anything else (photo id) -> None"""
+        param = param.strip()
+        if param.startswith('[') and param.endswith(']'):
+            inner = param[1:-1].strip()
+            return int(inner) if inner.isdigit() else None
+        if param.isdigit():
+            return max(int(param) - 1, 0)
+        return None
+
     async def _execute_boost_action(self, api_client: GuruShotsAPI, challenge_id: int, 
                               challenge_url: str, params: List[str]) -> Dict:
         """Execute boost action - same logic as turbo with FRESH photo list and index resolution"""
         try:
             logger.info(f"🚀 Starting boost action for challenge {challenge_id}")
             
+            index = None
             if not params:
                 target_photo_id = await self._get_current_user_photo_first_available_index(api_client, challenge_id)
 
@@ -855,19 +867,15 @@ class ExtendedStrategyExecutor:
                 target_photo_id = None
                 param = params[0].strip()
 
-                # Handle index notation
-                if param.startswith('[') and param.endswith(']'):
-                    index_str = param[1:-1]
-                else:
-                    index_str = param
-                    if index_str.isdigit():
-                        index_str = int(index_str) - 1
+                # Handle index notation: "[N]" = 0-based, bare "N" = 1-based
+                index = self._parse_photo_index(param)
+                index_str = str(index) if index is not None else param
 
-                if index_str.isdigit():
+                if index is not None:
                     logger.info(f"🎯 Resolving photo index [{index_str}] by fetching FRESH challenge data for boost")
 
                     # GET FRESH CHALLENGE DATA at execution time (same as turbo)
-                    target_photo_id = await self._get_current_user_photo_by_index(api_client, challenge_id, index_str)
+                    target_photo_id = await self._get_current_user_photo_by_index(api_client, challenge_id, index)
                     if target_photo_id:
                         logger.info(f"✅ Boost will target photo {target_photo_id} (index [{index_str}] from fresh data)")
                     else:
@@ -892,7 +900,7 @@ class ExtendedStrategyExecutor:
                     'message': f'Boosted photo {target_photo_id}',
                     'challenge_id': challenge_id,
                     'target_photo_id': target_photo_id,
-                    'resolved_from_index': index_str if index_str.isdigit() else None
+                    'resolved_from_index': index
                 }
             else:
                 error_msg = result.get('error', 'Boost failed')
@@ -913,19 +921,15 @@ class ExtendedStrategyExecutor:
             if params and params[0].strip():
                 param = params[0].strip()
                 
-                # Handle index notation
-                if param.startswith('[') and param.endswith(']'):
-                    index_str = param[1:-1]
-                else:
-                    index_str = param
-                    if index_str.isdigit():
-                        index_str = int(index_str) - 1
+                # Handle index notation: "[N]" = 0-based, bare "N" = 1-based
+                index = self._parse_photo_index(param)
+                index_str = str(index) if index is not None else param
                 
-                if index_str.isdigit():
+                if index is not None:
                     logger.info(f"🎯 Resolving photo index [{index_str}] by fetching FRESH challenge data")
                     
                     # GET FRESH CHALLENGE DATA at execution time
-                    target_photo_id = await self._get_current_user_photo_by_index(api_client, challenge_id, index_str)
+                    target_photo_id = await self._get_current_user_photo_by_index(api_client, challenge_id, index)
                     if target_photo_id:
                         logger.info(f"✅ Turbo will target photo {target_photo_id} (index [{index_str}] from fresh data)")
                     else:
